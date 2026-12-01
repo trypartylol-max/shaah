@@ -3387,15 +3387,19 @@ function subscribeRealtime(){
 const GOOGLE_CLIENT_ID='808478524551-3js86j78t54o30253tg3ppgp5i7qtj27.apps.googleusercontent.com';
 const GOOGLE_DIRECT_KEY='shaah:google-direct:v1';
 const GOOGLE_DIRECT_TTL=10*60*1000;
-function googleRedirectUri(){return location.origin+location.pathname.replace(/index\.html$/,'');}
+// Only these redirect URIs are registered on the Google OAuth client; anywhere else
+// (another path, port or host) keeps the Supabase flow instead of hitting redirect_uri_mismatch.
+const GOOGLE_DIRECT_REDIRECTS={'https://trypartylol-max.github.io':'https://trypartylol-max.github.io/shaah/','http://localhost:8080':'http://localhost:8080/'};
+function googleRedirectUri(){return Object.hasOwn(GOOGLE_DIRECT_REDIRECTS,location.origin)?GOOGLE_DIRECT_REDIRECTS[location.origin]:null;}
 function randomHex(bytes){const a=new Uint8Array(bytes);crypto.getRandomValues(a);return Array.from(a,b=>b.toString(16).padStart(2,'0')).join('');}
 async function sha256Hex(text){const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));return Array.from(new Uint8Array(h),b=>b.toString(16).padStart(2,'0')).join('');}
 async function googleDirectSignIn(){
-  if(!GOOGLE_CLIENT_ID||typeof crypto==='undefined'||!crypto.subtle)return false;
+  const redirectUri=googleRedirectUri();
+  if(!GOOGLE_CLIENT_ID||!redirectUri||typeof crypto==='undefined'||!crypto.subtle)return false;
   try{
     const nonce=randomHex(32),state=randomHex(16);
     localStorage.setItem(GOOGLE_DIRECT_KEY,JSON.stringify({nonce,state,at:Date.now()}));
-    const params=new URLSearchParams({client_id:GOOGLE_CLIENT_ID,redirect_uri:googleRedirectUri(),response_type:'id_token',scope:'openid email profile',nonce:await sha256Hex(nonce),state});
+    const params=new URLSearchParams({client_id:GOOGLE_CLIENT_ID,redirect_uri:redirectUri,response_type:'id_token',scope:'openid email profile',nonce:await sha256Hex(nonce),state});
     location.assign('https://accounts.google.com/o/oauth2/v2/auth?'+params);
     return true;
   }catch(e){return false;}

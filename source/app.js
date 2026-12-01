@@ -3381,8 +3381,37 @@ function subscribeRealtime(){
 }
 
 // ── Auth ───────────────────────────────────────────────────
+// Google sign-in goes straight to Google (OpenID id_token on our own page) and
+// the token is handed to Supabase, so Google's screen names SHAAH's domain
+// instead of the Supabase project. The client ID is public by design.
+const GOOGLE_CLIENT_ID='808478524551-3js86j78t54o30253tg3ppgp5i7qtj27.apps.googleusercontent.com';
+const GOOGLE_DIRECT_KEY='shaah:google-direct:v1';
+const GOOGLE_DIRECT_TTL=10*60*1000;
+function googleRedirectUri(){return location.origin+location.pathname.replace(/index\.html$/,'');}
+function randomHex(bytes){const a=new Uint8Array(bytes);crypto.getRandomValues(a);return Array.from(a,b=>b.toString(16).padStart(2,'0')).join('');}
+async function sha256Hex(text){const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));return Array.from(new Uint8Array(h),b=>b.toString(16).padStart(2,'0')).join('');}
+async function googleDirectSignIn(){
+  if(!GOOGLE_CLIENT_ID||typeof crypto==='undefined'||!crypto.subtle)return false;
+  try{
+    const nonce=randomHex(32),state=randomHex(16);
+    localStorage.setItem(GOOGLE_DIRECT_KEY,JSON.stringify({nonce,state,at:Date.now()}));
+    const params=new URLSearchParams({client_id:GOOGLE_CLIENT_ID,redirect_uri:googleRedirectUri(),response_type:'id_token',scope:'openid email profile',nonce:await sha256Hex(nonce),state});
+    location.assign('https://accounts.google.com/o/oauth2/v2/auth?'+params);
+    return true;
+  }catch(e){return false;}
+}
+function takeGoogleDirectPending(){
+  try{const raw=localStorage.getItem(GOOGLE_DIRECT_KEY);localStorage.removeItem(GOOGLE_DIRECT_KEY);return raw?JSON.parse(raw):null;}catch(e){return null;}
+}
+async function finishGoogleDirect(hp){
+  const token=hp.get('id_token'),pending=takeGoogleDirectPending();
+  if(!pending||pending.state!==hp.get('state')||Date.now()-pending.at>GOOGLE_DIRECT_TTL)return 'Google sign-in expired. Please try again.';
+  const{error}=await sb.auth.signInWithIdToken({provider:'google',token,nonce:pending.nonce});
+  return error?error.message:null;
+}
 async function signIn(){
   AUTH_ERR=null;
+  if(await googleDirectSignIn())return;
   const redirectTo=location.origin+location.pathname;
   const{error}=await sb.auth.signInWithOAuth({
     provider:'google',
@@ -4936,6 +4965,11 @@ async function boot(){
   if(q.get('action')==='delete-account'){try{sessionStorage.setItem(DELETE_NAV_KEY,'1');}catch(e){}q.delete('action');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash);}
   const err=q.get('error_description')||hp.get('error_description')||q.get('error')||hp.get('error');
   if(err)AUTH_ERR=err.slice(0,2000); // URLSearchParams already decoded it once.
+  if(hp.get('state')&&(hp.get('id_token')||err)){
+    history.replaceState(null,'',location.pathname+location.search);
+    if(hp.get('id_token')){try{const e=await finishGoogleDirect(hp);if(e)AUTH_ERR=e;}catch(e){AUTH_ERR=e.message;}}
+    else takeGoogleDirectPending();
+  }
 
   if(!navigator.onLine&&!q.get('code')&&!err&&openOfflineAccount())return;
   let session=null;

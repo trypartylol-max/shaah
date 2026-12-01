@@ -5293,6 +5293,9 @@ shaah-section[name="tip-card"]{}
  #scroll .today.sf-today-v27:not(.history-day-editor):has(>.tip-card)>.t-note{grid-row:5!important}
  #scroll .today.sf-today-v27:not(.history-day-editor):has(>.tip-card)>.t-reset{grid-row:6!important}
 }
+/* Pro fija la altura de la fila 1 según data-today-fit, que se mide sin el aviso y no
+   siempre coincide con la del marcador (data-today-hero): con el aviso, filas automáticas. */
+html[data-layout="pro"][data-layout] body #app #scroll .today.sf-today-v27.sf-today-v27:not(.history-day-editor):has(>.tip-card){grid-template-rows:auto!important;grid-auto-rows:auto!important}
 /* Vista simple: aire entre bloques. Una regla de escritorio (#scroll .today>*) anula
    los márgenes de los hijos de Today y las tarjetas quedaban pegadas. */
 #scroll .today.starter-today:not(.history-day-editor)>*+*:not(:empty){margin-top:20px!important}

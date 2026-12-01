@@ -50,3 +50,11 @@ test('a token with the wrong state is refused and never reaches Supabase', async
   assert.match(err, /expired/);
   assert.deepEqual(calls, []);
 });
+
+test('an origin without a registered redirect URI keeps the Supabase flow', async () => {
+  const { app, calls } = harness();
+  app.run(`location={origin:'http://127.0.0.1:8080',pathname:'/',assign(u){globalThis.__assigned=u;}};`);
+  await app.run('signIn()');
+  assert.equal(app.read('globalThis.__assigned===undefined'), true);
+  assert.deepEqual(JSON.parse(JSON.stringify(calls)), ['oauth']);
+});

@@ -1443,7 +1443,8 @@ const UI_ACTIONS=Object.freeze({
   workMilestonesAdd:uiRule('click',[],()=>workMilestonesChange(-1),true),
   workMilestonesDelete:uiRule('click',['number'],(n,e,i)=>workMilestonesChange(i),true),
   workMilestonesSave:uiRule('click',[],()=>workMilestonesSave(),true),
-  workPhaseAdvance:uiRule('click',['string'],(n,e,k)=>workPhaseAdvance(k),true),
+  workPhaseAdvance:uiRule('click',['string'],(n,e,k)=>workCardTap(e,k),true),
+  wgCashClose:uiRule('click',[],()=>wgCashClose()),
   workPhaseToggle:uiRule('click',['string'],(n,e,k)=>workPhaseToggle(k)),
   workPhaseSet:uiRule('click',['string','number'],(n,e,k,v)=>workPhaseSet(k,v),true),
   socialDraftLocation:uiRule('change',['string'],(n,e,id)=>socialDraftLocation(id,n.checked)),
@@ -2863,7 +2864,7 @@ function setWorkCash(k,v){
   if(!DATE_RE.test(k))return;
   if(!_state[k])_state[k]={checks:{},social:blankSocial(),note:'',people:[],_daylog:[]};
   const f=workCashField(v);if(f.workCash)_state[k].workCash=f.workCash;else delete _state[k].workCash;
-  persistDay(k);renderDayChange(k);
+  persistDay(k);renderDayChange(k);if(wgCashView)wgCashSync();
 }
 function setNote(k,v){if(!_state[k])_state[k]={checks:{},social:blankSocial(),note:''};_state[k].note=String(v==null?'':v).slice(0,5000);persistDay(k);}
 function setSocial(k,v){if(!_state[k])_state[k]={checks:{},social:blankSocial(),note:''};_state[k].social=v;}
@@ -3727,7 +3728,7 @@ const interfaceMessages = {
   lowestDay: ["LOWEST DAY", "DÍA CON MENOS PUNTOS", "היום עם הניקוד הנמוך ביותר"],
   needsAttention: ["NEEDS ATTENTION", "REQUIERE ATENCIÓN", "דורש תשומת לב"],
   dayByDay: ["DAY BY DAY", "DÍA A DÍA", "יום אחר יום"],
-  thisWeek: ["THIS WEEK", "ESTA SEMANA", "השבוע"],
+  thisWeek: ["THIS PAYMENT", "ESTE PAGO", "תשלום זה"],
   avg: ["AVG", "PROM.", "ממוצע"],
   allTimeWeekday: ["ALL-TIME BY WEEKDAY", "HISTÓRICO POR DÍA DE LA SEMANA", "כל התקופה לפי יום בשבוע"],
   category: ["Category", "Categoría", "קטגוריה"],
@@ -4000,6 +4001,9 @@ const interfaceCopies = {
   "Work is unavailable today.": ["Work is unavailable today.", "Trabajo no está disponible para hoy.", "עבודה אינה זמינה היום."],
   "How was your day?": ["How was your day?", "¿Cómo fue tu día?", "איך עבר היום?"],
   "Work extra": ["Work extra", "Work extra", "Work נוסף"],
+  "This payment": ["This payment", "Este pago", "תשלום זה"],
+  "Milestones": ["Milestones", "Milestones", "אבני דרך"],
+  "Total": ["Total", "Total", "סה״כ"],
   "below the first milestone": ["below the first milestone", "sin llegar al primer milestone", "מתחת לאבן הדרך הראשונה"],
   "Work earned below the first milestone (₪)": ["Work earned below the first milestone (₪)", "Work ganado sin llegar al primer milestone (₪)", "Work מתחת לאבן הדרך הראשונה (₪)"],
   "No level 2 habits": ["No level 2 habits", "Sin hábitos de nivel 2", "אין הרגלים ברמה 2"],
@@ -6249,7 +6253,7 @@ function renderToday(key,nested=false){
 ${(flat||nested||!isToday||!L1vis.some(i=>core||(i.routine&&ROUTINES[i.id])))?"":`<div class="t-rout${todayRoutinesOpen?"":" collapsed"}" ${uiStyle(`width:100%;max-width:390px`)}>
       <div class="sec t-rout-toggle today-routines-heading"><button type="button" class="today-routines-label" aria-expanded="${todayRoutinesOpen}" ${ui('click','toggleTodayRoutines')}><span class="t-rout-arrow">${todayRoutinesOpen?"▾":"▸"}</span>${interfaceCopy(core?'▪ CORE ROUTINES':"TODAY'S ROUTINES")}${core?`<span class="sf-core-total">${l1}/${dM1}</span>`:''}</button>${todaySectionsButton()}</div>
       <div class="t-rout-body">${L1vis.filter(i=>core||(i.routine&&ROUTINES[i.id])).map(item=>{
-        if(core&&item.id==='work')return workPhaseCard(key,item)+workCashStrip(key);
+        if(core&&item.id==='work')return workPhaseCard(key,item);
         if(core&&!item.routine)return coreHabitCard(key,item);
         const family=routineFamily(item.id),activeId=family.find(id=>sessions[id])||item.id;
         const rt=ROUTINES[activeId],st=ch[item.id],full=st===true,light=st===0.5,done=full||light,totalMin=routineMinutes(rt);
@@ -6275,7 +6279,7 @@ ${(flat||nested||!isToday||!L1vis.some(i=>core||(i.routine&&ROUTINES[i.id])))?""
     ${flat?flatHabitsHTML(key,isToday,nested):`${!(core&&isToday&&!nested?[]:L1vis).length?"":`<div class="t-lvl t-lvl1" ${uiStyle(`width:100%;max-width:390px`)}>
       <div class="sec lvl-h" ${uiStyle(`display:flex;align-items:center;gap:8px`)}><button type="button" class="lvl-toggle" aria-expanded="${lvlShown[1]}" ${ui('click','toggleLvl' ,1)} ${uiStyle(`display:flex;align-items:center;gap:8px;flex:1;min-width:0;background:none;border:0;color:inherit;font:inherit;padding:0;text-align:left;cursor:pointer`)}><span class="lvl-ar${lvlShown[1]?"":" cl"}">▾</span>${interfaceCopy(core?'CORE HABITS':'⬛ LVL 1 — CORE')}<span class="lvl-toggle-count" ${uiStyle(`margin-left:auto;display:flex;align-items:center;gap:9px`)}><span class="lvl-n" ${uiStyle(`font-size:11px;color:#7e7e97`)}>${l1}/${dM1}</span></span></button>${allBtn(1,C.L1)}</div>
       <div class="lvl-b${lvlShown[1]?"":" cl"}">
-      ${(core&&isToday&&!nested?[]:L1vis).map(item=>{if(core&&item.id==="work")return (nested?workHistoryRow(key,item):workPhaseCard(key,item))+workCashStrip(key);
+      ${(core&&isToday&&!nested?[]:L1vis).map(item=>{if(core&&item.id==="work")return nested?workHistoryRow(key,item):workPhaseCard(key,item);
         const st=ch[item.id],half=halfCreditItem(item.id),light=(item.routine||half)&&st===0.5;
         return`
       <div class="row${st?" on":""}${st===0.5?" half":""}" role="button" tabindex="0" aria-pressed="${!!st}" ${uiStyle(`margin-bottom:3px`)} ${ui('click','toggleHabit' ,item.id,key)} ${ui('keydown','activate')}>
@@ -7740,9 +7744,48 @@ function workHistoryRow(key,item){
  const box=partial?`<span class="history-work-check" ${uiStyle(`border-color:${item.col};background:linear-gradient(90deg,${item.col} ${fraction*100}%,transparent ${fraction*100}%)`)}></span>`:chk(full,item.col);
  return `<div class="row history-work-row${fraction?' on':''}" role="checkbox" tabindex="${phases.length?'0':'-1'}" aria-checked="${partial?'mixed':full?'true':'false'}" aria-disabled="${!phases.length}" aria-label="${esc(item.label)} · ${completed} / ${phases.length} milestones · ${pointsLabel(item,getChecked(key).work)} puntos" ${phases.length?ui('click','workPhaseAdvance',key):''} ${ui('keydown','activate')}><div class="history-work-name">${box}<span>${esc(item.icon)} ${esc(item.label)}</span></div><span class="history-work-points">${pointsLabel(item,getChecked(key).work)}</span></div>`;
 }
-function workCashStrip(key){
- const n=getWorkCash(key);
- return `<div class="wg-cash${n?' on':''}"><label><span class="wg-cash-label"><b>+ ${interfaceCopy('Work extra')}</b><small>${interfaceCopy('below the first milestone')}</small></span><span class="wg-cash-field"><bdi dir="ltr">₪</bdi><input type="number" inputmode="numeric" min="0" max="100000" step="10" placeholder="0" value="${n||''}" aria-label="${esc(interfaceCopy('Work earned below the first milestone (₪)'))}" ${ui('change','setWorkCash',key)}></span></label></div>`;
+// Work extra (₪ sin llegar al primer milestone): mantener pulsada la tarjeta edita el día;
+// tocar "Esta semana" abre el pago en curso con cada día editable.
+var wgCashView=null,wgLongPressed=false;
+function wgDayLabel(day){return new Date(day+'T12:00:00').toLocaleDateString(interfaceLanguage,{weekday:'short',day:'numeric',month:'short'});}
+function wgMilestoneCash(day){const f=doneFrac(getChecked(day).work);let a=0;workMilestonesFor(day).forEach((p,n)=>{if(f+1e-9>=p[2])a=workMilestoneRules(day)[n].amount;});return a;}
+function wgCashInput(day,autofocus){const n=getWorkCash(day);return `<span class="wg-cash-field"><bdi dir="ltr">₪</bdi><input type="number" inputmode="numeric" min="0" max="100000" step="10" placeholder="0" value="${n||''}" ${autofocus?'autofocus':''} aria-label="${esc(interfaceCopy('Work earned below the first milestone (₪)')+' · '+wgDayLabel(day))}" ${ui('change','setWorkCash',day)}></span>`;}
+function wgCashDialogHTML(){
+ const v=wgCashView;if(!v)return '';
+ if(v.mode==='day')return `<section class="wg-cash-card"><h2 id="wg-cash-title">${interfaceCopy('Work extra')}</h2><p class="wg-cash-sub">${esc(wgDayLabel(v.key))} · ${interfaceCopy('below the first milestone')}</p><div class="wg-cash-big">${wgCashInput(v.key,true)}</div><button type="button" class="sf-button sf-primary" ${ui('click','wgCashClose')}>${interfaceCopy('Done')}</button></section>`;
+ const {from,to}=workPayPeriod(v.key),today=todayKey(),days=[];
+ for(let d=from;d<=to&&d<=today;d=keyMinus(d,-1))if(!cfgForDate(d).inVacation)days.push(d);
+ const total=days.reduce((n,d)=>n+wgMilestoneCash(d)+getWorkCash(d),0);
+ return `<section class="wg-cash-card"><h2 id="wg-cash-title">${interfaceCopy('This payment')}</h2><p class="wg-cash-sub">${esc(wgDayLabel(from))} – ${esc(wgDayLabel(to))}</p><div class="wg-cash-rows"><div class="wg-cash-row wg-cash-headrow"><span></span><span>${interfaceCopy('Milestones')}</span><span>${interfaceCopy('Work extra')}</span></div>${days.map(d=>`<div class="wg-cash-row"><span>${esc(wgDayLabel(d))}</span><span class="wg-cash-ms"><bdi dir="ltr">₪${wgMilestoneCash(d).toLocaleString(interfaceLanguage)}</bdi></span>${wgCashInput(d,false)}</div>`).join('')}</div><div class="wg-cash-total"><span>${interfaceCopy('Total')}</span><strong><bdi dir="ltr">₪${total.toLocaleString(interfaceLanguage)}</bdi></strong></div><button type="button" class="sf-button sf-primary" ${ui('click','wgCashClose')}>${interfaceCopy('Done')}</button></section>`;
+}
+function wgCashSync(){
+ let dialog=document.getElementById('wg-cash-dialog');
+ if(!wgCashView){if(dialog){if(dialog.open)dialog.close();dialog.remove();}return;}
+ if(!dialog){dialog=document.createElement('dialog');dialog.id='wg-cash-dialog';dialog.className='sf-group-dialog wg-cash-dialog';dialog.setAttribute('aria-labelledby','wg-cash-title');document.body.appendChild(dialog);dialog.addEventListener('close',()=>{if(wgCashView){wgCashView=null;dialog.remove();}});dialog.addEventListener('click',e=>{if(e.target===dialog)wgCashClose();});}
+ const focusDay=dialog.contains(document.activeElement)?document.activeElement.getAttribute('data-ui-change-args'):null;
+ uiHTML(dialog,wgCashDialogHTML());if(!dialog.open)dialog.showModal();
+ const target=(focusDay&&[...dialog.querySelectorAll('input')].find(i=>i.getAttribute('data-ui-change-args')===focusDay))||dialog.querySelector('[autofocus]');target?.focus();
+}
+function wgCashOpen(mode,key){if(!DATE_RE.test(key))return;wgCashView={mode,key};wgCashSync();}
+function wgCashClose(){const a=document.activeElement;if(a?.tagName==='INPUT'&&a.closest('#wg-cash-dialog'))a.blur();wgCashView=null;wgCashSync();}
+// Mantener pulsada (≈0,5 s) la tarjeta Work abre el editor del día y anula el toque que sigue.
+(function(){
+ let timer=null,start=null;
+ const cancel=()=>{clearTimeout(timer);timer=null;};
+ document.addEventListener('pointerdown',e=>{
+  const card=e.target.closest?.('.wg-card');if(!card||card.disabled||e.button>0)return;
+  const key=card.getAttribute('data-ui-click-args');let k;try{k=JSON.parse(key)[0];}catch(x){return;}
+  wgLongPressed=false;start=[e.clientX,e.clientY];cancel();
+  timer=setTimeout(()=>{timer=null;wgLongPressed=true;navigator.vibrate?.(10);wgCashOpen('day',k);},500);
+ });
+ document.addEventListener('pointermove',e=>{if(timer&&start&&Math.hypot(e.clientX-start[0],e.clientY-start[1])>10)cancel();});
+ for(const t of ['pointerup','pointercancel','scroll'])document.addEventListener(t,cancel,true);
+ document.addEventListener('contextmenu',e=>{if(e.target.closest?.('.wg-card'))e.preventDefault();});
+})();
+function workCardTap(e,key){
+ if(wgLongPressed){wgLongPressed=false;return;}
+ if(e?.detail>0&&e.target?.closest?.('.wg-weekly'))return wgCashOpen('period',key);
+ workPhaseAdvance(key);
 }
 function workPhaseCard(key,item){
  const fraction=doneFrac(getChecked(key).work);

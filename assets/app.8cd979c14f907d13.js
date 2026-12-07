@@ -7778,6 +7778,7 @@ function wgCashSync(){
   dialog=document.createElement('dialog');dialog.id='wg-cash-dialog';dialog.className='sf-group-dialog wg-cash-dialog';dialog.setAttribute('aria-labelledby','wg-cash-title');document.body.appendChild(dialog);
   dialog.addEventListener('close',()=>{if(wgCashView){wgCashView=null;dialog.remove();}});
   dialog.addEventListener('click',e=>{if(e.target===dialog)wgCashClose();});
+  dialog.addEventListener('cancel',e=>{e.preventDefault();wgCashClose();});
   // Enter en un campo pasa al siguiente (o a Listo)
   dialog.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.target.tagName!=='INPUT')return;e.preventDefault();const f=[...dialog.querySelectorAll('input,button')],n=f[f.indexOf(e.target)+1];(n||e.target).focus();});
  }
@@ -7786,16 +7787,22 @@ function wgCashSync(){
  (dialog.querySelector('[autofocus]')||dialog.querySelector('.wg-cash-card'))?.focus();
 }
 function wgCashOpen(mode,key){if(!DATE_RE.test(key))return;wgCashView={mode,key};wgCashSync();}
-function wgCashClose(){const a=document.activeElement;if(a?.tagName==='INPUT'&&a.closest('#wg-cash-dialog'))a.blur();wgCashView=null;wgCashSync();}
+function wgCashClose(){
+ const a=document.activeElement;if(a?.tagName==='INPUT'&&a.closest('#wg-cash-dialog'))a.blur();
+ wgCashView=null;
+ const dlg=document.getElementById('wg-cash-dialog');
+ if(!dlg?.open||matchMedia('(prefers-reduced-motion: reduce)').matches)return wgCashSync();
+ dlg.classList.add('closing');setTimeout(()=>{if(dlg.isConnected&&!wgCashView){if(dlg.open)dlg.close();dlg.remove();}},180);
+}
 // Mantener pulsada (≈0,35 s) la tarjeta Work abre el pago en curso y anula el toque que sigue.
 (function(){
- let timer=null,start=null;
- const cancel=()=>{clearTimeout(timer);timer=null;};
+ let timer=null,start=null,held=null;
+ const cancel=()=>{clearTimeout(timer);timer=null;held?.classList.remove('wg-holding');held=null;};
  document.addEventListener('pointerdown',e=>{
   const card=e.target.closest?.('.wg-card');if(!card||card.disabled||e.button>0)return;
   const key=card.getAttribute('data-ui-click-args');let k;try{k=JSON.parse(key)[0];}catch(x){return;}
-  wgLongPressed=false;start=[e.clientX,e.clientY];cancel();
-  timer=setTimeout(()=>{timer=null;wgLongPressed=true;navigator.vibrate?.(10);wgCashOpen('period',k);},350);
+  wgLongPressed=false;start=[e.clientX,e.clientY];cancel();held=card;card.classList.add('wg-holding');
+  timer=setTimeout(()=>{timer=null;wgLongPressed=true;navigator.vibrate?.(10);held?.classList.remove('wg-holding');held=null;wgCashOpen('period',k);},350);
  });
  document.addEventListener('pointermove',e=>{if(timer&&start&&Math.hypot(e.clientX-start[0],e.clientY-start[1])>10)cancel();});
  for(const t of ['pointerup','pointercancel','scroll'])document.addEventListener(t,cancel,true);

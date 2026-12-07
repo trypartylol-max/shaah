@@ -23,6 +23,7 @@ test('tapping anywhere on the Work card (This payment included) advances milesto
  assert.equal(await p.evaluate(()=>getChecked(todayKey()).work??null),mid);
  await p.locator('#wg-cash-dialog input').last().fill('150');await p.locator('#wg-cash-dialog button').click();
  assert.equal(await p.evaluate(()=>getWorkCash(todayKey())),150);
+ await p.waitForTimeout(300);
  assert.equal(await p.locator('#wg-cash-dialog').count(),0);
 });
 test('This payment lists the pay period; Tab and Enter move between days and the total updates in place',async t=>{
@@ -37,6 +38,7 @@ test('This payment lists the pay period; Tab and Enter move between days and the
  await ins.nth(1).fill('20');await p.keyboard.press('Enter');
  assert.equal(await p.evaluate(()=>[...document.querySelectorAll('#wg-cash-dialog input')].indexOf(document.activeElement)),2);
  assert.match(await d.locator('#wg-cash-total strong').innerText(),/110/);
- await p.keyboard.press('Escape');
+ await p.keyboard.press('Escape');await p.waitForTimeout(300);
+ assert.equal(await p.locator('#wg-cash-dialog').count(),0);
  assert.equal(await p.evaluate(()=>getWorkCash('2026-10-16')+getWorkCash('2026-10-17')),110);
 });

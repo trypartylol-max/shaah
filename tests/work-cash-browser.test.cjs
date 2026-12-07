@@ -10,19 +10,25 @@ async function open(t){
  await p.evaluate(()=>{todayRoutinesOpen=true;render();});
  return p;
 }
-test('long press on the Work card edits the day\'s Work extra without advancing milestones',async t=>{
- const p=await open(t),card=p.locator('.wg-card:visible'),box=await card.boundingBox();
+async function longPress(p){const box=await p.locator('.wg-card:visible').boundingBox();await p.mouse.move(box.x+40,box.y+40);await p.mouse.down();await p.waitForTimeout(450);await p.mouse.up();}
+test('tapping anywhere on the Work card (This payment included) advances milestones; long press opens This payment',async t=>{
+ const p=await open(t);
  const before=await p.evaluate(()=>getChecked(todayKey()).work??null);
- await p.mouse.move(box.x+40,box.y+40);await p.mouse.down();await p.waitForTimeout(700);await p.mouse.up();
- assert.equal(await p.locator('#wg-cash-dialog[open]').count(),1);
- assert.equal(await p.evaluate(()=>getChecked(todayKey()).work??null),before);
- await p.locator('#wg-cash-dialog input').fill('150');await p.locator('#wg-cash-dialog button').click();
+ await p.locator('.wg-weekly:visible').click();
+ assert.equal(await p.locator('#wg-cash-dialog').count(),0);
+ assert.notEqual(await p.evaluate(()=>getChecked(todayKey()).work??null),before);
+ const mid=await p.evaluate(()=>getChecked(todayKey()).work??null);
+ await longPress(p);
+ assert.equal(await p.locator('#wg-cash-dialog[open] .wg-cash-total').count(),1);
+ assert.equal(await p.evaluate(()=>getChecked(todayKey()).work??null),mid);
+ await p.locator('#wg-cash-dialog input').last().fill('150');await p.locator('#wg-cash-dialog button').click();
  assert.equal(await p.evaluate(()=>getWorkCash(todayKey())),150);
+ await p.waitForTimeout(300);
  assert.equal(await p.locator('#wg-cash-dialog').count(),0);
 });
 test('This payment lists the pay period; Tab and Enter move between days and the total updates in place',async t=>{
  const p=await open(t);
- await p.locator('.wg-weekly:visible').click();
+ await longPress(p);
  const d=p.locator('#wg-cash-dialog[open]');
  assert.equal(await d.locator('.wg-cash-row[data-day]').count(),4); // 16..19
  assert.equal(await p.evaluate(()=>document.activeElement.classList.contains('wg-cash-card')),true); // sin teclado al abrir
@@ -32,6 +38,7 @@ test('This payment lists the pay period; Tab and Enter move between days and the
  await ins.nth(1).fill('20');await p.keyboard.press('Enter');
  assert.equal(await p.evaluate(()=>[...document.querySelectorAll('#wg-cash-dialog input')].indexOf(document.activeElement)),2);
  assert.match(await d.locator('#wg-cash-total strong').innerText(),/110/);
- await p.keyboard.press('Escape');
+ await p.keyboard.press('Escape');await p.waitForTimeout(300);
+ assert.equal(await p.locator('#wg-cash-dialog').count(),0);
  assert.equal(await p.evaluate(()=>getWorkCash('2026-10-16')+getWorkCash('2026-10-17')),110);
 });

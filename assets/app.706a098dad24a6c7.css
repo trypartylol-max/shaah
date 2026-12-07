@@ -5303,3 +5303,16 @@ html[data-layout="pro"][data-layout] body #app #scroll .today.sf-today-v27.sf-to
 #scroll .today.starter-today:not(.history-day-editor)>.starter-view{padding-top:18px}
 @media(max-width:879px){#scroll .today.starter-today:not(.history-day-editor)>*+*:not(:empty){margin-top:16px!important}}
 .starter-today .starter-habit>p+button{margin-top:12px}
+
+/* Work extra: ₪ a mano sin llegar al primer milestone (fila fina bajo las rutinas) */
+.wg-cash{grid-column:1;width:100%;box-sizing:border-box;margin-top:-4px}
+.wg-cash label{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;border-radius:12px;border:1px dashed rgba(var(--skin-rgb-a0a0b6,160,160,182),.22);color:var(--skin-muted,#a4a4ba);font-size:12px;letter-spacing:.04em;cursor:text}
+.wg-cash.on label{border-style:solid;border-color:rgba(var(--skin-rgb-a0a0b6,160,160,182),.35)}
+.wg-cash-label{display:flex;flex-direction:column;gap:2px;min-width:0}
+.wg-cash-label b{font-weight:500;color:var(--skin-text,#e2e2e2);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.wg-cash-label small{font-size:10px;letter-spacing:.02em;opacity:.75}
+.wg-cash-field{display:flex;align-items:center;gap:4px;font-variant-numeric:tabular-nums;color:var(--skin-text,#e2e2e2);font-size:17px}
+.wg-cash-field input{width:84px;background:transparent;border:0;border-bottom:1px solid rgba(var(--skin-rgb-a0a0b6,160,160,182),.35);color:inherit;font:inherit;text-align:right;padding:2px 0;-moz-appearance:textfield}
+.wg-cash-field input::-webkit-outer-spin-button,.wg-cash-field input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.wg-cash-field input:focus{outline:none;border-bottom-color:var(--work-geom,#9cebd5)}
+.history-day-editor .wg-cash{margin:4px 0 6px}

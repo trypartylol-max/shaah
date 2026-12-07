@@ -10,7 +10,7 @@ async function open(t){
  await p.evaluate(()=>{todayRoutinesOpen=true;render();});
  return p;
 }
-async function longPress(p){const box=await p.locator('.wg-card:visible').boundingBox();await p.mouse.move(box.x+40,box.y+40);await p.mouse.down();await p.waitForTimeout(700);await p.mouse.up();}
+async function longPress(p){const box=await p.locator('.wg-card:visible').boundingBox();await p.mouse.move(box.x+40,box.y+40);await p.mouse.down();await p.waitForTimeout(450);await p.mouse.up();}
 test('tapping anywhere on the Work card (This payment included) advances milestones; long press opens This payment',async t=>{
  const p=await open(t);
  const before=await p.evaluate(()=>getChecked(todayKey()).work??null);

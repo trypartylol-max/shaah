@@ -1551,6 +1551,7 @@ const UI_ACTIONS=Object.freeze({
   dayLogEnter:uiRule('keydown',[],(n,e)=>{if(e.key==='Enter')dayLogToggle();}),
   dayLogToggle:uiRule('click',[],()=>dayLogToggle()),
   noteGrow:uiRule('input',[],n=>noteGrow(n)),
+  setWorkCash:uiRule('change',['string'],(n,e,key)=>setWorkCash(key,n.value)),
   setNote:uiRule('change',['string'],(n,e,key)=>{setNote(key,n.value);if(currentTab==='today'&&key===todayKey())renderDayChange(key,true);}),
   resetDay:uiRule('click',['string'],(n,e,key)=>requestResetDay(key),true),
   resetDayCancel:uiRule('click',[],()=>{resetDayRequest=null;render();},true),
@@ -2053,14 +2054,14 @@ async function historyRead(owner,current){
 }
 function historyGuardRecords(records){return records.filter(r=>r.date!=='cfgbak');}
 function historyServerDays(records){
-  return Object.fromEntries(records.filter(r=>DATE_RE.test(r.date)).map(r=>{const d=r.data||{};return [r.date,{checks:d._checks||{},social:d._social||blankSocial(),note:d._note||'',people:Array.isArray(d._people)?d._people:[],_daylog:Array.isArray(d._daylog)?d._daylog:[]}];}));
+  return Object.fromEntries(records.filter(r=>DATE_RE.test(r.date)).map(r=>{const d=r.data||{};return [r.date,{checks:d._checks||{},social:d._social||blankSocial(),note:d._note||'',people:Array.isArray(d._people)?d._people:[],_daylog:Array.isArray(d._daylog)?d._daylog:[],...workCashField(d._workCash)}];}));
 }
 function historyCheckBase(snapshot){
   if(!cfgEqual(snapshot.settings.data._cfg,_cfgBase?._cfg))throw Error('Hay cambios de otro dispositivo. Actualiza la app antes de continuar.');
   const days=historyServerDays(snapshot.records);
   for(const [date,d] of Object.entries(_state).filter(([k])=>DATE_RE.test(k))){
-    const local={checks:d.checks||{},social:d.social||blankSocial(),note:d.note||'',people:d.people||[],_daylog:d._daylog||[]};
-    const empty=!Object.values(local.checks).some(Boolean)&&!Object.values(local.social).some(Boolean)&&!local.note&&!local.people.length&&!local._daylog.length;
+    const local={checks:d.checks||{},social:d.social||blankSocial(),note:d.note||'',people:d.people||[],_daylog:d._daylog||[],...workCashField(d.workCash)};
+    const empty=!Object.values(local.checks).some(Boolean)&&!Object.values(local.social).some(Boolean)&&!local.note&&!local.people.length&&!local._daylog.length&&!local.workCash;
     if(!days[date]&&empty)continue; // Rendering may create an unsaved empty Today.
     if(!cfgEqual(local,days[date]))throw Error('Hay registros recientes sin actualizar. Actualiza la app antes de continuar.');
   }
@@ -2570,9 +2571,9 @@ function queueOfflineDay(key){
   const ch=getChecked(key),soc=getSocial(key),ppl=getPeople(key);
   const dl=Array.isArray(st._daylog)?st._daylog:[];
   const anything=Object.values(ch).some(Boolean)||Object.values(soc).some(Boolean)
-                 ||!!getNote(key)||ppl.length>0||dl.length>0;
+                 ||!!getNote(key)||ppl.length>0||dl.length>0||getWorkCash(key)>0;
   const {score,l1,l2,l3,done,max,pct}=calcScore(key);
-  const item=JSON.parse(JSON.stringify(anything?{delete:false,data:{score,grade:GRADE(score,max).l,l1,l2,l3,done,max,pct,_checks:ch,_social:soc,_people:ppl,_note:st.note||'',_daylog:dl}}:{delete:true}));
+  const item=JSON.parse(JSON.stringify(anything?{delete:false,data:{score,grade:GRADE(score,max).l,l1,l2,l3,done,max,pct,_checks:ch,_social:soc,_people:ppl,_note:st.note||'',_daylog:dl,...(getWorkCash(key)>0?{_workCash:getWorkCash(key)}:{})}}:{delete:true}));
   item._id=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
   _offlineQueue[key]=item;
   const stored=readOfflineQueue(owner);stored[key]=item;saveOfflineQueue(owner,stored);
@@ -2626,7 +2627,7 @@ function restoreOfflineQueue(){
     if(!DATE_RE.test(key))continue;
     if(item&&item.delete){delete _state[key];continue;}
     const d=item&&item.data;if(!d)continue;
-    _state[key]={checks:d._checks||{},social:d._social||blankSocial(),note:d._note||'',people:Array.isArray(d._people)?d._people:[],_daylog:Array.isArray(d._daylog)?d._daylog:[]};
+    _state[key]={checks:d._checks||{},social:d._social||blankSocial(),note:d._note||'',people:Array.isArray(d._people)?d._people:[],_daylog:Array.isArray(d._daylog)?d._daylog:[],...workCashField(d._workCash)};
   }
 }
 window.addEventListener('online',()=>{if(_offlineBoot){reconnectOfflineAccount();return;}setStatus('SYNC…','#f59e0b');flushOfflineQueue();if(_cfgReady)flushCfgSaves();else if(USER)loadAll();render();});
@@ -2854,6 +2855,16 @@ function peopleStatus(){
   }).sort((a,b)=>b.ratio-a.ratio);
 }
 function getNote(k){const n=_state[k]&&_state[k].note;return typeof n==='string'?n:'';}
+// Work a mano: ₪ ganados un día sin llegar al primer milestone. Solo dinero (no puntúa);
+// se suma a "esta semana" (el pago en curso) y lo lee Plata26.
+function workCashField(v){const n=Math.round(Number(v));return Number.isSafeInteger(n)&&n>0&&n<=100000?{workCash:n}:{};}
+function getWorkCash(k){return _state[k]?.workCash||0;}
+function setWorkCash(k,v){
+  if(!DATE_RE.test(k))return;
+  if(!_state[k])_state[k]={checks:{},social:blankSocial(),note:'',people:[],_daylog:[]};
+  const f=workCashField(v);if(f.workCash)_state[k].workCash=f.workCash;else delete _state[k].workCash;
+  persistDay(k);renderDayChange(k);
+}
 function setNote(k,v){if(!_state[k])_state[k]={checks:{},social:blankSocial(),note:''};_state[k].note=String(v==null?'':v).slice(0,5000);persistDay(k);}
 function setSocial(k,v){if(!_state[k])_state[k]={checks:{},social:blankSocial(),note:''};_state[k].social=v;}
 
@@ -3177,7 +3188,7 @@ function rowToState(row){
   }
   const d=row.data||{};
   const inc={checks:d._checks||{},social:d._social||blankSocial(),note:d._note||'',
-             people:Array.isArray(d._people)?d._people:[],_daylog:Array.isArray(d._daylog)?d._daylog:[]};
+             people:Array.isArray(d._people)?d._people:[],_daylog:Array.isArray(d._daylog)?d._daylog:[],...workCashField(d._workCash)};
   // Si esta pestaña tiene un guardado pendiente para ese día, NO fusionamos una
   // fila remota encima: la fusión anterior solo conservaba valores truthy y podía
   // resucitar un check/persona que el usuario acababa de quitar. El cambio local
@@ -3186,7 +3197,7 @@ function rowToState(row){
   if(mine&&_pending[row.date])return false;
   // Even an identical UPDATE proves this row was received after any in-flight
   // DELETE reconciliation snapshot. Keep that identity guard without repainting.
-  const visible=mine&&{checks:mine.checks||{},social:mine.social||blankSocial(),note:mine.note||'',people:Array.isArray(mine.people)?mine.people:[],_daylog:Array.isArray(mine._daylog)?mine._daylog:[]};
+  const visible=mine&&{checks:mine.checks||{},social:mine.social||blankSocial(),note:mine.note||'',people:Array.isArray(mine.people)?mine.people:[],_daylog:Array.isArray(mine._daylog)?mine._daylog:[],...workCashField(mine.workCash)};
   const changed=!mine||!cfgEqual(visible,inc);
   _state[row.date]=inc;
   return changed;
@@ -3988,6 +3999,9 @@ const interfaceCopies = {
   "Hide {widget}": ["Hide {widget}", "Ocultar {widget}", "הסתרת {widget}"],
   "Work is unavailable today.": ["Work is unavailable today.", "Trabajo no está disponible para hoy.", "עבודה אינה זמינה היום."],
   "How was your day?": ["How was your day?", "¿Cómo fue tu día?", "איך עבר היום?"],
+  "Work extra": ["Work extra", "Work extra", "Work נוסף"],
+  "below the first milestone": ["below the first milestone", "sin llegar al primer milestone", "מתחת לאבן הדרך הראשונה"],
+  "Work earned below the first milestone (₪)": ["Work earned below the first milestone (₪)", "Work ganado sin llegar al primer milestone (₪)", "Work מתחת לאבן הדרך הראשונה (₪)"],
   "No level 2 habits": ["No level 2 habits", "Sin hábitos de nivel 2", "אין הרגלים ברמה 2"],
   "View active session": ["View active session", "Ver sesión en curso", "הצגת פעילות נוכחית"],
   "Prepare session": ["Prepare session", "Preparar sesión", "הכנת פעילות"],
@@ -6235,7 +6249,7 @@ function renderToday(key,nested=false){
 ${(flat||nested||!isToday||!L1vis.some(i=>core||(i.routine&&ROUTINES[i.id])))?"":`<div class="t-rout${todayRoutinesOpen?"":" collapsed"}" ${uiStyle(`width:100%;max-width:390px`)}>
       <div class="sec t-rout-toggle today-routines-heading"><button type="button" class="today-routines-label" aria-expanded="${todayRoutinesOpen}" ${ui('click','toggleTodayRoutines')}><span class="t-rout-arrow">${todayRoutinesOpen?"▾":"▸"}</span>${interfaceCopy(core?'▪ CORE ROUTINES':"TODAY'S ROUTINES")}${core?`<span class="sf-core-total">${l1}/${dM1}</span>`:''}</button>${todaySectionsButton()}</div>
       <div class="t-rout-body">${L1vis.filter(i=>core||(i.routine&&ROUTINES[i.id])).map(item=>{
-        if(core&&item.id==='work')return workPhaseCard(key,item);
+        if(core&&item.id==='work')return workPhaseCard(key,item)+workCashStrip(key);
         if(core&&!item.routine)return coreHabitCard(key,item);
         const family=routineFamily(item.id),activeId=family.find(id=>sessions[id])||item.id;
         const rt=ROUTINES[activeId],st=ch[item.id],full=st===true,light=st===0.5,done=full||light,totalMin=routineMinutes(rt);
@@ -6261,7 +6275,7 @@ ${(flat||nested||!isToday||!L1vis.some(i=>core||(i.routine&&ROUTINES[i.id])))?""
     ${flat?flatHabitsHTML(key,isToday,nested):`${!(core&&isToday&&!nested?[]:L1vis).length?"":`<div class="t-lvl t-lvl1" ${uiStyle(`width:100%;max-width:390px`)}>
       <div class="sec lvl-h" ${uiStyle(`display:flex;align-items:center;gap:8px`)}><button type="button" class="lvl-toggle" aria-expanded="${lvlShown[1]}" ${ui('click','toggleLvl' ,1)} ${uiStyle(`display:flex;align-items:center;gap:8px;flex:1;min-width:0;background:none;border:0;color:inherit;font:inherit;padding:0;text-align:left;cursor:pointer`)}><span class="lvl-ar${lvlShown[1]?"":" cl"}">▾</span>${interfaceCopy(core?'CORE HABITS':'⬛ LVL 1 — CORE')}<span class="lvl-toggle-count" ${uiStyle(`margin-left:auto;display:flex;align-items:center;gap:9px`)}><span class="lvl-n" ${uiStyle(`font-size:11px;color:#7e7e97`)}>${l1}/${dM1}</span></span></button>${allBtn(1,C.L1)}</div>
       <div class="lvl-b${lvlShown[1]?"":" cl"}">
-      ${(core&&isToday&&!nested?[]:L1vis).map(item=>{if(core&&item.id==="work")return nested?workHistoryRow(key,item):workPhaseCard(key,item);
+      ${(core&&isToday&&!nested?[]:L1vis).map(item=>{if(core&&item.id==="work")return (nested?workHistoryRow(key,item):workPhaseCard(key,item))+workCashStrip(key);
         const st=ch[item.id],half=halfCreditItem(item.id),light=(item.routine||half)&&st===0.5;
         return`
       <div class="row${st?" on":""}${st===0.5?" half":""}" role="button" tabindex="0" aria-pressed="${!!st}" ${uiStyle(`margin-bottom:3px`)} ${ui('click','toggleHabit' ,item.id,key)} ${ui('keydown','activate')}>
@@ -7700,7 +7714,7 @@ function workWeeklyCash(key){
   const day=keyMinus(from,-i);if(day>today||cfgForDate(day).inVacation)continue;
   const fraction=doneFrac(getChecked(day).work),phases=workMilestonesFor(day);
   let amount=0;phases.forEach((p,n)=>{if(fraction+1e-9>=p[2])amount=workMilestoneRules(day)[n].amount;});
-  total+=amount;
+  total+=amount+getWorkCash(day);
  }
  return {from,to,total};
 }
@@ -7726,6 +7740,10 @@ function workHistoryRow(key,item){
  const box=partial?`<span class="history-work-check" ${uiStyle(`border-color:${item.col};background:linear-gradient(90deg,${item.col} ${fraction*100}%,transparent ${fraction*100}%)`)}></span>`:chk(full,item.col);
  return `<div class="row history-work-row${fraction?' on':''}" role="checkbox" tabindex="${phases.length?'0':'-1'}" aria-checked="${partial?'mixed':full?'true':'false'}" aria-disabled="${!phases.length}" aria-label="${esc(item.label)} · ${completed} / ${phases.length} milestones · ${pointsLabel(item,getChecked(key).work)} puntos" ${phases.length?ui('click','workPhaseAdvance',key):''} ${ui('keydown','activate')}><div class="history-work-name">${box}<span>${esc(item.icon)} ${esc(item.label)}</span></div><span class="history-work-points">${pointsLabel(item,getChecked(key).work)}</span></div>`;
 }
+function workCashStrip(key){
+ const n=getWorkCash(key);
+ return `<div class="wg-cash${n?' on':''}"><label><span class="wg-cash-label"><b>+ ${interfaceCopy('Work extra')}</b><small>${interfaceCopy('below the first milestone')}</small></span><span class="wg-cash-field"><bdi dir="ltr">₪</bdi><input type="number" inputmode="numeric" min="0" max="100000" step="10" placeholder="0" value="${n||''}" aria-label="${esc(interfaceCopy('Work earned below the first milestone (₪)'))}" ${ui('change','setWorkCash',key)}></span></label></div>`;
+}
 function workPhaseCard(key,item){
  const fraction=doneFrac(getChecked(key).work);
  const phases=workMilestonesFor(key);
@@ -7738,7 +7756,7 @@ function workPhaseCard(key,item){
  const scoreLabel=interfaceCopy('{points} points').replace('{points}',points+'/'+item.pts);
  const previous=legacy?' · '+interfaceCopy('Previous progress preserved'):'';
  const weekly=workWeeklyCash(key);
- const cash=completed?workMilestoneRules(key)[completed-1].amount:0;
+ const cash=(completed?workMilestoneRules(key)[completed-1].amount:0)+getWorkCash(key);
  return `<button type="button" class="sf-core-routine sf-work wg-card" ${phases.length?'':'disabled'} aria-label="${interfaceText('work')}${previous} · ${scoreLabel} · ${progress}. ${esc(action)}" ${ui('click','workPhaseAdvance',key)}><span class="wg-head"><span>💼 ${interfaceText('work')}</span><span class="wg-points"><bdi dir="ltr">${points}/${item.pts}</bdi></span></span><span class="wg-row"><span class="wg-daily"><span>${interfaceText('today')}</span><strong>₪${cash.toLocaleString(interfaceLanguage)}</strong></span>${workGeometry(phases.length,completed)}<span class="wg-weekly"><span>${interfaceText('thisWeek')}</span><strong>≈ ₪${weekly.total.toLocaleString(interfaceLanguage)}</strong></span></span></button>`;
 }
 function coreHabitCard(key,item){const state=getChecked(key)[item.id];return `<section class="sf-core-routine sf-core-extra"><div class="sf-work-head"><div class="sf-core-icon">${esc(item.icon)}</div><div class="sf-work-info"><div class="r-lab">${esc(item.label)}</div><div class="r-sub"><bdi dir="ltr">${Math.round(item.pts*doneFrac(state))}/${item.pts}</bdi></div></div></div><div class="sf-core-actions">${socialButton(interfaceCopy(state?'Uncheck':'Complete'),'toggleHabit',[item.id,key],!!state)}</div></section>`;}

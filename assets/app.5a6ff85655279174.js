@@ -5071,12 +5071,12 @@ function avgW(days){const f=days.filter(d=>d.data);return f.length?Math.round(f.
 
 function ring(score,max,size,thick,col,glow){
   const r=(size-thick)/2-2,c=2*Math.PI*r,off=c-(Math.min(score,max)/max)*c,cx=size/2;
-  return`<svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" ${uiStyle(`transform:rotate(-90deg);filter:drop-shadow(0 0 ${size*.1}px ${glow});overflow:visible`)}><circle cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke="#0f0f1e" stroke-width="${thick}"/><circle cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke="${col}" stroke-width="${thick}" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${off}" ${uiStyle(`transition:stroke-dashoffset 0.18s ease-out,stroke 0.12s ease-out`)}/></svg>`;
+  return`<svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" ${uiStyle(`transform:rotate(-90deg);filter:drop-shadow(0 0 ${size*.1}px ${glow});overflow:visible`)}><circle cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke="#0f0f1e" stroke-width="${thick}"/><circle cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke="${col}" stroke-width="${thick}" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${off}" ${uiStyle(`transition:stroke-dashoffset .2s cubic-bezier(.2,.8,.2,1),stroke .2s ease-out`)}/></svg>`;
 }
 function chk(on,col,size){
   if(size==null)size=(window.matchMedia&&window.matchMedia("(min-width:880px)").matches)?26:22;
   const br=Math.round(size*.32);
-  return`<div ${uiStyle(`width:${size}px;height:${size}px;border-radius:${br}px;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:background-color .12s ease-out,border-color .12s ease-out,box-shadow .12s ease-out;${on?`background:${col};box-shadow:0 0 10px ${col}66;border:none`:`border:1.5px solid #252535;background:transparent`}`)}>${on?`<svg width="${size*.55}" height="${size*.55}" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" fill="none" stroke="#080810" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`:""}</div>`;
+  return`<div class="chk${on?' on':''}" ${uiStyle(`width:${size}px;height:${size}px;border-radius:${br}px;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:background-color .2s ease-out,border-color .2s ease-out,box-shadow .25s ease-out;${on?`background:${col};box-shadow:0 0 10px ${col}66;border:none`:`border:1.5px solid #252535;background:transparent`}`)}>${on?`<svg width="${size*.55}" height="${size*.55}" viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" fill="none" stroke="#080810" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`:""}</div>`;
 }
 // Same as chk() but understands the "light" (0.5) state for routine habits —
 // a hollow ring with a half-fill instead of full box or empty.
@@ -5087,7 +5087,7 @@ function chk3(v,col,size){
   return`<div ${uiStyle(`width:${size}px;height:${size}px;border-radius:${br}px;flex-shrink:0;overflow:hidden;border:1.5px solid ${col}88;background:linear-gradient(90deg,${col} 50%,transparent 50%)`)}></div>`;
 }
 function bar(pct,col,glow,h=6){
-  return`<div ${uiStyle(`height:${h}px;border-radius:99px;background:#0f0f1e;overflow:hidden`)}><div ${uiStyle(`height:100%;border-radius:99px;width:${Math.min(pct,100)}%;background:${col};${pct>0?`box-shadow:0 0 8px ${glow}`:""}`)}></div></div>`;
+  return`<div ${uiStyle(`height:${h}px;border-radius:99px;background:#0f0f1e;overflow:hidden`)}><div ${uiStyle(`height:100%;border-radius:99px;width:${Math.min(pct,100)}%;background:${col};transition:width .55s cubic-bezier(.2,.8,.2,1);${pct>0?`box-shadow:0 0 8px ${glow}`:""}`)}></div></div>`;
 }
 
 let settingsOpen=false;
@@ -5111,6 +5111,7 @@ function loadLvl(){
 }
 function toggleLvl(n){
   if(editDayKey)return;                       // History no pliega
+  const before=sectionsOpenState();setTimeout(()=>revealNewlyOpen(before));
   if(todaySectionsSession){lvlOpen[n]=!lvlOpen[n];syncTodaySections();return;}
   lvlOpen[n]=!lvlOpen[n];haptic(9);
   set(lvlKey(),lvlOpen);                    // instantaneo y sobrevive sin red
@@ -5909,6 +5910,35 @@ function render(){
   window.SHAAHPerformance?.ready();
 }
 
+// Movimiento: al cambiar un día en pantalla, los números suben contando, el check que se
+// acaba de marcar hace "pop" y la nota destella si cambia. Nada si el sistema pide reducir movimiento.
+function motionOK(){return !(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);}
+function motionSnapshot(root){
+ const counts=new Map(),on=new Set(),grades=new Map();
+ if(root){root.querySelectorAll('[data-count]').forEach(e=>counts.set(e,Number(e.dataset.count)));root.querySelectorAll('.chk.on').forEach(e=>on.add(e));root.querySelectorAll('[data-grade]').forEach(e=>grades.set(e,e.dataset.grade));}
+ return {counts,on,grades};
+}
+function motionPulse(e,cls){e.classList.remove(cls);void e.offsetWidth;e.classList.add(cls);setTimeout(()=>e.classList.remove(cls),700);}
+function motionCount(e,from,to){
+ const pre=e.dataset.countPre||'',suf=e.dataset.countSuf||'',fmt=n=>pre+Math.round(n).toLocaleString(interfaceLanguage)+suf,id=(e._countRun||0)+1,t0=performance.now(),dur=520;
+ e._countRun=id;
+ const step=now=>{if(e._countRun!==id||!e.isConnected)return;const k=Math.min(1,(now-t0)/dur),v=from+(to-from)*(1-Math.pow(1-k,3));e.textContent=k<1?fmt(v):fmt(to);if(k<1)requestAnimationFrame(step);};
+ requestAnimationFrame(step);
+}
+function motionPlay(root,snap){
+ if(!root||!motionOK())return;
+ root.querySelectorAll('[data-count]').forEach(e=>{const from=snap.counts.get(e),to=Number(e.dataset.count);if(from==null||!Number.isFinite(from)||!Number.isFinite(to)||from===to)return;motionCount(e,from,to);});
+ root.querySelectorAll('.chk.on').forEach(e=>{if(!snap.on.has(e))motionPulse(e,'chk-pop');});
+ root.querySelectorAll('[data-grade]').forEach(e=>{const g=snap.grades.get(e);if(g!=null&&g!==e.dataset.grade)motionPulse(e,'grade-flash');});
+}
+// Al abrir una sección (niveles o rutinas) su contenido entra con un fundido corto; al refrescar no.
+function sectionsOpenState(){const r=document.querySelector('#scroll .today:not(.history-day-editor)'),m={};if(!r)return m;[1,2,3].forEach(n=>{const b=r.querySelector('.t-lvl'+n+' .lvl-b');m['l'+n]=!!b&&!b.classList.contains('cl');});const rb=r.querySelector('.t-rout');m.r=!!rb&&!rb.classList.contains('collapsed');return m;}
+function revealNewlyOpen(before){
+ if(!motionOK())return;
+ requestAnimationFrame(()=>{const r=document.querySelector('#scroll .today:not(.history-day-editor)');if(!r)return;
+  [1,2,3].forEach(n=>{const b=r.querySelector('.t-lvl'+n+' .lvl-b');if(b&&!b.classList.contains('cl')&&!before['l'+n])motionPulse(b,'sf-opened');});
+  const rb=r.querySelector('.t-rout');if(rb&&!rb.classList.contains('collapsed')&&!before.r){const body=rb.querySelector('.t-rout-body');if(body)motionPulse(body,'sf-opened');}});
+}
 // Keep local day interactions in the existing screen. Only changed text,
 // attributes and controls are patched; inputs keep their draft, selection and focus.
 function patchDayNode(current,next,fromSync=false){
@@ -5951,8 +5981,10 @@ function renderDayChange(key,fromSync=false){
     skinPaintTree(next);
     patchDayNode(node,next,fromSync);
   };
+  const snap=motionSnapshot(scroll);
   patch(current,today?renderToday(key,nested):renderSocial());
   if(today&&!nested)patch(scroll.querySelector('#tb-score'),scoreStripHTML(key));
+  motionPlay(scroll,snap);
   if(fromSync&&!nested)patch(scroll.querySelector('#topbar'),topbarHTML());
 }
 
@@ -6094,6 +6126,7 @@ function syncTodaySections(){
   });
 }
 function toggleTodaySections(){
+  const before=sectionsOpenState();setTimeout(()=>revealNewlyOpen(before));
   const open=!todaySectionsExpanded();
   todaySectionsSession=true;
   todayRoutinesOpen=open;
@@ -6102,6 +6135,7 @@ function toggleTodaySections(){
   syncTodaySections();
 }
 function toggleTodayRoutines(el){
+  const before=sectionsOpenState();setTimeout(()=>revealNewlyOpen(before));
   todaySectionsSession=true;
   todayRoutinesOpen=!todayRoutinesOpen;
   syncTodaySections();
@@ -6219,8 +6253,8 @@ function renderToday(key,nested=false){
         <div class="t-ring" ${uiStyle(`position:relative;width:${RSZ}px;height:${RSZ}px;color:${gr.c}`)}>
       ${ring(score,dMax,RSZ,RSZ>140?12:9,gr.c,gr.g)}
       <div ${uiStyle(`position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px`)}>
-        <div ${uiStyle(`font-family:'Bebas Neue';font-size:${RSZ>140?54:38}px;line-height:1;color:${gr.c};text-shadow:0 0 40px ${gr.g}`)}>${score}%</div>
-        <div ${uiStyle(`font-size:${RSZ>140?14:11.5}px;color:${gr.c};letter-spacing:0.12em;opacity:0.65`)}>${interfaceCopy(gr.n)}</div>
+        <div ${uiStyle(`font-family:'Bebas Neue';font-size:${RSZ>140?54:38}px;line-height:1;color:${gr.c};text-shadow:0 0 40px ${gr.g}`)} data-count="${score}" data-count-suf="%">${score}%</div>
+        <div data-grade="${esc(gr.n)}" ${uiStyle(`font-size:${RSZ>140?14:11.5}px;color:${gr.c};letter-spacing:0.12em;opacity:0.65`)}>${interfaceCopy(gr.n)}</div>
       </div>
         </div>
         ${isToday?`<button data-log-label="${esc(interfaceCopy('LOG'))}" class="today-log-start ${dayLogActiveId()?"live":""} ${routineOrbId()?'cr-log-has-orb':''}" type="button" ${ui('click','openDayLogStart')} aria-label="${interfaceCopy(dayLogActiveId()?"View active Day Log":"Log an activity")}">

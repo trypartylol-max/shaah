@@ -7787,7 +7787,7 @@ function wgCashSync(){
 }
 function wgCashOpen(mode,key){if(!DATE_RE.test(key))return;wgCashView={mode,key};wgCashSync();}
 function wgCashClose(){const a=document.activeElement;if(a?.tagName==='INPUT'&&a.closest('#wg-cash-dialog'))a.blur();wgCashView=null;wgCashSync();}
-// Mantener pulsada (≈0,5 s) la tarjeta Work abre el pago en curso y anula el toque que sigue.
+// Mantener pulsada (≈0,35 s) la tarjeta Work abre el pago en curso y anula el toque que sigue.
 (function(){
  let timer=null,start=null;
  const cancel=()=>{clearTimeout(timer);timer=null;};
@@ -7795,7 +7795,7 @@ function wgCashClose(){const a=document.activeElement;if(a?.tagName==='INPUT'&&a
   const card=e.target.closest?.('.wg-card');if(!card||card.disabled||e.button>0)return;
   const key=card.getAttribute('data-ui-click-args');let k;try{k=JSON.parse(key)[0];}catch(x){return;}
   wgLongPressed=false;start=[e.clientX,e.clientY];cancel();
-  timer=setTimeout(()=>{timer=null;wgLongPressed=true;navigator.vibrate?.(10);wgCashOpen('period',k);},500);
+  timer=setTimeout(()=>{timer=null;wgLongPressed=true;navigator.vibrate?.(10);wgCashOpen('period',k);},350);
  });
  document.addEventListener('pointermove',e=>{if(timer&&start&&Math.hypot(e.clientX-start[0],e.clientY-start[1])>10)cancel();});
  for(const t of ['pointerup','pointercancel','scroll'])document.addEventListener(t,cancel,true);

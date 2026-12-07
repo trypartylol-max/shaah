@@ -5337,4 +5337,3 @@ html .wg-cash-dialog .wg-cash-field input:focus{border-bottom-color:var(--work-g
 .wg-cash-total>span{display:flex;flex-direction:column;gap:3px}
 .wg-cash-total small{font-size:11px;opacity:.85}
 .wg-cash-total strong{font-size:24px;font-weight:500;color:var(--skin-text,#e2e2e2);font-variant-numeric:tabular-nums}
-.wg-card .wg-weekly{cursor:pointer}

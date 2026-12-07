@@ -7745,8 +7745,8 @@ function workHistoryRow(key,item){
  const box=partial?`<span class="history-work-check" ${uiStyle(`border-color:${item.col};background:linear-gradient(90deg,${item.col} ${fraction*100}%,transparent ${fraction*100}%)`)}></span>`:chk(full,item.col);
  return `<div class="row history-work-row${fraction?' on':''}" role="checkbox" tabindex="${phases.length?'0':'-1'}" aria-checked="${partial?'mixed':full?'true':'false'}" aria-disabled="${!phases.length}" aria-label="${esc(item.label)} · ${completed} / ${phases.length} milestones · ${pointsLabel(item,getChecked(key).work)} puntos" ${phases.length?ui('click','workPhaseAdvance',key):''} ${ui('keydown','activate')}><div class="history-work-name">${box}<span>${esc(item.icon)} ${esc(item.label)}</span></div><span class="history-work-points">${pointsLabel(item,getChecked(key).work)}</span></div>`;
 }
-// Work extra (₪ sin llegar al primer milestone): mantener pulsada la tarjeta edita el día;
-// tocar "Esta semana" abre el pago en curso con cada día editable.
+// Work extra (₪ sin llegar al primer milestone): tocar la tarjeta avanza milestones;
+// mantenerla pulsada abre el pago en curso, con el Work extra de cada día editable.
 var wgCashView=null,wgLongPressed=false;
 function wgDayLabel(day){return new Date(day+'T12:00:00').toLocaleDateString(interfaceLanguage,{weekday:'short',day:'numeric',month:'short'});}
 function wgMilestoneCash(day){const f=doneFrac(getChecked(day).work);let a=0;workMilestonesFor(day).forEach((p,n)=>{if(f+1e-9>=p[2])a=workMilestoneRules(day)[n].amount;});return a;}
@@ -7787,7 +7787,7 @@ function wgCashSync(){
 }
 function wgCashOpen(mode,key){if(!DATE_RE.test(key))return;wgCashView={mode,key};wgCashSync();}
 function wgCashClose(){const a=document.activeElement;if(a?.tagName==='INPUT'&&a.closest('#wg-cash-dialog'))a.blur();wgCashView=null;wgCashSync();}
-// Mantener pulsada (≈0,5 s) la tarjeta Work abre el editor del día y anula el toque que sigue.
+// Mantener pulsada (≈0,5 s) la tarjeta Work abre el pago en curso y anula el toque que sigue.
 (function(){
  let timer=null,start=null;
  const cancel=()=>{clearTimeout(timer);timer=null;};
@@ -7795,7 +7795,7 @@ function wgCashClose(){const a=document.activeElement;if(a?.tagName==='INPUT'&&a
   const card=e.target.closest?.('.wg-card');if(!card||card.disabled||e.button>0)return;
   const key=card.getAttribute('data-ui-click-args');let k;try{k=JSON.parse(key)[0];}catch(x){return;}
   wgLongPressed=false;start=[e.clientX,e.clientY];cancel();
-  timer=setTimeout(()=>{timer=null;wgLongPressed=true;navigator.vibrate?.(10);wgCashOpen('day',k);},500);
+  timer=setTimeout(()=>{timer=null;wgLongPressed=true;navigator.vibrate?.(10);wgCashOpen('period',k);},500);
  });
  document.addEventListener('pointermove',e=>{if(timer&&start&&Math.hypot(e.clientX-start[0],e.clientY-start[1])>10)cancel();});
  for(const t of ['pointerup','pointercancel','scroll'])document.addEventListener(t,cancel,true);
@@ -7803,7 +7803,6 @@ function wgCashClose(){const a=document.activeElement;if(a?.tagName==='INPUT'&&a
 })();
 function workCardTap(e,key){
  if(wgLongPressed){wgLongPressed=false;return;}
- if(e?.detail>0&&e.target?.closest?.('.wg-weekly'))return wgCashOpen('period',key);
  workPhaseAdvance(key);
 }
 function workPhaseCard(key,item){

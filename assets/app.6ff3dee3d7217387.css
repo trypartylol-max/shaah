@@ -5306,6 +5306,17 @@ html[data-layout="pro"][data-layout] body #app #scroll .today.sf-today-v27.sf-to
 
 /* Work extra: editor (mantener pulsada la tarjeta / tocar "Esta semana") */
 .wg-card{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+html body .wg-card{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+html body .wg-card.wg-holding{transform:scale(.97)!important}
+dialog.wg-cash-dialog[open]{animation:wg-in .3s cubic-bezier(.16,1,.3,1)}
+dialog.wg-cash-dialog[open]::backdrop{animation:wg-fade .3s ease}
+dialog.wg-cash-dialog.closing{animation:wg-out .18s ease forwards}
+dialog.wg-cash-dialog.closing::backdrop{animation:wg-fade-out .18s ease forwards}
+@keyframes wg-in{from{opacity:0;transform:translate(-50%,-46%) scale(.96)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes wg-out{to{opacity:0;transform:translate(-50%,-48%) scale(.97)}}
+@keyframes wg-fade{from{opacity:0}}
+@keyframes wg-fade-out{to{opacity:0}}
+@media (prefers-reduced-motion:reduce){html body .wg-card{transition:none}dialog.wg-cash-dialog[open],dialog.wg-cash-dialog[open]::backdrop{animation:none}}
 .wg-cash-card{padding:22px;display:flex;flex-direction:column;gap:14px}
 .wg-cash-dialog h2{font-size:19px;font-weight:500;margin:0}
 .wg-cash-sub{margin:-8px 0 0;color:var(--skin-muted,#a4a4ba);font-size:13px}

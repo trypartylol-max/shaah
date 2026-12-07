@@ -5154,6 +5154,15 @@ html[data-layout] body #app #scroll .today .sf-compact-combo .sf-reveal .sf-butt
  html[data-layout][data-layout][data-layout] body #app #scroll .today.sf-today-v27:not(.history-day-editor)>.t-lvl:has(.lvl-toggle[aria-expanded="true"])>.lvl-h>button:not(.lvl-toggle){min-height:0!important;height:28px!important;width:28px!important}
 }
 
+/* Open Social Combo matches LVL 2/3 on desktop: same 28px heading and rows without extra gap (2026-12-08). */
+@media(min-width:880px){
+ html[data-layout][data-layout][data-layout] body #app #scroll .today.sf-today-v27:not(.history-day-editor)>.t-social-independent:not(.today-box-collapsed) .sf-compact-combo:not(.is-collapsed) .sf-combo-heading{min-height:0!important;height:28px!important;align-items:center!important;overflow:visible}
+ html[data-layout][data-layout][data-layout] body #app #scroll .today.sf-today-v27:not(.history-day-editor)>.t-social-independent:not(.today-box-collapsed) .sf-compact-combo:not(.is-collapsed) .sf-combo-heading>strong{min-height:0!important}
+ html[data-layout="pro"][data-layout][data-layout] body #app #scroll .today.sf-today-v27:not(.history-day-editor)>.t-social-independent:not(.today-box-collapsed) .sf-compact-combo:not(.is-collapsed) .sf-combo-heading>strong{min-height:0!important;position:relative;top:-2.7px}
+ html[data-layout][data-layout][data-layout] body #app #scroll .today.sf-today-v27:not(.history-day-editor)>.t-social-independent .combo-category-row{margin-bottom:0!important}
+ html[data-layout="pro"][data-layout][data-layout] body #app #scroll .today.sf-today-v27:not(.history-day-editor)>.t-social-independent .sf-combo-heading>span{position:relative;top:-2.7px}
+}
+
 
 /* Collapsed Day Note: arrow starts at the same inset as Social Combo / LVL rows. */
 @media(min-width:880px){

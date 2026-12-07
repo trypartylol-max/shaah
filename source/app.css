@@ -5304,15 +5304,23 @@ html[data-layout="pro"][data-layout] body #app #scroll .today.sf-today-v27.sf-to
 @media(max-width:879px){#scroll .today.starter-today:not(.history-day-editor)>*+*:not(:empty){margin-top:16px!important}}
 .starter-today .starter-habit>p+button{margin-top:12px}
 
-/* Work extra: ₪ a mano sin llegar al primer milestone (fila fina bajo las rutinas) */
-.wg-cash{grid-column:1;width:100%;box-sizing:border-box;margin-top:-4px}
-.wg-cash label{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;border-radius:12px;border:1px dashed rgba(var(--skin-rgb-a0a0b6,160,160,182),.22);color:var(--skin-muted,#a4a4ba);font-size:12px;letter-spacing:.04em;cursor:text}
-.wg-cash.on label{border-style:solid;border-color:rgba(var(--skin-rgb-a0a0b6,160,160,182),.35)}
-.wg-cash-label{display:flex;flex-direction:column;gap:2px;min-width:0}
-.wg-cash-label b{font-weight:500;color:var(--skin-text,#e2e2e2);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
-.wg-cash-label small{font-size:10px;letter-spacing:.02em;opacity:.75}
-.wg-cash-field{display:flex;align-items:center;gap:4px;font-variant-numeric:tabular-nums;color:var(--skin-text,#e2e2e2);font-size:17px}
-.wg-cash-field input{width:84px;background:transparent;border:0;border-bottom:1px solid rgba(var(--skin-rgb-a0a0b6,160,160,182),.35);color:inherit;font:inherit;text-align:right;padding:2px 0;-moz-appearance:textfield}
+/* Work extra: editor (mantener pulsada la tarjeta / tocar "Esta semana") */
+.wg-card{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.wg-cash-card{padding:22px;display:flex;flex-direction:column;gap:14px}
+.wg-cash-dialog h2{font-size:19px;font-weight:500;margin:0}
+.wg-cash-sub{margin:-8px 0 0;color:var(--skin-muted,#a4a4ba);font-size:13px}
+.wg-cash-field{display:inline-flex;align-items:center;gap:4px;font-variant-numeric:tabular-nums}
+.wg-cash-field input{width:84px;background:transparent;border:0;border-bottom:1px solid var(--skin-edge,#333);color:inherit;font:inherit;text-align:right;padding:4px 0;-moz-appearance:textfield}
 .wg-cash-field input::-webkit-outer-spin-button,.wg-cash-field input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .wg-cash-field input:focus{outline:none;border-bottom-color:var(--work-geom,#9cebd5)}
-.history-day-editor .wg-cash{margin:4px 0 6px}
+.wg-cash-big{display:flex;justify-content:center;font-size:34px;padding:6px 0 4px}
+.wg-cash-big input{width:150px;text-align:center}
+.wg-cash-rows{display:flex;flex-direction:column}
+.wg-cash-row{display:grid;grid-template-columns:1fr 76px 104px;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--skin-edge,#222);font-size:14px}
+.wg-cash-row>span:nth-child(2){text-align:right;color:var(--skin-muted,#a4a4ba);font-variant-numeric:tabular-nums}
+.wg-cash-row .wg-cash-field{justify-content:flex-end}
+.wg-cash-headrow{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--skin-muted,#a4a4ba);padding-top:0}
+.wg-cash-headrow>span:last-child{text-align:right}
+.wg-cash-total{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:var(--skin-muted,#a4a4ba)}
+.wg-cash-total strong{font-size:22px;font-weight:500;color:inherit;font-variant-numeric:tabular-nums}
+.wg-card .wg-weekly{cursor:pointer}

@@ -5348,3 +5348,16 @@ html .wg-cash-dialog .wg-cash-field input:focus{border-bottom-color:var(--work-g
 .wg-cash-total>span{display:flex;flex-direction:column;gap:3px}
 .wg-cash-total small{font-size:11px;opacity:.85}
 .wg-cash-total strong{font-size:24px;font-weight:500;color:var(--skin-text,#e2e2e2);font-variant-numeric:tabular-nums}
+
+/* Movimiento suave (2026-12-08) */
+.chk.chk-pop{animation:chk-pop .42s cubic-bezier(.3,1.6,.5,1)}
+.chk.chk-pop svg polyline{stroke-dasharray:20;animation:chk-draw .32s ease-out both}
+@keyframes chk-pop{0%{transform:scale(.7)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes chk-draw{from{stroke-dashoffset:20}to{stroke-dashoffset:0}}
+[data-grade].grade-flash{animation:grade-flash .7s ease-out}
+@keyframes grade-flash{0%{opacity:.65}25%{opacity:1;text-shadow:0 0 14px currentColor}100%{opacity:.65}}
+html[data-skin] .wg-segment.latest,.wg-segment.latest{stroke-dasharray:1;animation:wg-draw .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes wg-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+#scroll .today .sf-opened{animation:sf-opened .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes sf-opened{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.chk.chk-pop,.chk.chk-pop svg polyline,[data-grade].grade-flash,html[data-skin] .wg-segment.latest,.wg-segment.latest,#scroll .today .sf-opened{animation:none}}

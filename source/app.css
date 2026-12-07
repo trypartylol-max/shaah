@@ -5316,11 +5316,25 @@ html[data-layout="pro"][data-layout] body #app #scroll .today.sf-today-v27.sf-to
 .wg-cash-big{display:flex;justify-content:center;font-size:34px;padding:6px 0 4px}
 .wg-cash-big input{width:150px;text-align:center}
 .wg-cash-rows{display:flex;flex-direction:column}
-.wg-cash-row{display:grid;grid-template-columns:1fr 76px 104px;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--skin-edge,#222);font-size:14px}
-.wg-cash-row>span:nth-child(2){text-align:right;color:var(--skin-muted,#a4a4ba);font-variant-numeric:tabular-nums}
-.wg-cash-row .wg-cash-field{justify-content:flex-end}
-.wg-cash-headrow{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--skin-muted,#a4a4ba);padding-top:0}
-.wg-cash-headrow>span:last-child{text-align:right}
-.wg-cash-total{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:var(--skin-muted,#a4a4ba)}
-.wg-cash-total strong{font-size:22px;font-weight:500;color:inherit;font-variant-numeric:tabular-nums}
+.wg-cash-card:focus{outline:none}
+.wg-cash-dialog input:focus,.wg-cash-dialog input:focus-visible,html[data-skin] .wg-cash-dialog input:focus-visible{outline:none;box-shadow:none}
+html .wg-cash-dialog .wg-cash-field input{background:transparent;border:0;border-bottom:1px solid var(--skin-edge,#333);border-radius:0;color:inherit}
+html .wg-cash-dialog .wg-cash-field input:focus{border-bottom-color:var(--work-geom,#9cebd5)}
+.wg-cash-rows{margin:2px 0 0}
+.wg-cash-row{display:grid;grid-template-columns:1fr 72px 112px;align-items:center;gap:12px;padding:6px 8px;margin:0 -8px;border-radius:10px;font-size:14px}
+.wg-cash-row+.wg-cash-row{border-top:1px solid var(--skin-edge,#222)}
+.wg-cash-row.is-today{background:rgba(255,255,255,.035)}
+.wg-cash-day{color:var(--skin-muted,#a4a4ba);text-transform:capitalize}
+.wg-cash-day b{color:var(--skin-text,#e2e2e2);font-weight:500;margin-left:2px}
+.wg-cash-row.is-empty .wg-cash-day b{color:var(--skin-muted,#a4a4ba)}
+.wg-cash-ms{text-align:right;color:var(--skin-muted,#a4a4ba);font-variant-numeric:tabular-nums}
+.wg-cash-row .wg-cash-field{justify-content:flex-end;gap:6px}
+.wg-cash-row .wg-cash-field bdi{color:var(--skin-muted,#a4a4ba);font-size:12px}
+.wg-cash-row .wg-cash-field input{width:72px;padding:6px 0}
+.wg-cash-headrow{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--skin-muted,#a4a4ba);padding-top:0;padding-bottom:4px}
+.wg-cash-headrow>span{text-align:right}
+.wg-cash-total{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding-top:6px;border-top:1px solid var(--skin-edge,#333);font-size:14px;color:var(--skin-muted,#a4a4ba)}
+.wg-cash-total>span{display:flex;flex-direction:column;gap:3px}
+.wg-cash-total small{font-size:11px;opacity:.85}
+.wg-cash-total strong{font-size:24px;font-weight:500;color:var(--skin-text,#e2e2e2);font-variant-numeric:tabular-nums}
 .wg-card .wg-weekly{cursor:pointer}

@@ -4002,6 +4002,7 @@ const interfaceCopies = {
   "How was your day?": ["How was your day?", "¿Cómo fue tu día?", "איך עבר היום?"],
   "Work extra": ["Work extra", "Work extra", "Work נוסף"],
   "This payment": ["This payment", "Este pago", "תשלום זה"],
+  "paid on": ["paid on", "entra el", "נכנס ב"],
   "Milestones": ["Milestones", "Milestones", "אבני דרך"],
   "Total": ["Total", "Total", "סה״כ"],
   "below the first milestone": ["below the first milestone", "sin llegar al primer milestone", "מתחת לאבן הדרך הראשונה"],
@@ -7750,21 +7751,39 @@ var wgCashView=null,wgLongPressed=false;
 function wgDayLabel(day){return new Date(day+'T12:00:00').toLocaleDateString(interfaceLanguage,{weekday:'short',day:'numeric',month:'short'});}
 function wgMilestoneCash(day){const f=doneFrac(getChecked(day).work);let a=0;workMilestonesFor(day).forEach((p,n)=>{if(f+1e-9>=p[2])a=workMilestoneRules(day)[n].amount;});return a;}
 function wgCashInput(day,autofocus){const n=getWorkCash(day);return `<span class="wg-cash-field"><bdi dir="ltr">₪</bdi><input type="number" inputmode="numeric" min="0" max="100000" step="10" placeholder="0" value="${n||''}" ${autofocus?'autofocus':''} aria-label="${esc(interfaceCopy('Work earned below the first milestone (₪)')+' · '+wgDayLabel(day))}" ${ui('change','setWorkCash',day)}></span>`;}
+function wgPeriodDays(key){const {from,to}=workPayPeriod(key),today=todayKey(),days=[];for(let d=from;d<=to&&d<=today;d=keyMinus(d,-1))if(!cfgForDate(d).inVacation)days.push(d);return days;}
+function wgMoney(n){return `<bdi dir="ltr">₪${Math.round(n).toLocaleString(interfaceLanguage)}</bdi>`;}
+function wgPayDay(key){const {to}=workPayPeriod(key);return keyMinus(to,-2);}
+function wgCashTotals(key){const days=wgPeriodDays(key);let ms=0,ex=0;days.forEach(d=>{ms+=wgMilestoneCash(d);ex+=getWorkCash(d);});return {ms,ex,total:ms+ex};}
+function wgCashTotalHTML(key){const t=wgCashTotals(key);return `<span>${interfaceCopy('Total')}<small>${interfaceCopy('Milestones')} ${wgMoney(t.ms)} · ${interfaceCopy('Work extra')} ${wgMoney(t.ex)}</small></span><strong>${wgMoney(t.total)}</strong>`;}
 function wgCashDialogHTML(){
  const v=wgCashView;if(!v)return '';
  if(v.mode==='day')return `<section class="wg-cash-card"><h2 id="wg-cash-title">${interfaceCopy('Work extra')}</h2><p class="wg-cash-sub">${esc(wgDayLabel(v.key))} · ${interfaceCopy('below the first milestone')}</p><div class="wg-cash-big">${wgCashInput(v.key,true)}</div><button type="button" class="sf-button sf-primary" ${ui('click','wgCashClose')}>${interfaceCopy('Done')}</button></section>`;
- const {from,to}=workPayPeriod(v.key),today=todayKey(),days=[];
- for(let d=from;d<=to&&d<=today;d=keyMinus(d,-1))if(!cfgForDate(d).inVacation)days.push(d);
- const total=days.reduce((n,d)=>n+wgMilestoneCash(d)+getWorkCash(d),0);
- return `<section class="wg-cash-card"><h2 id="wg-cash-title">${interfaceCopy('This payment')}</h2><p class="wg-cash-sub">${esc(wgDayLabel(from))} – ${esc(wgDayLabel(to))}</p><div class="wg-cash-rows"><div class="wg-cash-row wg-cash-headrow"><span></span><span>${interfaceCopy('Milestones')}</span><span>${interfaceCopy('Work extra')}</span></div>${days.map(d=>`<div class="wg-cash-row"><span>${esc(wgDayLabel(d))}</span><span class="wg-cash-ms"><bdi dir="ltr">₪${wgMilestoneCash(d).toLocaleString(interfaceLanguage)}</bdi></span>${wgCashInput(d,false)}</div>`).join('')}</div><div class="wg-cash-total"><span>${interfaceCopy('Total')}</span><strong><bdi dir="ltr">₪${total.toLocaleString(interfaceLanguage)}</bdi></strong></div><button type="button" class="sf-button sf-primary" ${ui('click','wgCashClose')}>${interfaceCopy('Done')}</button></section>`;
+ const {from,to}=workPayPeriod(v.key),today=todayKey(),days=wgPeriodDays(v.key);
+ const fmt=(d,o)=>new Date(d+'T12:00:00').toLocaleDateString(interfaceLanguage,o);
+ const mon=fmt(to,{month:'short'}),dd=`${fmt(from,{day:'numeric'})}–${fmt(to,{day:'numeric'})}`,range=interfaceLanguage==='en'?`${mon} ${dd}`:`${dd} ${mon}`;
+ return `<section class="wg-cash-card" tabindex="-1"><h2 id="wg-cash-title">${interfaceCopy('This payment')}</h2><p class="wg-cash-sub">${esc(range)} · ${interfaceCopy('paid on')} ${esc(fmt(wgPayDay(v.key),{day:'numeric',month:'short'}))}</p><div class="wg-cash-rows"><div class="wg-cash-row wg-cash-headrow"><span></span><span>${interfaceCopy('Milestones')}</span><span>${interfaceCopy('Work extra')}</span></div>${days.map(d=>{const ms=wgMilestoneCash(d);return `<div class="wg-cash-row${d===today?' is-today':''}${!ms&&!getWorkCash(d)?' is-empty':''}" data-day="${d}"><span class="wg-cash-day">${esc(fmt(d,{weekday:'short'}))} <b>${esc(fmt(d,{day:'numeric'}))}</b></span><span class="wg-cash-ms">${ms?wgMoney(ms):'—'}</span>${wgCashInput(d,false)}</div>`;}).join('')}</div><div class="wg-cash-total" id="wg-cash-total">${wgCashTotalHTML(v.key)}</div><button type="button" class="sf-button sf-primary" ${ui('click','wgCashClose')}>${interfaceCopy('Done')}</button></section>`;
 }
 function wgCashSync(){
  let dialog=document.getElementById('wg-cash-dialog');
  if(!wgCashView){if(dialog){if(dialog.open)dialog.close();dialog.remove();}return;}
- if(!dialog){dialog=document.createElement('dialog');dialog.id='wg-cash-dialog';dialog.className='sf-group-dialog wg-cash-dialog';dialog.setAttribute('aria-labelledby','wg-cash-title');document.body.appendChild(dialog);dialog.addEventListener('close',()=>{if(wgCashView){wgCashView=null;dialog.remove();}});dialog.addEventListener('click',e=>{if(e.target===dialog)wgCashClose();});}
- const focusDay=dialog.contains(document.activeElement)?document.activeElement.getAttribute('data-ui-change-args'):null;
+ // Pago en curso ya abierto: solo se actualizan totales y filas, sin rehacer los campos (no se pierde el foco al pasar con Tab).
+ if(dialog?.open&&dialog.dataset.mode===wgCashView.mode&&dialog.dataset.key===wgCashView.key){
+  if(wgCashView.mode==='day')return;
+  const t=dialog.querySelector('#wg-cash-total');if(t)uiHTML(t,wgCashTotalHTML(wgCashView.key));
+  dialog.querySelectorAll('.wg-cash-row[data-day]').forEach(r=>{const d=r.dataset.day;r.classList.toggle('is-empty',!wgMilestoneCash(d)&&!getWorkCash(d));});
+  return;
+ }
+ if(!dialog){
+  dialog=document.createElement('dialog');dialog.id='wg-cash-dialog';dialog.className='sf-group-dialog wg-cash-dialog';dialog.setAttribute('aria-labelledby','wg-cash-title');document.body.appendChild(dialog);
+  dialog.addEventListener('close',()=>{if(wgCashView){wgCashView=null;dialog.remove();}});
+  dialog.addEventListener('click',e=>{if(e.target===dialog)wgCashClose();});
+  // Enter en un campo pasa al siguiente (o a Listo)
+  dialog.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.target.tagName!=='INPUT')return;e.preventDefault();const f=[...dialog.querySelectorAll('input,button')],n=f[f.indexOf(e.target)+1];(n||e.target).focus();});
+ }
+ dialog.dataset.mode=wgCashView.mode;dialog.dataset.key=wgCashView.key;
  uiHTML(dialog,wgCashDialogHTML());if(!dialog.open)dialog.showModal();
- const target=(focusDay&&[...dialog.querySelectorAll('input')].find(i=>i.getAttribute('data-ui-change-args')===focusDay))||dialog.querySelector('[autofocus]');target?.focus();
+ (dialog.querySelector('[autofocus]')||dialog.querySelector('.wg-cash-card'))?.focus();
 }
 function wgCashOpen(mode,key){if(!DATE_RE.test(key))return;wgCashView={mode,key};wgCashSync();}
 function wgCashClose(){const a=document.activeElement;if(a?.tagName==='INPUT'&&a.closest('#wg-cash-dialog'))a.blur();wgCashView=null;wgCashSync();}

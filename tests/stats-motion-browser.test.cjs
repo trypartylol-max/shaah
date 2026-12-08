@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const {openApp}=require('./browser-helpers.cjs');
 
 test('Stats only transitions changed bars and respects quiet preferences',async t=>{
- const page=await openApp(t,undefined,{width:1440,height:900},{stayOnToday:true});
+ const page=await openApp(t,undefined,{width:1440,height:900},{stayOnToday:true,reducedMotion:'no-preference'});
  await page.evaluate(()=>{arrivalDismiss();setSkin('classic');setTab('stats');});
  const active=()=>[...document.querySelectorAll('[data-stats-bar]')].filter(node=>node.getAnimations().length).length;
  assert.equal(await page.evaluate(active),0);

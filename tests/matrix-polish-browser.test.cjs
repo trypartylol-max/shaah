@@ -6,7 +6,7 @@ const { openApp } = require('./browser-helpers.cjs');
 const { locationFixture } = require('./location-fixtures.cjs');
 
 test('Matrix decorations preserve mobile hit targets and disappear or stop with reduced motion and other skins', async t => {
-  const page = await openApp(t, locationFixture(), { width: 390, height: 844 });
+  const page = await openApp(t, locationFixture(), { width: 390, height: 844 }, { reducedMotion: 'no-preference' });
   const before = await page.evaluate(() => JSON.stringify({ config: CFG, days: _state }));
   const writes = await page.evaluate(() => window.__mockWrites.length);
   await page.evaluate(() => { setSkin('matrix'); setTab('today'); });
@@ -46,7 +46,7 @@ test('Matrix decorations preserve mobile hit targets and disappear or stop with 
 });
 
 test('dock stays hidden while a delayed SDK loads, then shows all five tabs in the same order', async t => {
-  const page = await openApp(t, locationFixture(), { width: 390, height: 844 });
+  const page = await openApp(t, locationFixture(), { width: 390, height: 844 }, { reducedMotion: 'no-preference' });
   const tabs = () => page.locator('#nav .nav-btn').evaluateAll(nodes => nodes.filter(node => !node.hidden && node.dataset.tab).map(node => node.dataset.tab));
   const expected = ['today', 'log', 'social', 'stats', 'history'];
   assert.deepEqual(await tabs(), expected);

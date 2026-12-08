@@ -19,7 +19,8 @@ async function openApp(t, data = fixture(), viewport = { width: 1440, height: 10
   const pageHtml=options.htmlFile?fs.readFileSync(options.htmlFile,'utf8'):html;
   const appOrigin=new URL(options.url||'http://shaah.test/').origin;
   const pageRoot=options.assetsRoot||path.dirname(options.htmlFile||htmlPath);
-  const context = await browser.newContext({ viewport, timezoneId: 'UTC', serviceWorkers: options.serviceWorkers || 'block' });
+  // Por defecto los tests corren con "reducir movimiento": miden la página quieta. Los de animación piden 'no-preference'.
+  const context = await browser.newContext({ viewport, timezoneId: 'UTC', serviceWorkers: options.serviceWorkers || 'block', reducedMotion: options.reducedMotion || 'reduce' });
   t.after(() => context.close());
   const unexpectedRequests = [];
   const errors = [];

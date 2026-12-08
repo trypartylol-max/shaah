@@ -4273,7 +4273,7 @@ html[data-layout="pro"] #app #scroll .today:not(.history-day-editor) .sf-reveal 
  html[data-layout="pro"] #tb-date .tb-gr{flex:0 0 100%;font:400 14px/1.5 var(--identity-font,'DM Sans',sans-serif);letter-spacing:.03em}
  html[data-layout="pro"] #app #scroll #mode-status{position:fixed;inset-inline-start:46px;bottom:132px;z-index:1001;min-width:112px;height:34px;border:1px solid rgba(var(--skin-rgb-a78bfa,167,139,250),0.333333);border-radius:9px;background:rgba(var(--skin-rgb-0b0e1a,11,14,26),1);color:var(--pro-copy);font:500 13px/32px var(--identity-font,'DM Sans',sans-serif);letter-spacing:.05em;padding:0 12px 0 36px;margin:0}
  html[data-layout="pro"] #app #scroll #sync-status{position:fixed;inset-inline-start:52px;bottom:132px;z-index:1002;width:30px;height:34px}
- html[data-layout="pro"] #app #scroll .today.sf-today-v27:not(.history-day-editor){animation:none!important;transform:none!important;max-width:none!important;height:auto!important;min-height:calc(100 * var(--app-vh, 1dvh))!important;grid-template-rows:216px auto auto!important;align-content:start!important;align-items:start!important;padding:20px!important}
+ html[data-layout="pro"] #app #scroll .today.sf-today-v27:not(.history-day-editor){animation:none!important;transform:none!important;max-width:none!important;height:auto!important;min-height:calc(100 * var(--app-vh, 1dvh))!important;grid-template-rows:auto auto auto!important;align-content:start!important;align-items:start!important;padding:20px!important}
  html[data-layout="pro"] #app #scroll .today.sf-today-v27>.t-score-hero{grid-template-rows:minmax(216px,1fr)!important;min-height:216px;align-self:stretch!important}
  html[data-layout="pro"] #app #scroll .today.sf-today-v27 .t-score-hero .t-ring,
  html[data-layout="pro"] #app #scroll .today.sf-today-v27 .t-score-hero .t-grade,
@@ -4924,7 +4924,7 @@ shaah-section[name="today-fit"]{}
  html[data-today-fit~="compact"][data-layout] body #app #scroll .today.sf-today-v27:not(.history-day-editor){row-gap:10px!important;column-gap:12px!important}
 
  /* ---------- Hero: ring · next level · log ---------- */
- html[data-today-fit~="compact"][data-layout="pro"] body #app #scroll .today.sf-today-v27:not(.history-day-editor){grid-template-rows:136px auto auto!important}
+ html[data-today-fit~="compact"][data-layout="pro"] body #app #scroll .today.sf-today-v27:not(.history-day-editor){grid-template-rows:auto auto auto!important}
  html[data-today-hero~="compact"][data-layout="pro"] body #app #scroll .today.sf-today-v27:not(.history-day-editor)>.t-score-hero{grid-template-rows:136px!important;min-height:136px!important;gap:12px!important}
  html[data-today-hero~="compact"][data-layout="pro"] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-score-hero :is(.t-ring,.t-grade,.today-log-start,.cr-log-orb){height:136px!important;min-height:0!important}
  html[data-today-hero~="compact"][data-layout="pro"] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-score-hero :is(.today-log-start,.cr-log-orb){height:96px!important;padding:8px!important;gap:6px!important}
@@ -4980,7 +4980,7 @@ shaah-section[name="today-fit"]{}
 /* Laptop browser windows (~650px of page): a tighter tier on top of "compact". */
 
  html[data-today-fit~="tight"][data-layout] body #app #scroll .today.sf-today-v27:not(.history-day-editor){row-gap:6px!important}
- html[data-today-fit~="tight"][data-layout="pro"] body #app #scroll .today.sf-today-v27:not(.history-day-editor){grid-template-rows:104px auto auto!important;padding-top:6px!important}
+ html[data-today-fit~="tight"][data-layout="pro"] body #app #scroll .today.sf-today-v27:not(.history-day-editor){grid-template-rows:auto auto auto!important;padding-top:6px!important}
  html[data-today-hero~="tight"][data-layout="pro"] body #app #scroll .today.sf-today-v27:not(.history-day-editor)>.t-score-hero{grid-template-rows:104px!important;min-height:104px!important}
  html[data-today-hero~="tight"][data-layout="pro"] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-score-hero :is(.t-ring,.t-grade,.today-log-start,.cr-log-orb){height:104px!important}
  html[data-today-hero~="tight"][data-layout="pro"] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-score-hero :is(.today-log-start,.cr-log-orb){height:64px!important;padding:4px!important}
@@ -5030,7 +5030,7 @@ html[data-today-fit][data-layout="pro"] body #app #scroll .today.sf-today-v27:no
 
 /* ---------- "mild": between roomy and compact ---------- */
  html[data-today-fit~="mild"][data-layout] body #app #scroll .today.sf-today-v27:not(.history-day-editor){row-gap:12px!important;column-gap:14px!important}
- html[data-today-fit~="mild"][data-layout="pro"] body #app #scroll .today.sf-today-v27:not(.history-day-editor){grid-template-rows:176px auto auto!important}
+ html[data-today-fit~="mild"][data-layout="pro"] body #app #scroll .today.sf-today-v27:not(.history-day-editor){grid-template-rows:auto auto auto!important}
  html[data-today-hero~="mild"][data-layout="pro"] body #app #scroll .today.sf-today-v27:not(.history-day-editor)>.t-score-hero{grid-template-rows:176px!important;min-height:176px!important;gap:14px!important}
  html[data-today-hero~="mild"][data-layout="pro"] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-score-hero :is(.t-ring,.t-grade,.today-log-start,.cr-log-orb){height:176px!important;min-height:0!important}
  html[data-today-hero~="mild"][data-layout="pro"] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-score-hero :is(.today-log-start,.cr-log-orb){height:132px!important}
@@ -5370,3 +5370,6 @@ html[data-skin] .wg-segment.latest,.wg-segment.latest{stroke-dasharray:1;animati
 #scroll.tab-enter>*{animation:sf-tab-in .3s ease-out}
 @keyframes sf-tab-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.chk.chk-pop,.chk.chk-pop svg polyline,[data-grade].grade-flash,html[data-skin] .wg-segment.latest,.wg-segment.latest,#scroll.tab-enter>*{animation:none}}
+
+/* Hoy en Pro: la fila del score mide lo que el score (su altura la decide data-today-hero) y las filas no se estiran: sin huecos entre el score y Core Routines. */
+html[data-layout="pro"] body #app #scroll .today.sf-today-v27:not(.history-day-editor){align-content:start!important}

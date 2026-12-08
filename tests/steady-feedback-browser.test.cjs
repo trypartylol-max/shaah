@@ -8,8 +8,9 @@ async function open(t,skin='classic',profile='DEFAULT_CFG'){
   const data=fixture();data.config=loadApp().read(profile);
   data.config.people=[];data.config.tz='UTC';data.config.travel={mode:'work',auto:false,resumeOn:'',modeUpdatedAt:1792065600000};
   data.config.log=[{from:'0001-01-01',mode:'work',h:structuredClone(data.config.h),order:[...data.config.order],subs:structuredClone(data.config.subs)}];
-  const page=await openApp(t,data,{width:390,height:844});
+  const page=await openApp(t,data,{width:390,height:844},{reducedMotion:'no-preference'});
   await page.evaluate(skin=>{setSkin(skin);setTab('today');},skin);
+  await page.waitForFunction(()=>!document.getElementById('scroll').classList.contains('tab-enter')); // el fundido es solo al cambiar de pestaña
   await page.waitForFunction(()=>!_cfgFlushPromise);
   return page;
 }
@@ -56,5 +57,5 @@ test('habit and score feedback is immediate and uses short motion without moving
   const page=await open(t);await page.evaluate(()=>toggleHabit('work',todayKey()));
   assert.equal(await page.evaluate(()=>getChecked(todayKey()).work),0.5);
   const motion=await page.evaluate(()=>({page:getComputedStyle(document.querySelector('.today')).animationName,ring:getComputedStyle(document.querySelector('.t-ring svg circle:last-child')).transitionDuration}));
-  assert.equal(motion.page,'none');assert.ok(motion.ring.split(',').every(s=>parseFloat(s)<=0.2));
+  assert.equal(motion.page,'none');assert.ok(motion.ring.split(',').every(s=>parseFloat(s)<=0.8)); // el anillo se mueve suave, pero sin pasar de 0,8 s
 });

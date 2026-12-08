@@ -4,7 +4,7 @@ const {openApp}=require('./browser-helpers.cjs');
 const {loadApp}=require('./helpers.cjs');
 async function open(t){
  const a=loadApp();a.run("CFG=upgradeShaahSocialCoreConfig(CFG,'2026-10-16','regression-user').config");
- const p=await openApp(t,{config:a.read('CFG'),days:a.read('_state')});
+ const p=await openApp(t,{config:a.read('CFG'),days:a.read('_state')},undefined,{reducedMotion:'no-preference'});
  await p.clock.setFixedTime(new Date('2026-10-19T12:00:00Z'));
  await p.locator('.nav-btn[data-tab="today"]').click();
  await p.evaluate(()=>{todayRoutinesOpen=true;render();});
@@ -41,4 +41,16 @@ test('This payment lists the pay period; Tab and Enter move between days and the
  await p.keyboard.press('Escape');await p.waitForTimeout(300);
  assert.equal(await p.locator('#wg-cash-dialog').count(),0);
  assert.equal(await p.evaluate(()=>getWorkCash('2026-10-16')+getWorkCash('2026-10-17')),110);
+});
+test('opening a collapsed section and switching tab animate; with reduced motion nothing moves',async t=>{
+ const p=await open(t);
+ const lt=p.locator('.lvl-toggle:visible').first();
+ await lt.click();await p.waitForTimeout(400);
+ await p.locator('.lvl-toggle:visible').first().click();await p.waitForTimeout(60);
+ assert.ok(await p.locator('#scroll .today .sf-opened').count()>0);
+ await p.locator('.nav-btn[data-tab="stats"]').click();
+ assert.equal(await p.evaluate(()=>document.getElementById('scroll').classList.contains('tab-enter')),true);
+ await p.waitForTimeout(500);await p.emulateMedia({reducedMotion:'reduce'});
+ await p.locator('.nav-btn[data-tab="today"]').click();
+ assert.equal(await p.evaluate(()=>document.getElementById('scroll').classList.contains('tab-enter')),false);
 });

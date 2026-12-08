@@ -5071,7 +5071,7 @@ function avgW(days){const f=days.filter(d=>d.data);return f.length?Math.round(f.
 
 function ring(score,max,size,thick,col,glow){
   const r=(size-thick)/2-2,c=2*Math.PI*r,off=c-(Math.min(score,max)/max)*c,cx=size/2;
-  return`<svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" ${uiStyle(`transform:rotate(-90deg);filter:drop-shadow(0 0 ${size*.1}px ${glow});overflow:visible`)}><circle cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke="#0f0f1e" stroke-width="${thick}"/><circle cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke="${col}" stroke-width="${thick}" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${off}" ${uiStyle(`transition:stroke-dashoffset .2s cubic-bezier(.2,.8,.2,1),stroke .2s ease-out`)}/></svg>`;
+  return`<svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" ${uiStyle(`transform:rotate(-90deg);filter:drop-shadow(0 0 ${size*.1}px ${glow});overflow:visible`)}><circle cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke="#0f0f1e" stroke-width="${thick}"/><circle cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke="${col}" stroke-width="${thick}" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${off}" ${uiStyle(`transition:stroke-dashoffset .7s cubic-bezier(.2,.8,.2,1),stroke .3s ease-out`)}/></svg>`;
 }
 function chk(on,col,size){
   if(size==null)size=(window.matchMedia&&window.matchMedia("(min-width:880px)").matches)?26:22;
@@ -5932,12 +5932,23 @@ function motionPlay(root,snap){
  root.querySelectorAll('[data-grade]').forEach(e=>{const g=snap.grades.get(e);if(g!=null&&g!==e.dataset.grade)motionPulse(e,'grade-flash');});
 }
 // Al abrir una sección (niveles o rutinas) su contenido entra con un fundido corto; al refrescar no.
-function sectionsOpenState(){const r=document.querySelector('#scroll .today:not(.history-day-editor)'),m={};if(!r)return m;[1,2,3].forEach(n=>{const b=r.querySelector('.t-lvl'+n+' .lvl-b');m['l'+n]=!!b&&!b.classList.contains('cl');});const rb=r.querySelector('.t-rout');m.r=!!rb&&!rb.classList.contains('collapsed');return m;}
+function sectionTargets(){
+ const r=document.querySelector('#scroll .today:not(.history-day-editor)'),t={};if(!r)return t;
+ [1,2,3].forEach(n=>{const b=r.querySelector('.t-lvl'+n+' .lvl-b');if(b)t['l'+n]={open:!b.classList.contains('cl'),els:[b]};});
+ const rb=r.querySelector('.t-rout');if(rb)t.r={open:!rb.classList.contains('collapsed'),els:[rb.querySelector('.t-rout-body')].filter(Boolean)};
+ r.querySelectorAll('[data-today-box]').forEach(box=>{t['b:'+box.dataset.todayBox]={open:!box.classList.contains('today-box-collapsed'),els:[...box.children].filter(c=>!c.classList.contains('today-box-disclosure'))};});
+ return t;
+}
+function sectionsOpenState(){const t=sectionTargets(),m={};Object.keys(t).forEach(k=>m[k]=t[k].open);return m;}
 function revealNewlyOpen(before){
  if(!motionOK())return;
- requestAnimationFrame(()=>{const r=document.querySelector('#scroll .today:not(.history-day-editor)');if(!r)return;
-  [1,2,3].forEach(n=>{const b=r.querySelector('.t-lvl'+n+' .lvl-b');if(b&&!b.classList.contains('cl')&&!before['l'+n])motionPulse(b,'sf-opened');});
-  const rb=r.querySelector('.t-rout');if(rb&&!rb.classList.contains('collapsed')&&!before.r){const body=rb.querySelector('.t-rout-body');if(body)motionPulse(body,'sf-opened');}});
+ requestAnimationFrame(()=>{const t=sectionTargets();Object.keys(t).forEach(k=>{if(t[k].open&&before[k]===false)t[k].els.forEach(e=>motionPulse(e,'sf-opened'));});});
+}
+// Al cambiar de pestaña (no al refrescar) el contenido entra con un fundido corto.
+let lastTabFade=null;
+function tabFade(){
+ const el=document.getElementById('scroll');if(!el||!motionOK())return;
+ el.classList.remove('tab-enter');void el.offsetWidth;el.classList.add('tab-enter');clearTimeout(lastTabFade);lastTabFade=setTimeout(()=>el.classList.remove('tab-enter'),450);
 }
 // Keep local day interactions in the existing screen. Only changed text,
 // attributes and controls are patched; inputs keep their draft, selection and focus.
@@ -6082,6 +6093,7 @@ function applyTodayBoxState(root){
 }
 function toggleTodayBox(id){
   if(!Object.hasOwn(todayBoxesOpen,id))return;
+  const before=sectionsOpenState();setTimeout(()=>revealNewlyOpen(before));
   todaySectionsSession=true;
   todayBoxesOpen[id]=!todayBoxesOpen[id];
   syncTodaySections();
@@ -7073,7 +7085,7 @@ function renderRoutine(){
     <section class="cr-sequence" aria-label="${interfaceCopy("Session steps")}"><ol>${s.q.map((idx,i)=>`<li ${i===0?'aria-current="step"':''}><span>${esc(rt.steps[idx].icon)} ${esc(rt.steps[idx].label)}</span><span>${rt.steps[idx].dur}m</span></li>`).join('')}${Object.keys(s.done).map(idx=>`<li class="cr-step-done"><span>✓ ${esc(rt.steps[idx]?.label)}</span></li>`).join('')}</ol></section></div>`;
 }
 
-function setTab(t){const measurement=window.SHAAHPerformance?.start('tab_'+t);editDayKey=null;resetDayRequest=null;currentTab=t;_lastY=0;tuckNav(false);render();window.SHAAHPerformance?.finish(measurement,'ok',true);}
+function setTab(t){const measurement=window.SHAAHPerformance?.start('tab_'+t);const changed=currentTab!==t;editDayKey=null;resetDayRequest=null;currentTab=t;_lastY=0;tuckNav(false);render();if(changed)tabFade();window.SHAAHPerformance?.finish(measurement,'ok',true);}
 function setHistTab(t){histTab=t;if(t==="month"&&!histMonth)histMonth=todayKey().slice(0,7);render();}
 function monthShift(ym,d){let[y,m]=ym.split('-').map(Number);m+=d;while(m<1){m+=12;y--;}while(m>12){m-=12;y++;}return`${y}-${String(m).padStart(2,'0')}`;}
 function histMonthShift(d){
@@ -7859,7 +7871,7 @@ function workPhaseCard(key,item){
  const previous=legacy?' · '+interfaceCopy('Previous progress preserved'):'';
  const weekly=workWeeklyCash(key);
  const cash=(completed?workMilestoneRules(key)[completed-1].amount:0)+getWorkCash(key);
- return `<button type="button" class="sf-core-routine sf-work wg-card" ${phases.length?'':'disabled'} aria-label="${interfaceText('work')}${previous} · ${scoreLabel} · ${progress}. ${esc(action)}" ${ui('click','workPhaseAdvance',key)}><span class="wg-head"><span>💼 ${interfaceText('work')}</span><span class="wg-points"><bdi dir="ltr">${points}/${item.pts}</bdi></span></span><span class="wg-row"><span class="wg-daily"><span>${interfaceText('today')}</span><strong>₪${cash.toLocaleString(interfaceLanguage)}</strong></span>${workGeometry(phases.length,completed)}<span class="wg-weekly"><span>${interfaceText('thisWeek')}</span><strong>≈ ₪${weekly.total.toLocaleString(interfaceLanguage)}</strong></span></span></button>`;
+ return `<button type="button" class="sf-core-routine sf-work wg-card" ${phases.length?'':'disabled'} aria-label="${interfaceText('work')}${previous} · ${scoreLabel} · ${progress}. ${esc(action)}" ${ui('click','workPhaseAdvance',key)}><span class="wg-head"><span>💼 ${interfaceText('work')}</span><span class="wg-points"><bdi dir="ltr">${points}/${item.pts}</bdi></span></span><span class="wg-row"><span class="wg-daily"><span>${interfaceText('today')}</span><strong data-count="${cash}" data-count-pre="₪">₪${cash.toLocaleString(interfaceLanguage)}</strong></span>${workGeometry(phases.length,completed)}<span class="wg-weekly"><span>${interfaceText('thisWeek')}</span><strong data-count="${weekly.total}" data-count-pre="≈ ₪">≈ ₪${weekly.total.toLocaleString(interfaceLanguage)}</strong></span></span></button>`;
 }
 function coreHabitCard(key,item){const state=getChecked(key)[item.id];return `<section class="sf-core-routine sf-core-extra"><div class="sf-work-head"><div class="sf-core-icon">${esc(item.icon)}</div><div class="sf-work-info"><div class="r-lab">${esc(item.label)}</div><div class="r-sub"><bdi dir="ltr">${Math.round(item.pts*doneFrac(state))}/${item.pts}</bdi></div></div></div><div class="sf-core-actions">${socialButton(interfaceCopy(state?'Uncheck':'Complete'),'toggleHabit',[item.id,key],!!state)}</div></section>`;}
 

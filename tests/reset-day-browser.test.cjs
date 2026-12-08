@@ -1,6 +1,6 @@
 const {test}=require('node:test');const assert=require('node:assert/strict');const {openApp}=require('./browser-helpers.cjs');
 for(const width of [390,1440])test(`animated X confirmation cancels safely and deletes the whole day after confirm at ${width}px`,async t=>{
- const p=await openApp(t,undefined,{width,height:900});
+ const p=await openApp(t,undefined,{width,height:900},{reducedMotion:'no-preference'});
  const otherDays=await p.evaluate(()=>JSON.stringify(Object.fromEntries(Object.entries(_state).filter(([k])=>k!==todayKey()))));
  await p.evaluate(()=>{setHabitState('meditation',todayKey(),true);setPeople(todayKey(),['pold01']);setNote(todayKey(),'Synthetic private note');dayLogAdd('Synthetic manual',dayLogNowISO(),null);setTab('today');window.resetBefore=JSON.stringify(_state);window.configBefore=JSON.stringify(CFG)});
  await p.evaluate(()=>{const el=document.getElementById('scroll');el.scrollTop=el.scrollHeight});

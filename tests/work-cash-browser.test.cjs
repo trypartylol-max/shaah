@@ -42,15 +42,22 @@ test('This payment lists the pay period; Tab and Enter move between days and the
  assert.equal(await p.locator('#wg-cash-dialog').count(),0);
  assert.equal(await p.evaluate(()=>getWorkCash('2026-10-16')+getWorkCash('2026-10-17')),110);
 });
-test('opening a collapsed section and switching tab animate; with reduced motion nothing moves',async t=>{
+test('sections unfold and fold with a height animation; tab switches fade; nothing moves with reduced motion',async t=>{
  const p=await open(t);
- const lt=p.locator('.lvl-toggle:visible').first();
- await lt.click();await p.waitForTimeout(400);
- await p.locator('.lvl-toggle:visible').first().click();await p.waitForTimeout(60);
- assert.ok(await p.locator('#scroll .today .sf-opened').count()>0);
+ const anims=()=>p.evaluate(()=>document.getAnimations().filter(a=>a.effect?.target?.matches?.('.lvl-b,.t-rout-body,[data-today-box] > *')).length);
+ await p.evaluate(()=>toggleLvl(2));await p.waitForTimeout(40);
+ assert.ok(await anims()>0,'closing animates');
+ await p.waitForTimeout(400);assert.equal(await p.evaluate(()=>lvlOpen[2]),false);
+ await p.evaluate(()=>toggleLvl(2));await p.waitForTimeout(40);
+ assert.ok(await anims()>0,'opening animates');
+ await p.evaluate(()=>toggleTodayBox('social'));await p.waitForTimeout(40);
+ assert.ok(await anims()>0,'boxes animate too');
+ await p.waitForTimeout(500);
  await p.locator('.nav-btn[data-tab="stats"]').click();
  assert.equal(await p.evaluate(()=>document.getElementById('scroll').classList.contains('tab-enter')),true);
  await p.waitForTimeout(500);await p.emulateMedia({reducedMotion:'reduce'});
  await p.locator('.nav-btn[data-tab="today"]').click();
  assert.equal(await p.evaluate(()=>document.getElementById('scroll').classList.contains('tab-enter')),false);
+ await p.evaluate(()=>toggleLvl(3));
+ assert.equal(await anims(),0);assert.equal(await p.evaluate(()=>lvlOpen[3]),false);
 });

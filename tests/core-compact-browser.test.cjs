@@ -10,8 +10,10 @@ test('compact routine parity across every selectable skin, widths and credit sta
   await page.evaluate(s=>setSkin(s),skin);
   for(const width of [320,390,768,879,880,1024,1440,1920]){
    await page.setViewportSize({width,height:1000});
+   await page.waitForTimeout(120); // display-adaptation ajusta medidas tras el resize (con debounce)
    for(const credit of [false,0.5,true]){
     await page.evaluate(v=>{const d=_state[todayKey()];d.checks.production=v;d.checks.wod=v;todayRoutinesOpen=true;render()},credit);
+    await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
     const measures=[];
     for(const id of ['production','wod']){
      const card=page.locator(`[data-routine-card="${id}"]`);
@@ -20,7 +22,7 @@ test('compact routine parity across every selectable skin, widths and credit sta
      const m=await card.evaluate(e=>{const r=e.getBoundingClientRect();return {w:r.width,h:r.height,overflow:e.scrollWidth>e.clientWidth+1,buttons:[...e.querySelectorAll('button')].map(b=>{const q=b.getBoundingClientRect();return {w:q.width,h:q.height,y:q.y,bottom:q.bottom<=r.bottom+1}})}});
      assert.equal(m.overflow,false,`${skin} ${width}`);assert.ok(m.buttons.every(b=>b.h>=42&&b.bottom));assert.ok(Math.max(...m.buttons.map(b=>b.w))-Math.min(...m.buttons.map(b=>b.w))<1);assert.ok(Math.max(...m.buttons.map(b=>b.y))-Math.min(...m.buttons.map(b=>b.y))<1);measures.push(m);
     }
-    assert.ok(Math.abs(measures[0].w-measures[1].w)<1);assert.ok(Math.abs(measures[0].h-measures[1].h)<1,`${skin} ${width} symmetric height`);
+    assert.ok(Math.abs(measures[0].w-measures[1].w)<1,`${skin} ${width} ${credit} widths ${measures[0].w} ${measures[1].w}`);assert.ok(Math.abs(measures[0].h-measures[1].h)<1,`${skin} ${width} symmetric height`);
     assert.equal(await page.evaluate(()=>document.querySelector('#scroll').scrollWidth<=innerWidth),true);
    }
   }

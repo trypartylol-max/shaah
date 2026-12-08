@@ -45,8 +45,8 @@
     // A tier fits only if Today ends above the limit and #scroll itself does not overflow.
     for (const tier of TIERS) { setFit(tier); const r = room(); if (r >= 0 && scroll.scrollHeight <= scroll.clientHeight) { chosen = tier; spare = r; break; } }
     setFit(chosen);
-    // Leftover space: in Pro the Day Note may grow up to three lines of text; the rest
-    // spreads evenly between the blocks, keeping a margin at the bottom (Customize etc.).
+    // Leftover space: in Pro the Day Note may grow up to three lines of text; in Standard the
+    // rest spreads evenly between the blocks, keeping a margin at the bottom (Customize etc.).
     const pro = root.getAttribute('data-layout') === 'pro';
     let left = spare / scale - (pro ? 40 : 20);
     if (left > 0) {
@@ -62,7 +62,8 @@
       }
       // The rest spreads between rows and under the Core heading; Standard also widens the
       // horizontal gaps by the same amount so boxes keep even spacing (sección today-fit de source/app.css).
-      let gap = pro ? Math.min(24, Math.floor(left / 4)) : Math.min(20, Math.floor(left / 5));
+      // In Pro the blocks stay tight together (no empty bands between score and Core).
+      let gap = pro ? 0 : Math.min(20, Math.floor(left / 5));
       // The extra gap must never create scrolling: shrink it until #scroll no longer overflows.
       const overflows = () => room() < 0 || scroll.scrollHeight > scroll.clientHeight;
       const overflowBefore = scroll.scrollHeight > scroll.clientHeight;

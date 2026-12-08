@@ -5367,8 +5367,6 @@ html .wg-cash-dialog .wg-cash-field input:focus{border-bottom-color:var(--work-g
 @keyframes grade-flash{0%{opacity:.65}25%{opacity:1;text-shadow:0 0 14px currentColor}100%{opacity:.65}}
 html[data-skin] .wg-segment.latest,.wg-segment.latest{stroke-dasharray:1;animation:wg-draw .55s cubic-bezier(.2,.8,.2,1) both}
 @keyframes wg-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-#scroll .today .sf-opened{animation:sf-opened .38s cubic-bezier(.2,.8,.2,1)}
 #scroll.tab-enter>*{animation:sf-tab-in .3s ease-out}
 @keyframes sf-tab-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@keyframes sf-opened{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.chk.chk-pop,.chk.chk-pop svg polyline,[data-grade].grade-flash,html[data-skin] .wg-segment.latest,.wg-segment.latest,#scroll .today .sf-opened,#scroll.tab-enter>*{animation:none}}
+@media (prefers-reduced-motion:reduce){.chk.chk-pop,.chk.chk-pop svg polyline,[data-grade].grade-flash,html[data-skin] .wg-segment.latest,.wg-segment.latest,#scroll.tab-enter>*{animation:none}}

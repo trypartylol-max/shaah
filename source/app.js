@@ -5109,9 +5109,8 @@ function loadLvl(){
   const v=(CFG&&CFG.lvlOpen&&typeof CFG.lvlOpen==='object')?CFG.lvlOpen:get(lvlKey());
   if(v&&typeof v==='object')lvlOpen={1:v[1]!==false,2:v[2]!==false,3:v[3]!==false};
 }
-function toggleLvl(n){
+function toggleLvlNow(n){
   if(editDayKey)return;                       // History no pliega
-  const before=sectionsOpenState();setTimeout(()=>revealNewlyOpen(before));
   if(todaySectionsSession){lvlOpen[n]=!lvlOpen[n];syncTodaySections();return;}
   lvlOpen[n]=!lvlOpen[n];haptic(9);
   set(lvlKey(),lvlOpen);                    // instantaneo y sobrevive sin red
@@ -5903,6 +5902,7 @@ function render(){
   else if(currentTab==="history")uiHTML(el,bar+renderHistory());
   if(currentTab!=="today"){const note=document.createElement("div");uiHTML(note,dayNoteHTML(todayKey(),true));el.append(note.firstElementChild);}
   syncComboDisclosureDOM();
+  resumeSectionReveal();
   renderTour();
   renderResume();
   initScrollHide();
@@ -5936,14 +5936,49 @@ function sectionTargets(){
  const r=document.querySelector('#scroll .today:not(.history-day-editor)'),t={};if(!r)return t;
  [1,2,3].forEach(n=>{const b=r.querySelector('.t-lvl'+n+' .lvl-b');if(b)t['l'+n]={open:!b.classList.contains('cl'),els:[b]};});
  const rb=r.querySelector('.t-rout');if(rb)t.r={open:!rb.classList.contains('collapsed'),els:[rb.querySelector('.t-rout-body')].filter(Boolean)};
- r.querySelectorAll('[data-today-box]').forEach(box=>{t['b:'+box.dataset.todayBox]={open:!box.classList.contains('today-box-collapsed'),els:[...box.children].filter(c=>!c.classList.contains('today-box-disclosure'))};});
+ r.querySelectorAll('[data-today-box]').forEach(box=>{t['b:'+box.dataset.todayBox]={open:!box.classList.contains('today-box-collapsed'),els:[...box.children].filter(c=>!c.matches('.today-box-disclosure,.sec,.today-box-head'))};});
  return t;
 }
 function sectionsOpenState(){const t=sectionTargets(),m={};Object.keys(t).forEach(k=>m[k]=t[k].open);return m;}
+// Abrir y cerrar secciones de Hoy: la altura se despliega o se recoge (Web Animations; nada si se pide reducir movimiento).
+function sectionAnimate(el,open,elapsed=0){
+ const h=el.getBoundingClientRect().height;if(!h||!el.animate)return Promise.resolve();
+ const keep={overflow:el.style.overflow,boxSizing:el.style.boxSizing};el.style.overflow='hidden';el.style.boxSizing='border-box';
+ const cs=getComputedStyle(el),pad=[cs.paddingTop,cs.paddingBottom],mar=[cs.marginTop,cs.marginBottom];
+ const full={height:h+'px',opacity:1,paddingTop:pad[0],paddingBottom:pad[1],marginTop:mar[0],marginBottom:mar[1]},zero={height:'0px',opacity:0,paddingTop:'0px',paddingBottom:'0px',marginTop:'0px',marginBottom:'0px'};
+ const a=el.animate(open?[zero,full]:[full,zero],{duration:open?340:240,easing:open?'cubic-bezier(.2,.8,.2,1)':'cubic-bezier(.4,0,.6,1)'});if(elapsed)a.currentTime=elapsed;
+ return a.finished.catch(()=>{}).then(()=>{el.style.overflow=keep.overflow;el.style.boxSizing=keep.boxSizing;});
+}
+function sectionEls(keys){const t=sectionTargets();return keys.flatMap(k=>t[k]?t[k].els:[]).filter(e=>e&&e.offsetParent);}
+let sectionReveal=null;
 function revealNewlyOpen(before){
  if(!motionOK())return;
- requestAnimationFrame(()=>{const t=sectionTargets();Object.keys(t).forEach(k=>{if(t[k].open&&before[k]===false)t[k].els.forEach(e=>motionPulse(e,'sf-opened'));});});
+ const t=sectionTargets(),keys=Object.keys(t).filter(k=>t[k].open&&before[k]===false);
+ if(!keys.length)return;
+ sectionReveal={keys,t0:performance.now()};
+ keys.forEach(k=>t[k].els.forEach(e=>{if(e.offsetParent)sectionAnimate(e,true);}));
 }
+// Si la pantalla se rehace mientras una sección se está abriendo (p. ej. al guardar la preferencia),
+// la animación sigue en el elemento nuevo desde donde iba.
+function resumeSectionReveal(){
+ if(!sectionReveal||!motionOK())return;
+ const elapsed=performance.now()-sectionReveal.t0;if(elapsed>=320){sectionReveal=null;return;}
+ const t=sectionTargets();sectionReveal.keys.forEach(k=>(t[k]&&t[k].open?t[k].els:[]).forEach(e=>{if(e.offsetParent&&!e.getAnimations().length)sectionAnimate(e,true,elapsed);}));
+}
+let sectionBusy=false;
+// Cierra con animación (si toca) y luego aplica el cambio; al abrir, aplica y despliega.
+function sectionToggle(closingKeys,apply){
+ if(sectionBusy)return;
+ const before=sectionsOpenState();
+ const els=motionOK()?sectionEls(closingKeys.filter(k=>before[k])):[];
+ if(!els.length){apply();revealNewlyOpen(before);return;}
+ sectionBusy=true;
+ Promise.all(els.map(e=>sectionAnimate(e,false))).then(()=>{sectionBusy=false;els.forEach(e=>{e.style.visibility='hidden';});apply();els.forEach(e=>{e.style.visibility='';});revealNewlyOpen(before);});
+}
+function toggleLvl(n){if(editDayKey)return;sectionToggle(['l'+n],()=>toggleLvlNow(n));}
+function toggleTodayRoutines(el){sectionToggle(['r'],()=>toggleTodayRoutinesNow(el));}
+function toggleTodayBox(id){sectionToggle(['b:'+id],()=>toggleTodayBoxNow(id));}
+function toggleTodaySections(){const closing=todaySectionsExpanded();sectionToggle(closing?Object.keys(sectionsOpenState()).filter(k=>k!=='b:'+TODAY_ALL_EXCLUDED):[],()=>toggleTodaySectionsNow());}
 // Al cambiar de pestaña (no al refrescar) el contenido entra con un fundido corto.
 let lastTabFade=null;
 function tabFade(){
@@ -6091,9 +6126,8 @@ function applyTodayBoxState(root){
     [...box.children].filter(child=>child!==button).forEach(child=>{child.inert=!open;});
   });
 }
-function toggleTodayBox(id){
+function toggleTodayBoxNow(id){
   if(!Object.hasOwn(todayBoxesOpen,id))return;
-  const before=sectionsOpenState();setTimeout(()=>revealNewlyOpen(before));
   todaySectionsSession=true;
   todayBoxesOpen[id]=!todayBoxesOpen[id];
   syncTodaySections();
@@ -6137,8 +6171,7 @@ function syncTodaySections(){
     }
   });
 }
-function toggleTodaySections(){
-  const before=sectionsOpenState();setTimeout(()=>revealNewlyOpen(before));
+function toggleTodaySectionsNow(){
   const open=!todaySectionsExpanded();
   todaySectionsSession=true;
   todayRoutinesOpen=open;
@@ -6146,8 +6179,7 @@ function toggleTodaySections(){
   [1,2,3].forEach(n=>{lvlOpen[n]=open;});
   syncTodaySections();
 }
-function toggleTodayRoutines(el){
-  const before=sectionsOpenState();setTimeout(()=>revealNewlyOpen(before));
+function toggleTodayRoutinesNow(el){
   todaySectionsSession=true;
   todayRoutinesOpen=!todayRoutinesOpen;
   syncTodaySections();

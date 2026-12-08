@@ -2711,7 +2711,7 @@ html[data-skin] button:focus-visible,html[data-skin] [role="button"]:focus-visib
 .skin-preview-glow i{background:linear-gradient(90deg,#487aff,#45dded)}
 html[data-skin="glow"] .t-ring>svg{filter:drop-shadow(0 0 7px #527dff88) drop-shadow(0 0 15px #935cff55)!important}
 html[data-skin="glow"] .t-ring>svg>circle:first-child{stroke:#202640}
-html[data-skin="glow"] .t-ring>svg>circle:last-child{stroke:#8292ff;transition:stroke-dashoffset .35s ease-out,stroke .2s ease-out!important}
+html[data-skin="glow"] .t-ring>svg>circle:last-child{stroke:#8292ff;transition:stroke-dashoffset .7s cubic-bezier(.2,.8,.2,1),stroke .3s ease-out!important}
 html[data-skin="glow"] .t-ring::before{content:"";position:absolute;inset:3px;border:1px solid #7b69ff33;border-radius:50%;box-shadow:0 0 22px #7757ff22;pointer-events:none;animation:shaah-glow-breathe 5s ease-in-out infinite}
 html[data-skin="glow"] .sf-work-reference{border-color:#4267ab!important;box-shadow:inset 0 0 24px #4168ff0c}
 html[data-skin="glow"] .sf-work-reference .sf-work-progress{gap:7px}
@@ -5358,6 +5358,8 @@ html .wg-cash-dialog .wg-cash-field input:focus{border-bottom-color:var(--work-g
 @keyframes grade-flash{0%{opacity:.65}25%{opacity:1;text-shadow:0 0 14px currentColor}100%{opacity:.65}}
 html[data-skin] .wg-segment.latest,.wg-segment.latest{stroke-dasharray:1;animation:wg-draw .55s cubic-bezier(.2,.8,.2,1) both}
 @keyframes wg-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-#scroll .today .sf-opened{animation:sf-opened .3s cubic-bezier(.2,.8,.2,1)}
-@keyframes sf-opened{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.chk.chk-pop,.chk.chk-pop svg polyline,[data-grade].grade-flash,html[data-skin] .wg-segment.latest,.wg-segment.latest,#scroll .today .sf-opened{animation:none}}
+#scroll .today .sf-opened{animation:sf-opened .38s cubic-bezier(.2,.8,.2,1)}
+#scroll.tab-enter>*{animation:sf-tab-in .3s ease-out}
+@keyframes sf-tab-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes sf-opened{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.chk.chk-pop,.chk.chk-pop svg polyline,[data-grade].grade-flash,html[data-skin] .wg-segment.latest,.wg-segment.latest,#scroll .today .sf-opened,#scroll.tab-enter>*{animation:none}}

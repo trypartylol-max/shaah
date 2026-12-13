@@ -5340,6 +5340,8 @@ dialog.wg-cash-dialog.closing::backdrop{animation:wg-fade-out .18s ease forwards
 .wg-cash-dialog input:focus,.wg-cash-dialog input:focus-visible,html[data-skin] .wg-cash-dialog input:focus-visible{outline:none;box-shadow:none}
 html .wg-cash-dialog .wg-cash-field input{background:transparent;border:0;border-bottom:1px solid var(--skin-edge,#333);border-radius:0;color:inherit}
 html .wg-cash-dialog .wg-cash-field input:focus{border-bottom-color:var(--work-geom,#9cebd5)}
+/* iOS hace zoom a toda la página al enfocar un input de menos de 16px y no lo deshace al cerrar: nunca por debajo de 16px. */
+html .wg-cash-dialog .wg-cash-field input{font-size:max(16px,1em)}
 .wg-cash-rows{margin:2px 0 0}
 .wg-cash-row{display:grid;grid-template-columns:1fr 72px 112px;align-items:center;gap:12px;padding:6px 8px;margin:0 -8px;border-radius:10px;font-size:14px}
 .wg-cash-row+.wg-cash-row{border-top:1px solid var(--skin-edge,#222)}

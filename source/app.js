@@ -4005,6 +4005,11 @@ const interfaceCopies = {
   "paid on": ["paid on", "entra el", "נכנס ב"],
   "Milestones": ["Milestones", "Milestones", "אבני דרך"],
   "Total": ["Total", "Total", "סה״כ"],
+  "Payments": ["Payments", "Pagos", "תשלומים"],
+  "in progress": ["in progress", "en curso", "בתהליך"],
+  "{count} days": ["{count} days", "{count} días", "{count} ימים"],
+  "1 day": ["1 day", "1 día", "יום אחד"],
+  "avg {amount}": ["avg {amount}", "media {amount}", "ממוצע {amount}"],
   "below the first milestone": ["below the first milestone", "sin llegar al primer milestone", "מתחת לאבן הדרך הראשונה"],
   "Work earned below the first milestone (₪)": ["Work earned below the first milestone (₪)", "Work ganado sin llegar al primer milestone (₪)", "Work מתחת לאבן הדרך הראשונה (₪)"],
   "No level 2 habits": ["No level 2 habits", "Sin hábitos de nivel 2", "אין הרגלים ברמה 2"],
@@ -6668,7 +6673,7 @@ function renderStatsUpdate(container,bar){
     !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const bars=new Map();
   if(animate)for(const node of container.querySelectorAll('[data-stats-bar]')){
-    const axis=node.dataset.statsBar.startsWith('grade-')?'width':'height';
+    const axis=/^(grade|pay)-/.test(node.dataset.statsBar)?'width':'height';
     if(node.getClientRects().length)bars.set(node.dataset.statsBar,{axis,size:getComputedStyle(node)[axis],target:node.dataset.statsValue});
   }
   uiHTML(container,bar+renderStats());
@@ -6743,6 +6748,7 @@ function renderStats(){
     ${statsHabitGrid(review)}
     ${proWeekComparison()}
     ${total>=2?`<div><div class="sec"><span class="sec-ico" aria-hidden="true">📈</span><span>${interfaceText('fourWeekTrend')}</span></div><div class="card"><div ${uiStyle(`display:flex;align-items:flex-end;gap:8px;height:90px;padding-top:20px`)}>${getWeeks().map((week,wi)=>{const a=avgW(week),recorded=week.some(d=>d.data),g=recorded?GRADE(a,100):null,bh=recorded?Math.max((a/100)*72,6):4;return`<div ${uiStyle(`flex:1;display:flex;flex-direction:column;align-items:center;gap:6px`)}>${recorded?`<div ${uiStyle(`font-size:14.5px;color:${g.c}`)}>${a}</div>`:("<div "+uiStyle("font-size:14.5px")+">&nbsp;</div>")}<div data-stats-bar="week-${wi}" data-stats-value="${bh}" ${uiStyle(`width:100%;border-radius:5px 5px 0 0;height:${bh}px;background:${g?g.c+"28":"#0f0f1e"};border:1px solid ${g?g.c+"44":"#161626"};border-bottom:none`)}></div><div ${uiStyle(`font-size:14px;color:#9090aa`)}>${interfaceCopy("W{count}").replace("{count}",4-wi)}</div></div>`;}).join("")}</div><div ${uiStyle(`height:1px;background:#111120`)}></div></div></div>`:""}
+    ${statsPayHistory()}
     <section class="stats-consistency" aria-label="${interfaceCopy("Consistency by weekday")}">${renderWeekday()}</section>
     ${total>0?`<details class="stats-details"><summary><span class="sec-ico" aria-hidden="true">🎓</span><span>${interfaceText('gradeDistribution')}</span></summary><div class="stats-detail-content"><div><div class="card">${[["S+",100],["S",88],["A",78],["B",65],["C",50],["D",30],["F",0]].map(([l,t])=>{const count=allDays.filter(([,d])=>GRADE(d.score,d.max).l===l).length,pct=total?(count/total)*100:0,gc=GRADE(t,100);return`<div ${uiStyle(`display:flex;align-items:center;gap:12px;margin-bottom:11px`)}><div ${uiStyle(`font-family:'Bebas Neue';font-size:19px;color:${count>0?gc.c:"#1e1e2e"};width:14px;text-align:center`)}>${l}</div><div ${uiStyle(`flex:1;height:5px;border-radius:99px;background:#0f0f1e;overflow:hidden`)}><div data-stats-bar="grade-${l}" data-stats-value="${pct}" ${uiStyle(`height:100%;width:${pct}%;background:${gc.c};border-radius:99px`)}></div></div><div ${uiStyle(`font-family:'Bebas Neue';font-size:15px;color:${count>0?gc.c:"#1e1e2e"};width:22px;text-align:right`)}>${count}</div><div ${uiStyle(`font-size:14.5px;color:#8888a4;width:32px;text-align:right`)}>${pct>0?Math.round(pct)+"%":""}</div></div>`;}).join("")}</div></div></div></details>`:""}
     ${socialOwnTab()?"":renderWhoToSee()}
@@ -7834,6 +7840,28 @@ function wgMoney(n){return `<bdi dir="ltr">₪${Math.round(n).toLocaleString(int
 function wgPayDay(key){const {to}=workPayPeriod(key);return keyMinus(to,-2);}
 function wgCashTotals(key){const days=wgPeriodDays(key);let ms=0,ex=0;days.forEach(d=>{ms+=wgMilestoneCash(d);ex+=getWorkCash(d);});return {ms,ex,total:ms+ex};}
 function wgCashTotalHTML(key){const t=wgCashTotals(key);return `<span>${interfaceCopy('Total')}<small>${interfaceCopy('Milestones')} ${wgMoney(t.ms)} · ${interfaceCopy('Work extra')} ${wgMoney(t.ex)}</small></span><strong>${wgMoney(t.total)}</strong>`;}
+// Stats › Payments: one row per pay period (1–7, 8–15, 16–22, 23–end), newest first, same totals as "This payment".
+function statsPayRows(limit){
+ const today=todayKey(),first=Object.keys(_state).filter(k=>DATE_RE.test(k)).sort()[0],rows=[];
+ if(!first)return rows;
+ for(let key=today,n=0;n<limit;n++){
+  const p=workPayPeriod(key);if(p.to<first)break;
+  const t=wgCashTotals(key),days=wgPeriodDays(key);
+  rows.push({from:p.from,to:p.to,pay:wgPayDay(key),ms:t.ms,ex:t.ex,total:t.total,worked:days.filter(d=>wgMilestoneCash(d)||getWorkCash(d)).length,current:p.from<=today&&today<=p.to});
+  key=keyMinus(p.from,1);
+ }
+ // Drop empty periods at the old end; keep gaps in between (weeks off are information).
+ while(rows.length&&!rows.at(-1).total)rows.pop();
+ return rows;
+}
+function statsPayHistory(){
+ const rows=statsPayRows(12);if(!rows.length)return '';
+ const fmt=(d,o)=>new Date(d+'T12:00:00').toLocaleDateString(interfaceLanguage,o);
+ const range=r=>{const mon=fmt(r.to,{month:'short'}),dd=`${fmt(r.from,{day:'numeric'})}–${fmt(r.to,{day:'numeric'})}`;return interfaceLanguage==='en'?`${mon} ${dd}`:`${dd} ${mon}`;};
+ const max=Math.max(...rows.map(r=>r.total),1),closed=rows.filter(r=>!r.current);
+ const avg=closed.length?closed.reduce((n,r)=>n+r.total,0)/closed.length:0;
+ return `<section class="stats-pay" aria-labelledby="stats-pay-title"><div class="sec"><span class="sec-ico" aria-hidden="true">💼</span><span id="stats-pay-title">${interfaceCopy('Payments')}</span>${avg?`<span class="stats-pay-avg">${interfaceCopy('avg {amount}').replace('{amount}',()=>wgMoney(avg))}</span>`:''}</div><div class="card stats-pay-card"><ol class="stats-pay-list">${rows.map(r=>{const pct=r.total/max*100;return `<li class="stats-pay-row${r.current?' is-current':''}${r.total?'':' is-empty'}"><div class="stats-pay-when"><b>${esc(range(r))}</b><small>${r.current?interfaceCopy('in progress'):`${interfaceCopy('paid on')} ${esc(fmt(r.pay,{day:'numeric',month:'short'}))}`}${r.worked?` · ${r.worked===1?interfaceCopy('1 day'):interfaceCopy('{count} days').replace('{count}',r.worked)}`:''}</small></div><div class="stats-pay-track" aria-hidden="true"><i class="stats-pay-ms" data-stats-bar="pay-${r.from}" data-stats-value="${pct}" ${uiStyle(`width:${pct}%`)}><i class="stats-pay-ex" ${uiStyle(`width:${r.total?r.ex/r.total*100:0}%`)}></i></i></div><div class="stats-pay-amt"><span class="stats-pay-num">${r.total?wgMoney(r.total):'—'}</span>${r.ex?`<small>${interfaceCopy('Work extra')} ${wgMoney(r.ex)}</small>`:''}</div></li>`;}).join('')}</ol></div></section>`;
+}
 function wgCashDialogHTML(){
  const v=wgCashView;if(!v)return '';
  if(v.mode==='day')return `<section class="wg-cash-card"><h2 id="wg-cash-title">${interfaceCopy('Work extra')}</h2><p class="wg-cash-sub">${esc(wgDayLabel(v.key))} · ${interfaceCopy('below the first milestone')}</p><div class="wg-cash-big">${wgCashInput(v.key,true)}</div><button type="button" class="sf-button sf-primary" ${ui('click','wgCashClose')}>${interfaceCopy('Done')}</button></section>`;

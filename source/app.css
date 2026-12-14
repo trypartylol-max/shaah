@@ -5375,3 +5375,19 @@ html[data-skin] .wg-segment.latest,.wg-segment.latest{stroke-dasharray:1;animati
 
 /* Hoy en Pro: la fila del score mide lo que el score (su altura la decide data-today-hero) y las filas no se estiran: sin huecos entre el score y Core Routines. */
 html[data-layout="pro"] body #app #scroll .today.sf-today-v27:not(.history-day-editor){align-content:start!important}
+
+/* Stats › Payments (one row per pay period) */
+.stats-pay .sec{display:flex;align-items:baseline;gap:8px}.stats-pay-avg{margin-left:auto;font-size:13px;font-weight:400;color:#adadbf;letter-spacing:0;text-transform:none}
+.stats-pay-card{padding:6px 16px}.stats-pay-list{list-style:none;margin:0;padding:0}
+.stats-pay-row{display:grid;grid-template-columns:150px 1fr 130px;align-items:center;gap:14px;padding:11px 0;border-top:1px solid color-mix(in srgb,currentColor 10%,transparent)}
+.stats-pay-row:first-child{border-top:0}
+.stats-pay-when b{display:block;font-size:15px;font-weight:600}.stats-pay-when small,.stats-pay-amt small{display:block;font-size:12.5px;color:#8888a4;margin-top:2px}
+.stats-pay-track{height:6px;border-radius:99px;background:color-mix(in srgb,currentColor 8%,transparent);overflow:hidden}
+.stats-pay-ms{display:flex;justify-content:flex-end;height:100%;border-radius:99px;background:#4ade80;overflow:hidden}
+.stats-pay-ex{display:block;height:100%;background:#facc15}
+.stats-pay-amt{text-align:right}.stats-pay-num{font-family:'Bebas Neue',sans-serif;font-size:21px;letter-spacing:.03em;font-variant-numeric:tabular-nums}
+.stats-pay-row.is-current .stats-pay-ms{background:repeating-linear-gradient(-45deg,#4ade80 0 6px,#4ade80b0 6px 12px)}
+.stats-pay-row.is-current .stats-pay-when b::after{content:"";display:inline-block;width:6px;height:6px;margin-left:7px;border-radius:50%;background:#4ade80;vertical-align:middle}
+.stats-pay-row.is-empty{opacity:.5}
+@media(max-width:879px){.stats-pay-row{grid-template-columns:1fr auto;gap:6px 12px}.stats-pay-track{grid-column:1/-1;grid-row:2}}
+html[data-skin="matrix"] .stats-pay-when small,html[data-skin="matrix"] .stats-pay-avg{color:var(--skin-muted)}

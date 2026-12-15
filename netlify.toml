@@ -1,0 +1,7 @@
+# SHAAH se publica en GitHub Pages (raíz de main). Netlify solo se usa para
+# las Deploy Previews de los PR, que no gastan créditos.
+# Cada deploy de producción en Netlify cuesta 15 créditos (de 300 al mes),
+# así que se cancela: el comando `ignore` termina con 0 en producción y
+# Netlify omite ese build. Previews y branch deploys siguen igual.
+[build]
+  ignore = 'test "$CONTEXT" = "production"'

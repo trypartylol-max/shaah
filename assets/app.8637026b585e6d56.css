@@ -5359,6 +5359,14 @@ html .wg-cash-dialog .wg-cash-field input{font-size:max(16px,1em)}
 .wg-cash-total>span{display:flex;flex-direction:column;gap:3px}
 .wg-cash-total small{font-size:13px;opacity:.85}
 .wg-cash-total strong{font-size:30px;font-weight:500;color:var(--skin-text,#e2e2e2);font-variant-numeric:tabular-nums}
+.wg-cash-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.wg-cash-titles{display:flex;flex-direction:column;gap:6px;min-width:0}
+.wg-cash-titles .wg-cash-sub{margin:0}
+.wg-cash-nav{display:flex;gap:8px;flex:none}
+html .wg-cash-dialog .wg-cash-nav-btn{width:38px;height:38px;min-height:0;display:grid;place-items:center;padding:0;margin:0;border-radius:50%;border:1px solid var(--skin-edge,#333);background:transparent;box-shadow:none;color:var(--skin-text,#e2e2e2);cursor:pointer;-webkit-tap-highlight-color:transparent}
+html .wg-cash-dialog .wg-cash-nav-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+html .wg-cash-dialog .wg-cash-nav-btn:disabled{opacity:.28;cursor:default}
+html .wg-cash-dialog .wg-cash-nav-btn:focus-visible{outline:none;border-color:var(--work-geom,#9cebd5)}
 
 /* Movimiento suave (2026-12-08) */
 .chk.chk-pop{animation:chk-pop .42s cubic-bezier(.3,1.6,.5,1)}

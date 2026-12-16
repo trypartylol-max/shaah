@@ -1445,6 +1445,7 @@ const UI_ACTIONS=Object.freeze({
   workMilestonesSave:uiRule('click',[],()=>workMilestonesSave(),true),
   workPhaseAdvance:uiRule('click',['string'],(n,e,k)=>workCardTap(e,k),true),
   wgCashClose:uiRule('click',[],()=>wgCashClose()),
+  wgCashShift:uiRule('click',['number'],(n,e,d)=>wgCashShift(d),true),
   workPhaseToggle:uiRule('click',['string'],(n,e,k)=>workPhaseToggle(k)),
   workPhaseSet:uiRule('click',['string','number'],(n,e,k,v)=>workPhaseSet(k,v),true),
   socialDraftLocation:uiRule('change',['string'],(n,e,id)=>socialDraftLocation(id,n.checked)),
@@ -4002,6 +4003,9 @@ const interfaceCopies = {
   "How was your day?": ["How was your day?", "¿Cómo fue tu día?", "איך עבר היום?"],
   "Work extra": ["Work extra", "Work extra", "Work נוסף"],
   "This payment": ["This payment", "Este pago", "תשלום זה"],
+  "Payment": ["Payment", "Pago", "תשלום"],
+  "Previous payment": ["Previous payment", "Pago anterior", "התשלום הקודם"],
+  "Next payment": ["Next payment", "Pago siguiente", "התשלום הבא"],
   "paid on": ["paid on", "entra el", "נכנס ב"],
   "Milestones": ["Milestones", "Milestones", "אבני דרך"],
   "Total": ["Total", "Total", "סה״כ"],
@@ -7840,7 +7844,9 @@ function wgCashDialogHTML(){
  const {from,to}=workPayPeriod(v.key),today=todayKey(),days=wgPeriodDays(v.key);
  const fmt=(d,o)=>new Date(d+'T12:00:00').toLocaleDateString(interfaceLanguage,o);
  const mon=fmt(to,{month:'short'}),dd=`${fmt(from,{day:'numeric'})}–${fmt(to,{day:'numeric'})}`,range=interfaceLanguage==='en'?`${mon} ${dd}`:`${dd} ${mon}`;
- return `<section class="wg-cash-card" tabindex="-1"><h2 id="wg-cash-title">${interfaceCopy('This payment')}</h2><p class="wg-cash-sub">${esc(range)} · ${interfaceCopy('paid on')} ${esc(fmt(wgPayDay(v.key),{day:'numeric',month:'short'}))}</p><div class="wg-cash-rows"><div class="wg-cash-row wg-cash-headrow"><span></span><span>${interfaceCopy('Milestones')}</span><span>${interfaceCopy('Work extra')}</span></div>${days.map(d=>{const ms=wgMilestoneCash(d);return `<div class="wg-cash-row${d===today?' is-today':''}${!ms&&!getWorkCash(d)?' is-empty':''}" data-day="${d}"><span class="wg-cash-day">${esc(fmt(d,{weekday:'short'}))} <b>${esc(fmt(d,{day:'numeric'}))}</b></span><span class="wg-cash-ms">${ms?wgMoney(ms):'—'}</span>${wgCashInput(d,false)}</div>`;}).join('')}</div><div class="wg-cash-total" id="wg-cash-total">${wgCashTotalHTML(v.key)}</div><button type="button" class="sf-button sf-primary" ${ui('click','wgCashClose')}>${interfaceCopy('Done')}</button></section>`;
+ const current=workPayPeriod(today).from===from;
+ const nav=(dir,label,path)=>`<button type="button" class="wg-cash-nav-btn" data-wg-shift="${dir}" aria-label="${esc(interfaceCopy(label))}" ${wgCashShiftKey(v.key,dir)?'':'disabled'} ${ui('click','wgCashShift',dir)}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="${path}"/></svg></button>`;
+ return `<section class="wg-cash-card" tabindex="-1"><div class="wg-cash-head"><div class="wg-cash-titles"><h2 id="wg-cash-title">${interfaceCopy(current?'This payment':'Payment')}</h2><p class="wg-cash-sub">${esc(range)} · ${interfaceCopy('paid on')} ${esc(fmt(wgPayDay(v.key),{day:'numeric',month:'short'}))}</p></div><div class="wg-cash-nav">${nav(-1,'Previous payment','M10 3 5 8l5 5')}${nav(1,'Next payment','M6 3l5 5-5 5')}</div></div><div class="wg-cash-rows"><div class="wg-cash-row wg-cash-headrow"><span></span><span>${interfaceCopy('Milestones')}</span><span>${interfaceCopy('Work extra')}</span></div>${days.map(d=>{const ms=wgMilestoneCash(d);return `<div class="wg-cash-row${d===today?' is-today':''}${!ms&&!getWorkCash(d)?' is-empty':''}" data-day="${d}"><span class="wg-cash-day">${esc(fmt(d,{weekday:'short'}))} <b>${esc(fmt(d,{day:'numeric'}))}</b></span><span class="wg-cash-ms">${ms?wgMoney(ms):'—'}</span>${wgCashInput(d,false)}</div>`;}).join('')}</div><div class="wg-cash-total" id="wg-cash-total">${wgCashTotalHTML(v.key)}</div><button type="button" class="sf-button sf-primary" ${ui('click','wgCashClose')}>${interfaceCopy('Done')}</button></section>`;
 }
 function wgCashSync(){
  let dialog=document.getElementById('wg-cash-dialog');
@@ -7863,6 +7869,20 @@ function wgCashSync(){
  dialog.dataset.mode=wgCashView.mode;dialog.dataset.key=wgCashView.key;
  uiHTML(dialog,wgCashDialogHTML());if(!dialog.open)dialog.showModal();
  (dialog.querySelector('[autofocus]')||dialog.querySelector('.wg-cash-card'))?.focus();
+}
+// Flechas del pago: periodos anteriores (hasta el primer día de la cuenta) y siguientes (hasta el pago en curso).
+function wgCashShiftKey(key,dir){
+ const {from,to}=workPayPeriod(key),first=(CFG.log||[])[0]?.from||todayKey();
+ const k=dir<0?keyMinus(from,1):keyMinus(to,-1);
+ return dir<0?(workPayPeriod(k).to<first?null:k):(k>todayKey()?null:k);
+}
+function wgCashShift(dir){
+ const v=wgCashView;if(v?.mode!=='period')return;
+ const k=wgCashShiftKey(v.key,dir);if(!k)return;
+ const a=document.activeElement;if(a?.tagName==='INPUT'&&a.closest('#wg-cash-dialog'))a.blur();
+ wgCashView={mode:'period',key:k};wgCashSync();
+ const dialog=document.getElementById('wg-cash-dialog');
+ (dialog?.querySelector(`[data-wg-shift="${dir}"]:not(:disabled)`)||dialog?.querySelector('.wg-cash-card'))?.focus();
 }
 function wgCashOpen(mode,key){if(!DATE_RE.test(key))return;wgCashView={mode,key};wgCashSync();}
 function wgCashClose(){

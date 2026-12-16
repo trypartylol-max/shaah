@@ -5383,3 +5383,26 @@ html[data-skin] .wg-segment.latest,.wg-segment.latest{stroke-dasharray:1;animati
 
 /* Hoy en Pro: la fila del score mide lo que el score (su altura la decide data-today-hero) y las filas no se estiran: sin huecos entre el score y Core Routines. */
 html[data-layout="pro"] body #app #scroll .today.sf-today-v27:not(.history-day-editor){align-content:start!important}
+
+/* Zonas táctiles en móvil (auditoría 2026-12-16): amplía el área que se puede tocar de los controles pequeños
+   con un pseudo-elemento transparente; el tamaño y la posición visibles no cambian. Las ampliaciones no alcanzan
+   a los controles vecinos. */
+@media(max-width:879px){
+  #gear,.today-sections-toggle,.today-routines-label,[data-ui-click="toggleLevelAll"],.combo-category-credit,.sd-nav,.sf-people-toggle,.sf-heading>.sf-button,.htab{position:relative}
+  :is(#gear,.today-sections-toggle,.today-routines-label,[data-ui-click="toggleLevelAll"],.combo-category-credit,.sd-nav,.product-orb-close,.sf-people-toggle,.sf-heading>.sf-button,.htab)::after{content:"";position:absolute;background:transparent}
+  #gear::after{inset:-5px}
+  .today-sections-toggle::after{inset:-8px -8px -6px}
+  .today-routines-label::after{inset:-10px 0 -6px}
+  [data-ui-click="toggleLevelAll"]::after{inset:-5px -3px}
+  .combo-category-credit::after{inset:-6px -6px -6px -10px}
+  .sd-nav::after{inset:-7px -10px}
+  .product-orb-close::after{inset:-4px}
+  .sf-people-toggle::after{inset:0 0 -8px}
+  .sf-heading>.sf-button::after{inset:-4px 0}
+  .htab::after{inset:-3px 0}
+}
+/* Day Log en escritorio: el control Work/Pro (anclado arriba a la derecha) ya no pisa el borde del panel lateral
+   en los anchos en que la rejilla llega hasta esa esquina. */
+@media(min-width:880px) and (max-width:1760px){
+  html[data-layout] #app>#scroll:has(#desktop-status-controls)>.logdesk-shell{padding-top:30px}
+}

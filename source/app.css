@@ -5343,13 +5343,16 @@ html .wg-cash-dialog .wg-cash-field input:focus{border-bottom-color:var(--work-g
 /* iOS hace zoom a toda la página al enfocar un input de menos de 16px y no lo deshace al cerrar: nunca por debajo de 16px. */
 html .wg-cash-dialog .wg-cash-field input{font-size:max(16px,1em)}
 .wg-cash-rows{margin:2px 0 0}
-.wg-cash-row{display:grid;grid-template-columns:1fr 80px 118px;align-items:center;gap:12px;padding:7px 8px;margin:0 -8px;border-radius:10px;font-size:17px}
+.wg-cash-row{display:grid;grid-template-columns:1fr 96px 118px;align-items:center;gap:12px;padding:7px 8px;margin:0 -8px;border-radius:10px;font-size:17px}
 .wg-cash-row+.wg-cash-row{border-top:1px solid var(--skin-edge,#222)}
 .wg-cash-row.is-today{background:rgba(255,255,255,.035)}
 .wg-cash-day{color:var(--skin-muted,#a4a4ba);text-transform:capitalize}
 .wg-cash-day b{color:var(--skin-text,#e2e2e2);font-weight:500;margin-left:2px}
 .wg-cash-row.is-empty .wg-cash-day b{color:var(--skin-muted,#a4a4ba)}
 .wg-cash-ms{text-align:right;color:var(--skin-muted,#a4a4ba);font-variant-numeric:tabular-nums}
+.wg-cash-ms-select{width:100%;-webkit-appearance:none;appearance:none;background:transparent;border:0;border-bottom:1px solid var(--skin-edge,#333);border-radius:0;color:var(--skin-text,inherit);font:inherit;font-size:max(16px,1em);font-variant-numeric:tabular-nums;text-align:right;text-align-last:right;padding:6px 0;cursor:pointer}
+.wg-cash-ms-select:focus{outline:none;border-bottom-color:var(--work-geom,#9cebd5)}
+.wg-cash-ms-select option{color:#111;background:#fff}
 .wg-cash-row .wg-cash-field{justify-content:flex-end;gap:6px}
 .wg-cash-row .wg-cash-field bdi{color:var(--skin-muted,#a4a4ba);font-size:15px}
 .wg-cash-row .wg-cash-field input{width:80px;padding:6px 0}

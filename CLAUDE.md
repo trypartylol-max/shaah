@@ -103,6 +103,14 @@ RLS: solo el propietario (`auth.uid() = user_id`). La clave `anon` embebida es p
 9. `interfaceCopy("texto")` lanza `TypeError` si el texto no está en `interfaceCopies`; al añadir un texto, añade la entrada EN/ES. Los idiomas activos son `en` y `es` (las tablas traen una tercera columna sin usar).
 10. Ya no quedan funciones declaradas dos veces (se retiraron las copias muertas de `settingsPeople`, `locationAdd` y `locationRename`). Si aparece un duplicado, gana la última declaración: edita esa.
 
+## Modo demo (`?demo`, desde 2026-12-20)
+Para enseñar SHAAH sin cuenta (por ejemplo en un CV): `https://trypartylol-max.github.io/shaah/?demo`. La pantalla de login también enlaza a él.
+- `assets/demo-mode.js` (editado a mano, versionado y con SRI por el build) se carga entre el SDK de Supabase y `app.js`. Sin `?demo` ni la marca `shaah_demo_mode` en el `sessionStorage` de la pestaña no hace nada.
+- En demo sustituye `window.supabase.createClient` por un cliente local en memoria (mismo contrato que el doble de `tests/browser-helpers.cjs`) y cambia `localStorage`/`sessionStorage` por almacenes en memoria: no lee ni escribe Supabase, tokens ni la caché real. Recargar empieza una demo nueva.
+- Los datos se generan al primer acceso a partir de `DEFAULT_CFG` (5 meses de historial con tendencia al alza, contactos ficticios, Day Log en los últimos días); usa `cfgCopy`, `todayKey` y `dayShift` de `app.js`.
+- La marca de pestaña existe porque `boot()` borra la query (`history.replaceState`) en cuanto hay sesión. El botón "Exit" del aviso y "Sign out" la quitan y vuelven a `./`.
+- Tests: `tests/demo-mode-regression.test.cjs`.
+
 ## Recordatorio diario (Web Push, desde 2026-11-17)
 Opcional y por dispositivo: apagado hasta que la persona lo activa en Settings → Account & data (junto al globo del icono). En iPhone solo aparece dentro de la app instalada.
 - **Cliente** (`push*` en `source/app.js`): pide permiso, suscribe el dispositivo con la clave pública VAPID (`PUSH_PUBLIC_KEY`) y llama a la RPC `shaah_push_subscribe` con hora, zona (`dayLogTz()`) e idioma. La preferencia local `shaah_push_<uid>` solo recuerda si está activo y la hora. `pushResync()` refresca la suscripción una vez por sesión. El service worker (`source/sw-template.js`) muestra la notificación y al tocarla abre o enfoca la app.

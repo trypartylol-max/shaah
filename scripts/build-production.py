@@ -22,7 +22,7 @@ html,count=re.subn(r'<script data-shaah-performance src="\./assets/performance\.
 assert count==1,('performance',count)
 # Version the remaining hand-edited scripts atomically with the entrypoint, under the same CSP.
 # (Their stylesheets now live in source/app.css.)
-for name in ['aurora-skin.js','display-adaptation.js','history-back-first-click-20261026.js','today-mobile-disclosure-20261027.js','offline-register.js']:
+for name in ['demo-mode.js','aurora-skin.js','display-adaptation.js','history-back-first-click-20261026.js','today-mobile-disclosure-20261027.js','offline-register.js']:
     data=(r/'assets'/name).read_bytes()
     version=hashlib.sha256(data).hexdigest()[:16]
     sri='sha384-'+base64.b64encode(hashlib.sha384(data).digest()).decode()

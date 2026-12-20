@@ -55,12 +55,13 @@ test('demo history is generated from the app defaults and stays in memory', asyn
   const { window, context } = runDemo('?demo');
   const client = window.supabase.createClient();
   // The client reads the app's own globals lazily, as it does in the browser.
-  for (const name of ['DEFAULT_CFG', 'cfgCopy', 'todayKey', 'dayShift']) context[name] = app.run(name);
+  for (const name of ['starterBuild', 'todayKey', 'dayShift']) context[name] = app.run(name);
   {
     const { data, count } = await client.from('day_logs').select('*', { count: 'exact' }).eq('user_id', 'demo-user').order('date').range(0, 499);
     assert.ok(count > 100, 'months of history');
     const settings = data.find(r => r.date === 'settings');
     assert.ok(settings.data._cfg.people.length >= 3);
+    assert.equal(settings.data._cfg.starter.template, 'full', 'same plan a new account gets');
     const days = data.filter(r => /^\d{4}-\d{2}-\d{2}$/.test(r.date));
     assert.ok(days.some(r => Object.keys(r.data._checks).length > 4));
     assert.ok(days.every(r => r.user_id === 'demo-user'));

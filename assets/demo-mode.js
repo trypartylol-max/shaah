@@ -63,23 +63,22 @@
   ];
   const DAYS=150;
   function rng(seed){let a=0;for(const c of seed)a=Math.imul(a^c.charCodeAt(0),2654435761)>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296;};}
-  function dayRow(key,age,habits,isToday){
+  function dayRow(key,age,habits,subs,isToday){
     const r=rng('shaah-demo:'+key),wd=new Date(key+'T12:00:00Z').getUTCDay();
     const trend=Math.min(.28,(DAYS-age)/DAYS*.28),weekend=wd===5||wd===6;
     const slump=r()<.08; // the occasional off day
-    const checks={},social={flirt:false,friends:false,strangers:false},people=[];
+    const checks={},social=Object.fromEntries(subs.map(x=>[x,false])),people=[];
     for(const id of habits){
       let p=(HABITS[id]??.5)+trend;
       if(weekend&&(id==='work'||id==='pomodoro'))p-=.35;
       if(weekend&&id==='social')p+=.2;
       if(slump)p-=.4;
-      const roll=r();
-      if(roll<p)checks[id]=PARTIAL.has(id)&&r()<.18?0.5:true;
+      if(r()<p)checks[id]=PARTIAL.has(id)&&r()<.18?0.5:true;
     }
     if(isToday){for(const id of Object.keys(checks))if(!['sleep','meditation','wod','work'].includes(id))delete checks[id];}
     if(checks.social){
-      social.friends=r()<.75;social.flirt=r()<.45;social.strangers=r()<.2;
-      if(!social.friends&&!social.flirt&&!social.strangers)social.friends=true;
+      for(const x of subs)social[x]=r()<(x==='friends'?.75:x==='flirt'?.45:.2);
+      if(!subs.some(x=>social[x]))social[subs.includes('friends')?'friends':subs[0]]=true;
       for(const p of PEOPLE)if(social[p.sub]&&r()<.45)people.push(p.id);
     }
     const data={_checks:checks,_social:social,_people:people,_note:!isToday&&r()<.12?NOTES[Math.floor(r()*NOTES.length)]:'',_daylog:[]};
@@ -92,12 +91,18 @@
   let rows=null;
   function ensureRows(){
     if(rows)return rows;
-    /* global DEFAULT_CFG, cfgCopy, todayKey, dayShift */
-    const cfg=Object.assign(cfgCopy(DEFAULT_CFG),{people:PEOPLE.map(p=>({...p})),socialTab:true});
-    const habits=(cfg.order||Object.keys(cfg.h||{})).filter(id=>cfg.h?.[id]?.on!==false);
-    const today=todayKey();
+    /* global starterBuild, todayKey, dayShift */
+    // The same "full plan" a new account gets (3 levels, routines, Social Combo),
+    // started DAYS ago so the whole sample history is scored with it.
+    const today=todayKey(),first=dayShift(today,-DAYS);
+    const cfg=starterBuild('full','','demo');
+    cfg.log[cfg.log.length-1].from=first;cfg.starter.startedOn=first;
+    cfg.people=PEOPLE.map(p=>({...p}));cfg.socialTab=true;
+    cfg.tips={remind:{done:true},routine:{done:true},full:{done:true}};
+    const habits=(cfg.order||[]).filter(id=>cfg.h?.[id]&&cfg.h[id].on!==false);
+    const subs=(cfg.subs||[]).map(x=>x.id);
     rows=[{user_id:USER_ID,date:'settings',data:{_cfg:cfg},settings_revision:1}];
-    for(let age=DAYS;age>=0;age--)rows.push(dayRow(dayShift(today,-age),age,habits,age===0));
+    for(let age=DAYS;age>=0;age--)rows.push(dayRow(dayShift(today,-age),age,habits,subs,age===0));
     return rows;
   }
 

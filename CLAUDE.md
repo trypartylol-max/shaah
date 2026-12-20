@@ -107,7 +107,7 @@ RLS: solo el propietario (`auth.uid() = user_id`). La clave `anon` embebida es p
 Para enseñar SHAAH sin cuenta (por ejemplo en un CV): `https://trypartylol-max.github.io/shaah/?demo`. La pantalla de login también enlaza a él.
 - `assets/demo-mode.js` (editado a mano, versionado y con SRI por el build) se carga entre el SDK de Supabase y `app.js`. Sin `?demo` ni la marca `shaah_demo_mode` en el `sessionStorage` de la pestaña no hace nada.
 - En demo sustituye `window.supabase.createClient` por un cliente local en memoria (mismo contrato que el doble de `tests/browser-helpers.cjs`) y cambia `localStorage`/`sessionStorage` por almacenes en memoria: no lee ni escribe Supabase, tokens ni la caché real. Recargar empieza una demo nueva.
-- Los datos se generan al primer acceso a partir de `DEFAULT_CFG` (5 meses de historial con tendencia al alza, contactos ficticios, Day Log en los últimos días); usa `cfgCopy`, `todayKey` y `dayShift` de `app.js`.
+- Los datos se generan al primer acceso con `starterBuild('full')` (el mismo plan completo que recibe una cuenta nueva, así que las migraciones de la cuenta antigua no corren), con la época adelantada al primer día de la muestra: 5 meses de historial con tendencia al alza, contactos ficticios y Day Log en los últimos días. Usa `starterBuild`, `todayKey` y `dayShift` de `app.js`.
 - La marca de pestaña existe porque `boot()` borra la query (`history.replaceState`) en cuanto hay sesión. El botón "Exit" del aviso y "Sign out" la quitan y vuelven a `./`.
 - Tests: `tests/demo-mode-regression.test.cjs`.
 

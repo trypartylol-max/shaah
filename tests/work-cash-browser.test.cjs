@@ -34,6 +34,9 @@ test('This payment lists the pay period; Tab and Enter move between days and the
  assert.equal(await p.evaluate(()=>document.activeElement.classList.contains('wg-cash-card')),true); // sin teclado al abrir
  const ins=d.locator('input');
  await ins.nth(0).fill('90');await p.keyboard.press('Tab');
+ // Los días pasados tienen antes la lista de milestones; el segundo Tab llega al Work extra.
+ assert.equal(await p.evaluate(()=>document.activeElement.matches('#wg-cash-dialog .wg-cash-ms-select')),true);
+ await p.keyboard.press('Tab');
  assert.equal(await p.evaluate(()=>[...document.querySelectorAll('#wg-cash-dialog input')].indexOf(document.activeElement)),1);
  await ins.nth(1).fill('20');await p.keyboard.press('Enter');
  assert.equal(await p.evaluate(()=>[...document.querySelectorAll('#wg-cash-dialog input')].indexOf(document.activeElement)),2);

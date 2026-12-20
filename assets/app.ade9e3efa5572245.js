@@ -3784,6 +3784,7 @@ const interfaceMessages = {
   loginWhat: ['A habit tracker that scores your day and helps you build it one small action at a time.', 'Un registro de hábitos que puntúa tu día y te ayuda a construirlo con una acción pequeña cada vez.', 'מעקב הרגלים שנותן ציון ליום שלך ועוזר לבנות אותו צעד קטן אחרי צעד.'],
   login: ['Sign in to sync your habits across all your devices.', 'Inicia sesión para sincronizar tus hábitos en todos tus dispositivos.', 'יש להתחבר כדי לסנכרן את ההרגלים בכל המכשירים.'],
   google: ['Continue with Google', 'Continuar con Google', 'המשך עם Google'],
+  demo: ['Try the demo (no account needed)', 'Probar la demo (sin cuenta)', 'נסו את ההדגמה (בלי חשבון)'],
   today: ['TODAY', 'HOY', 'היום'],
   log: ['LOG', 'REGISTRO', 'יומן'],
   social: ['SOCIAL', 'SOCIAL', 'חברה'],
@@ -4912,6 +4913,7 @@ function renderLogin(){
       <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.7-2 5-4.4 6.600v5.5h7.1c4.1-3.8 6.6-9.4 6.6-16.1z"/><path fill="#34A853" d="M24 46c6 0 11-2 14.6-5.4l-7.1-5.5c-2 1.3-4.5 2.1-7.5 2.1-5.8 0-10.7-3.9-12.4-9.1H4.3v5.7C7.9 41 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.6 28.1c-.4-1.3-.7-2.7-.7-4.1s.2-2.8.7-4.1v-5.7H4.3C2.8 17.1 2 20.4 2 24s.8 6.9 2.3 9.8l7.3-5.7z"/><path fill="#EA4335" d="M24 10.8c3.3 0 6.2 1.1 8.5 3.3l6.3-6.3C35 4.3 30 2 24 2 15.4 2 7.9 7 4.3 14.2l7.3 5.7c1.7-5.2 6.6-9.1 12.4-9.1z"/></svg>
       ${interfaceText('google')}
     </button>
+    <a class="login-demo-link" href="./?demo">${interfaceText('demo')}</a>
     ${interfaceLanguagePicker()}
   </div>`;
 }

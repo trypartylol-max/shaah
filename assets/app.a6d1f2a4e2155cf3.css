@@ -5406,3 +5406,17 @@ html[data-layout="pro"] body #app #scroll .today.sf-today-v27:not(.history-day-e
 @media(min-width:880px) and (max-width:1760px){
   html[data-layout] #app>#scroll:has(#desktop-status-controls)>.logdesk-shell{padding-top:30px}
 }
+
+shaah-section[name="demo"]{}
+/* Modo demo (assets/demo-mode.js): aviso fijo y discreto de que los datos son de ejemplo. */
+.shaah-demo-banner{position:fixed;top:calc(env(safe-area-inset-top) + 6px);left:50%;transform:translateX(-50%);z-index:9000;
+  display:flex;align-items:center;gap:10px;padding:5px 6px 5px 12px;border-radius:999px;
+  background:rgba(250,204,21,.14);border:1px solid rgba(250,204,21,.45);color:#fde68a;
+  font-size:12.5px;line-height:1.2;letter-spacing:.02em;white-space:nowrap;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.shaah-demo-banner button{font:inherit;font-weight:600;color:#1a1500;background:#facc15;border:0;border-radius:999px;padding:4px 10px;cursor:pointer}
+.shaah-demo-banner button:focus-visible{outline:2px solid #fde68a;outline-offset:2px}
+html[data-demo] #app{padding-top:28px}
+@media(min-width:880px){.shaah-demo-banner{left:58px;transform:none;top:calc(env(safe-area-inset-top) + 12px)}}
+.login-demo-link{color:#adadbf;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+.login-demo-link:hover,.login-demo-link:focus-visible{color:#e2e2e2}

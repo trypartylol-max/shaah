@@ -75,7 +75,8 @@
       if(slump)p-=.4;
       if(r()<p)checks[id]=PARTIAL.has(id)&&r()<.18?0.5:true;
     }
-    if(isToday){for(const id of Object.keys(checks))if(!['sleep','meditation','wod','work'].includes(id))delete checks[id];}
+    // Today is a morning in progress: the first habits ticked, the rest still open.
+    if(isToday){for(const id of Object.keys(checks))if(!['sleep','meditation','wod','work'].includes(id))delete checks[id];if(habits.includes('sleep'))checks.sleep=true;if(habits.includes('meditation'))checks.meditation=true;}
     if(checks.social){
       for(const x of subs)social[x]=r()<(x==='friends'?.75:x==='flirt'?.45:.2);
       if(!subs.some(x=>social[x]))social[subs.includes('friends')?'friends':subs[0]]=true;

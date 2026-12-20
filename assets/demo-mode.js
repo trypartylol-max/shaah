@@ -91,14 +91,13 @@
   let rows=null;
   function ensureRows(){
     if(rows)return rows;
-    /* global starterBuild, todayKey, dayShift */
-    // The same "full plan" a new account gets (3 levels, routines, Social Combo),
-    // started DAYS ago so the whole sample history is scored with it.
-    const today=todayKey(),first=dayShift(today,-DAYS);
-    const cfg=starterBuild('full','','demo');
-    cfg.log[cfg.log.length-1].from=first;cfg.starter.startedOn=first;
-    cfg.people=PEOPLE.map(p=>({...p}));cfg.socialTab=true;
-    cfg.tips={remind:{done:true},routine:{done:true},full:{done:true}};
+    /* global DEFAULT_CFG, cfgCopy, todayKey, dayShift */
+    // The app's default plan, loaded through the normal account path (its own
+    // migrations give it the current Today layout). junkV marks the one migration
+    // that would add a second "No Junk Food".
+    const today=todayKey();
+    const cfg=Object.assign(cfgCopy(DEFAULT_CFG),{people:PEOPLE.map(p=>({...p})),socialTab:true,junkV:1,
+      tips:{remind:{done:true},routine:{done:true},full:{done:true}}});
     const habits=(cfg.order||[]).filter(id=>cfg.h?.[id]&&cfg.h[id].on!==false);
     const subs=(cfg.subs||[]).map(x=>x.id);
     rows=[{user_id:USER_ID,date:'settings',data:{_cfg:cfg},settings_revision:1}];

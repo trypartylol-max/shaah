@@ -1,0 +1,6 @@
+Hello,
+
+I have moved the app homepage and privacy policy to a domain I own: https://shaah.dafhq.com/ and https://shaah.dafhq.com/privacy.html. I updated both URLs in the Cloud Console, added dafhq.com as an authorized domain and verified dafhq.com in Search Console.
+
+Thank you,
+David

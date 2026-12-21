@@ -13,18 +13,30 @@ compartida con Cocina y Escritorio ni las instalaciones de la PWA.
 La app solo pide los permisos básicos de Google (correo, nombre, id), así que la
 revisión es de marca, sin auditoría de permisos sensibles.
 
-## Pasos (los hace el propietario)
-1. Elegir y comprar un dominio (ej. `shaah.app`).
-2. Publicar esta carpeta en ese dominio. Opción simple: un repo nuevo solo con
-   estos archivos + un `CNAME` con el dominio, GitHub Pages activado, y en el
-   registrador los registros DNS de GitHub Pages
-   (https://docs.github.com/pages/configuring-a-custom-domain-for-your-github-pages-site).
-   Activar "Enforce HTTPS".
-3. Verificar el dominio en Google Search Console con la misma cuenta de Google
-   que es propietaria del proyecto de Cloud (registro TXT en el DNS).
-4. Google Cloud Console → Google Auth Platform → Branding:
-   - Página principal: `https://DOMINIO/`
-   - Política de privacidad: `https://DOMINIO/privacy.html`
-   - Dominios autorizados: añadir `DOMINIO`.
-   Guardar y "Submit for verification" si lo pide.
-5. Responder al correo de Google confirmando los tres puntos.
+## Dominio: shaah.dafhq.com
+Dominio general `dafhq.com` (comprado en Porkbun el 21 dic 2026), una app por
+subdominio. SHAAH: `https://shaah.dafhq.com/`. El archivo `CNAME` de esta
+carpeta ya lo indica.
+
+Esta carpeta se publica desde un repo aparte (GitHub Pages solo admite un
+dominio propio por repo, y poner uno en este repo movería la app entera).
+
+## Pasos
+1. Repo nuevo público (ej. `trypartylol-max/shaah-web`) con el contenido de
+   esta carpeta en la raíz de `main`, incluido `CNAME`.
+2. GitHub → ese repo → Settings → Pages: Source "Deploy from a branch",
+   `main` / `(root)`. Custom domain: `shaah.dafhq.com`. Cuando el DNS
+   responda, activar "Enforce HTTPS".
+3. Porkbun → dafhq.com → DNS:
+   - Añadir: tipo `CNAME`, host `shaah`, respuesta `trypartylol-max.github.io`.
+   - Borrar el registro `CNAME` con host `*` (comodín de aparcamiento), si existe.
+4. Google Search Console → Añadir propiedad → "Dominio" → `dafhq.com`.
+   Copiar el valor TXT y en Porkbun añadir: tipo `TXT`, host vacío, respuesta
+   ese valor. Volver y pulsar Verificar. Usar la misma cuenta de Google que es
+   propietaria del proyecto de Cloud.
+5. Google Cloud Console → Google Auth Platform → Branding:
+   - Página principal: `https://shaah.dafhq.com/`
+   - Política de privacidad: `https://shaah.dafhq.com/privacy.html`
+   - Dominios autorizados: añadir `dafhq.com`.
+   Guardar.
+6. Responder al correo de Google (borrador en `reply-to-google.txt`).

@@ -5501,8 +5501,8 @@ shaah-section[name="week"]{}
 @media(min-width:900px){
  .wk-layout{grid-template-columns:minmax(0,7fr) minmax(260px,3fr);align-items:start}
  .wk-grid{grid-template-columns:repeat(7,minmax(0,1fr))}
- .wk-day{min-height:320px}
- .wk-add{flex:1;min-height:64px}
+ .wk-day{min-height:200px}
+ .wk-add{min-height:44px}
 }
 @media(prefers-reduced-motion:reduce){.wk-bar i{transition:none}}
 /* Pro (escritorio): con la pestaña WEEK hay un botón más en la barra lateral; la nota baja lo mismo. */
@@ -5522,13 +5522,9 @@ shaah-section[name="week"]{}
 .wk-past{opacity:1}
 .wk-past .wk-anchor,.wk-past .wk-note{opacity:.75}
 .wk-body{display:flex;flex-direction:column;gap:6px;flex:1}
-.wk-log{border-top:1px solid var(--skin-edge,#303047);padding-top:6px;display:flex;flex-direction:column;gap:3px}
-.wk-log-head{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--skin-muted,#adadbf);padding:0 4px}
-.wk-log-row{display:flex;gap:6px;font-size:12px;color:var(--skin-muted,#adadbf);padding:0 4px;overflow-wrap:anywhere}
-.wk-log-row span:first-child{font-variant-numeric:tabular-nums;flex:none;opacity:.8}
-.wk-log-more{font-size:11px;color:var(--skin-muted,#adadbf);padding:0 4px}
-.wk-summary{display:flex;flex-direction:column;gap:8px}
-.wk-summary .hw-summary{background:var(--skin-panel,#10101c);border:1px solid var(--skin-edge,#303047);border-radius:14px;padding:12px 14px}
+.wk-summary{display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px;background:var(--skin-panel,#10101c);border:1px solid var(--skin-edge,#303047);border-radius:14px;padding:10px 14px}
+.wk-sum-main{display:flex;align-items:center;gap:8px}.wk-sum-main b{font-size:22px;font-variant-numeric:tabular-nums}
+.wk-sum-diff{font-weight:700;font-variant-numeric:tabular-nums}.wk-sum-diff.up{color:var(--aurora-success,#68e0bb)}.wk-sum-diff.down{color:#ff8a8a}.wk-sum-diff small{font-weight:500;color:var(--skin-muted,#adadbf)}
 .wk-streak{font-size:13px;color:var(--skin-muted,#adadbf);font-weight:600}
 .wk-streak b{color:#ffd700}
 .wk-total em{margin-inline-start:auto;font-style:normal;font-size:13px;color:var(--aurora-success,#68e0bb);font-weight:700}
@@ -5551,12 +5547,11 @@ shaah-section[name="week"]{}
  .wk-chev{display:inline}
  .wk-day:not(.wk-open) .wk-body{display:none}
  .wk-day:not(.wk-open){gap:4px;padding-block:4px}
- .wk-summary .hw-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
+ }
 @media(min-width:900px){
  .wk-day-head{cursor:default}
 }
 @media(prefers-reduced-motion:reduce){.wk-ring-fg,.wk-chev{transition:none}}
 @media(min-width:900px){.wk-today-tag{display:none}}
-.wk-summary .hw-stat-value{font-size:24px;line-height:1.1}
-@media(max-width:899px){.wk-summary .hw-stat-value{font-size:16px}.wk-summary .hw-stat{padding:8px 10px}}
+.wk-peek{display:none;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;color:var(--skin-muted,#adadbf)}
+@media(max-width:899px){.wk-day:not(.wk-open) .wk-peek{display:block;flex:1}}

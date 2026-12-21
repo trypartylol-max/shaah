@@ -1455,6 +1455,10 @@ const UI_ACTIONS=Object.freeze({
   weekToggle:uiRule('click',['string'],(n,e,day)=>weekToggle(day)),
   weekPick:uiRule('click',['string'],(n,e,id)=>weekPickOpen(id)),
   weekSlot:uiRule('click',['string','string'],(n,e,id,day)=>weekSlot(id,day)),
+  weekPlanAdd:uiRule('click',['string','string'],(n,e,id,day)=>weekPlanSet(id,day,true)),
+  weekPlanDrop:uiRule('click',['string','string'],(n,e,id,day)=>weekPlanSet(id,day,false)),
+  weekAutoPlan:uiRule('click',[],()=>weekAutoPlan()),
+  todayPlanTap:uiRule('click',['string'],(n,e,id)=>weekSlot(id,todayKey())),
   weekAdd:uiRule('click',['string'],(n,e,day)=>weekAdd(day)),
   weekEdit:uiRule('click',['string','string'],(n,e,id,day)=>weekEdit(id,day)),
   weekDraftKind:uiRule('click',['string'],(n,e,kind)=>weekDraftKind(kind)),
@@ -5939,6 +5943,17 @@ const WEEK_COPY={
  "pts":["pts","pts","נק׳"],
  "Light":["Light","Light","קל"],
  "Not in plan":["Not in plan","Fuera del plan","לא בתוכנית"],
+ "Planned for today":["Planned for today","Planeado para hoy","מתוכנן להיום"],
+ "Plan the rest":["Plan the rest","Repartir lo que falta","לתכנן את השאר"],
+ "Mark":["Mark","Marcar","לסמן"],
+ "Plan":["Plan","Planear","לתכנן"],
+ "{n} to go · {d} days left":["{n} to go · {d} days left","Faltan {n} · quedan {d} días","עוד {n} · נשארו {d} ימים"],
+ "Every remaining day":["Every remaining day","Todos los días que quedan","כל יום שנשאר"],
+ "Out of reach this week":["Out of reach this week","Esta semana ya no llega","השבוע כבר לא יספיק"],
+ "{n} left":["{n} left","Te quedan {n}","נשארו {n}"],
+ "Plan covers it ✓":["Plan covers it ✓","El plan cubre la meta ✓","התוכנית מכסה ✓"],
+ "Projected":["Projected","Proyectado","צפי"],
+ "Plan this week":["Plan this week","Plan de la semana","תוכנית השבוע"],
  "vs last week":["vs last week","vs semana pasada","לעומת שבוע שעבר"],
  "Goal met":["Goal met","Meta cumplida","היעד הושג"],
  "People to see":["People to see","Gente que toca ver","אנשים לפגוש"],
@@ -5954,11 +5969,11 @@ function weekT(en,vars){
 function weekTabShown(){return !starterSimple();}
 function weekData(){
  const w=CFG&&CFG.week&&typeof CFG.week==='object'?CFG.week:{},obj=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};
- return {items:obj(w.items),goals:obj(w.goals),cash:Math.max(0,Math.round(Number(w.cash)||0))};
+ return {items:obj(w.items),goals:obj(w.goals),plan:obj(w.plan),cash:Math.max(0,Math.round(Number(w.cash)||0))};
 }
 function weekStore(){
  if(!CFG.week||typeof CFG.week!=='object'||Array.isArray(CFG.week))CFG.week={};
- ['items','goals'].forEach(k=>{const v=CFG.week[k];if(!v||typeof v!=='object'||Array.isArray(v))CFG.week[k]={};});
+ ['items','goals','plan'].forEach(k=>{const v=CFG.week[k];if(!v||typeof v!=='object'||Array.isArray(v))CFG.week[k]={};});
  return CFG.week;
 }
 function weekDow(key){return new Date(key+'T12:00:00Z').getUTCDay();}
@@ -5998,6 +6013,7 @@ function weekBiweekly(id,start){
 function weekPrune(){
  const items=weekStore().items,limit=dayShift(weekStartKey(0),-70);
  Object.keys(items).forEach(id=>{const it=items[id];if(!it||typeof it!=='object'||(it.date&&it.date<limit))delete items[id];});
+ const plan=weekStore().plan;Object.keys(plan).forEach(k=>{const d=k.split('|')[1];if(!DATE_RE.test(d||'')||d<limit||!plan[k])delete plan[k];});
 }
 function weekNav(step){weekOffset=step===0?0:Math.max(-52,Math.min(52,weekOffset+step));weekDraft=null;render();}
 function weekAdd(day){if(!DATE_RE.test(day))return;weekOpen.add(day);weekDraft={id:null,day,k:'a',t:'',x:'',rec:false};render();weekFocus();}
@@ -6055,13 +6071,14 @@ function weekDayHTML(key,today){
    ${d.k==='a'?`<label class="wk-check"><input type="checkbox"${d.rec?' checked':''} ${ui('change','weekDraftRec')}> ${esc(weekT('Every week'))}</label>`:''}
    <div class="wk-actions">${d.id?`<button type="button" class="wk-danger" ${ui('click','weekDelete')}>${esc(weekT('Delete'))}</button>`:''}<span></span><button type="button" ${ui('click','weekCancel')}>${esc(weekT('Cancel'))}</button><button type="button" class="wk-primary" ${ui('click','weekSave')}>${esc(weekT('Save'))}</button></div>
   </div>`:`<button type="button" class="wk-add" aria-label="${esc(weekT('Add to {day}',{day:weekFmt(key,{weekday:'long'})}))}" ${ui('click','weekAdd',key)}>+</button>`;
- const count=anchors.length+notes.length;
- const first=anchors[0]?.[1]||notes[0]?.[1],peek=first?`<span class="wk-peek">${first.t?esc(first.t)+' ':''}${esc(first.x)}</span>`:'';
+ const plannedHTML=weekPlannedIds(key).map(id=>{const h=CFG.h[id],f=weekFrac(id,key),fut=key>today;return `<button type="button" class="wk-pchip${f>=1?' on':f>0?' half':key<today?' miss':''}" ${ui('click',fut?'weekPlanDrop':'weekSlot',id,key)}>${esc(h.i||'')} ${esc(h.l||id)}${f>=1?' ✓':f>0?' ½':''}</button>`;}).join('');
+ const count=anchors.length+notes.length+weekPlannedIds(key).length;
+ const firstPlan=weekPlannedIds(key)[0],first=anchors[0]?.[1]||notes[0]?.[1]||(firstPlan?{x:(CFG.h[firstPlan].i||'')+' '+(CFG.h[firstPlan].l||firstPlan)}:null),peek=first?`<span class="wk-peek">${first.t?esc(first.t)+' ':''}${esc(first.x)}</span>`:'';
  const grade=G?`<span class="wk-grade" ${uiStyle(`color:${G.c};border-color:${G.c}`)} title="${pct}%">${esc(G.l)}</span>`:'';
  return `<section class="wk-day${key===today?' wk-today':''}${key<today?' wk-past':''}${open?' wk-open':''}">
   <button type="button" class="wk-day-head" aria-expanded="${open}" ${ui('click','weekToggle',key)}><span class="wk-dow">${esc(dayName)}</span><span class="wk-num">${new Date(key+'T12:00:00Z').getUTCDate()}</span>${key===today?`<span class="wk-today-tag">${esc(weekT('Today'))}</span>`:''}${peek}<span class="wk-head-end">${count>1?`<span class="wk-count-chip">${count}</span>`:''}${grade}<span class="wk-chev" aria-hidden="true">▾</span></span></button>
   ${G?`<div class="wk-score" title="${pct}%"><i ${uiStyle(`width:${pct}%;background:${G.c}`)}></i></div>`:''}
-  <div class="wk-body"><div class="wk-items">${items}</div>${form}</div>
+  <div class="wk-body">${plannedHTML?`<div class="wk-pchips">${plannedHTML}</div>`:''}<div class="wk-items">${items}</div>${form}</div>
  </section>`;
 }
 function weekAvg(start){
@@ -6082,42 +6099,87 @@ function weekPeopleHTML(start){
  if(!due.length)return '';
  return `<div class="wk-card wk-people"><div class="wk-card-head"><span>${esc(weekT('People to see'))}</span></div>${due.map(p=>`<div class="wk-person"><span class="wk-person-name">${esc(p.name||'')}</span><span class="wk-person-when${p.overdue>0?' late':''}">${p.days==null?esc(weekT('never')):esc(weekT('{n}d ago',{n:p.days}))}</span></div>`).join('')}</div>`;
 }
+function weekWorkFull(d){const r=workMilestoneRules(d);return r.length?Math.max(...r.map(x=>Number(x.amount)||0)):0;}
 function weekPickOpen(id){weekPick=weekPick===id?null:id;render();}
 // Una casilla = un día real. Tocarla aplica toggleHabit, el mismo ciclo que en Hoy (rutinas: light → completo → nada).
 function weekSlot(id,day){
  if(!DATE_RE.test(day)||day>todayKey()||!CFG.h[id]||!weekDayItems(day).some(i=>i.id===id))return;
  weekPick=null;toggleHabit(id,day);
 }
+function weekPlanned(id,day){return !!weekData().plan[id+'|'+day];}
+function weekPlanSet(id,day,on){
+ if(!CFG.h[id]||!DATE_RE.test(day)||!weekDayItems(day).some(i=>i.id===id))return;
+ const plan=weekStore().plan;if(on)plan[id+'|'+day]=1;else delete plan[id+'|'+day];
+ weekPick=null;weekPrune();saveCfgPref();render();
+}
+function weekPlannedIds(day){const plan=weekData().plan;return Object.keys(plan).filter(k=>plan[k]&&k.endsWith('|'+day)).map(k=>k.split('|')[0]).filter(id=>CFG.h[id]&&weekDayItems(day).some(i=>i.id===id));}
+function weekFrac(id,day){if(day>todayKey())return 0;const it=weekDayItems(day).find(i=>i.id===id);return it?weekItemState(day,it).frac:0;}
+// Reparte lo que falta de cada meta en los días que quedan, separados lo más posible.
+function weekAutoPlan(){
+ const start=weekStartKey(),days=weekDays(start),today=todayKey(),w=weekData(),plan=weekStore().plan;
+ Object.keys(w.goals).forEach(id=>{
+  const g=w.goals[id];if(!CFG.h[id]||g.k!=='goal')return;
+  const done=days.reduce((a,d)=>a+weekFrac(id,d),0),planned=days.filter(d=>d>=today&&weekFrac(id,d)===0&&w.plan[id+'|'+d]).length;
+  let need=Math.ceil((g.n||1)-done)-planned;if(need<=0)return;
+  const cand=days.filter(d=>d>=today&&weekFrac(id,d)===0&&!w.plan[id+'|'+d]&&weekDayItems(d).some(i=>i.id===id));
+  if(!cand.length)return;need=Math.min(need,cand.length);
+  for(let i=0;i<need;i++)plan[id+'|'+cand[Math.floor((i+.5)*cand.length/need)]]=1;
+ });
+ weekPrune();saveCfgPref();render();
+}
+function weekPace(id,g,days,count){
+ const today=todayKey(),n=g.n||1,left=days.filter(d=>(d>today||(d===today&&weekFrac(id,d)===0))&&weekDayItems(d).some(i=>i.id===id)).length;
+ if(g.k==='cap')return count<n?weekT('{n} left',{n:n-count}):'';
+ const need=Math.ceil(n-count);if(need<=0)return '';
+ if(need>left)return weekT('Out of reach this week');
+ const pl=days.filter(d=>d>=today&&weekFrac(id,d)===0&&weekPlanned(id,d)).length;
+ if(pl>=need)return weekT('Plan covers it ✓');
+ if(need===left)return weekT('Every remaining day');
+ return weekT('{n} to go · {d} days left',{n:need,d:left});
+}
 function weekPlanCard(id,g,days){
- const h=CFG.h[id],today=todayKey(),col=LVL_COL[h.lv]||'#a78bfa';
- const done=days.filter(d=>d<=today).map(d=>{const it=weekDayItems(d).find(i=>i.id===id);return it?{d,f:weekItemState(d,it).frac}:null;}).filter(x=>x&&x.f>0);
+ const h=CFG.h[id],today=todayKey(),col=LVL_COL[h.lv]||'#a78bfa',active=d=>weekDayItems(d).some(i=>i.id===id);
+ const done=days.map(d=>({d,f:weekFrac(id,d)})).filter(x=>x.f>0);
+ const planned=days.filter(d=>weekPlanned(id,d)&&!done.some(x=>x.d===d)&&active(d));
  const count=Math.round(done.reduce((a,x)=>a+x.f,0)*2)/2,bi=g.k==='biweekly',n=bi?1:(g.n||1),cap=g.k==='cap';
- const slot=x=>`<button type="button" class="wk-slot ${x.f>=1?'on':'half'}" ${ui('click','weekSlot',id,x.d)}><b>${esc(weekFmt(x.d,{weekday:'short'}))}</b><small>${x.f>=1?'✓':'½'}</small></button>`;
- const free=days.filter(d=>d<=today&&!done.some(x=>x.d===d)&&weekDayItems(d).some(i=>i.id===id));
- const empty=Math.max(0,n-done.length),open=weekPick===id;
- const blanks=Array.from({length:empty},(_,i)=>`<button type="button" class="wk-slot wk-slot-empty${open?' picking':''}"${free.length?'':' disabled'} ${free.length?ui('click','weekPick',id):''}><small>${bi?'+':i+done.length+1}</small></button>`).join('');
+ const day=d=>`<b>${esc(weekFmt(d,{weekday:'short'}))}</b>`;
+ const slots=done.map(x=>`<button type="button" class="wk-slot ${x.f>=1?'on':'half'}" ${ui('click','weekSlot',id,x.d)}>${day(x.d)}<small>${x.f>=1?'✓':'½'}</small></button>`)
+  .concat(planned.map(d=>d>today?`<button type="button" class="wk-slot wk-slot-plan" title="${esc(weekT('Cancel'))}" ${ui('click','weekPlanDrop',id,d)}>${day(d)}<small>·</small></button>`
+   :`<button type="button" class="wk-slot wk-slot-plan ${d===today?'now':'miss'}" ${ui('click','weekSlot',id,d)}>${day(d)}<small>${d===today?'○':'✕'}</small></button>`));
+ const free=days.filter(d=>active(d)&&!done.some(x=>x.d===d)&&!planned.includes(d));
+ const empty=Math.max(0,n-slots.length),open=weekPick===id;
+ const blanks=Array.from({length:empty},(_,i)=>`<button type="button" class="wk-slot wk-slot-empty${open?' picking':''}"${free.length?'':' disabled'} ${free.length?ui('click','weekPick',id):''}><small>${bi?'+':slots.length+i+1}</small></button>`).join('');
  const add=!empty&&!cap&&!bi&&free.length?`<button type="button" class="wk-slot wk-slot-more" ${ui('click','weekPick',id)} aria-label="${esc(weekT('More'))}"><small>+</small></button>`:'';
- const picker=open&&free.length?`<div class="wk-picker">${free.map(d=>`<button type="button" ${ui('click','weekSlot',id,d)}>${esc(weekFmt(d,{weekday:'short'}))} ${new Date(d+'T12:00:00Z').getUTCDate()}</button>`).join('')}</div>`:'';
+ const picker=open&&free.length?`<div class="wk-picker">${free.map(d=>{const past=d<=today;return `<button type="button" class="${past?'mark':'plan'}" ${ui('click',past?'weekSlot':'weekPlanAdd',id,d)}>${past?'✓ ':''}${esc(weekFmt(d,{weekday:'short'}))} ${new Date(d+'T12:00:00Z').getUTCDate()}</button>`;}).join('')}</div>`:'';
  let status='';
  if(bi){const s=weekBiweekly(id,days[0]);status=`<span class="wk-pill wk-${s}">${esc(weekT(s==='done'?'Done ✓':s==='due'?'Due this week':'Free week'))}</span>`;}
  else if(cap&&count>=n)status=`<span class="wk-pill wk-cap">${esc(weekT('Limit reached'))}</span>`;
- const meta=bi?weekT('Every 2 weeks'):cap?`${weekT('Cap')} ${n}`:`${count}/${n}`;
- return `<div class="wk-card wk-plan${!bi&&!cap&&count>=n?' wk-hit':''}" ${uiStyle(`border-top:3px solid ${col}`)}><div class="wk-card-head"><span>${esc(h.i||'')} ${esc(h.l||id)}</span><small>${esc(meta)}</small></div><div class="wk-slots">${done.map(slot).join('')}${blanks}${add}</div>${picker}${status}</div>`;
+ const pace=bi?'':weekPace(id,g,days,count);
+ const meta=bi?weekT('Every 2 weeks'):cap?`${count}/${n} · ${weekT('Cap')}`:`${count}/${n}`;
+ return `<div class="wk-card wk-plan${!bi&&!cap&&count>=n?' wk-hit':''}" ${uiStyle(`border-top:3px solid ${col}`)}><div class="wk-card-head"><span>${esc(h.i||'')} ${esc(h.l||id)}</span><small>${esc(meta)}</small></div><div class="wk-slots">${slots.join('')}${blanks}${add}</div>${picker}${pace?`<div class="wk-pace${pace===weekT('Out of reach this week')?' late':pace===weekT('Plan covers it ✓')?' ok':''}">${esc(pace)}</div>`:''}${status}</div>`;
+}
+function weekTodayStripHTML(key){
+ if(!weekTabShown())return '';
+ const ids=weekPlannedIds(key);if(!ids.length)return '';
+ const chips=ids.map(id=>{const h=CFG.h[id],f=weekFrac(id,key);return `<button type="button" class="wk-tchip${f>=1?' on':f>0?' half':''}" ${ui('click','todayPlanTap',id)}>${esc(h.i||'')} ${esc(h.l||id)}${f>=1?' ✓':f>0?' ½':''}</button>`;}).join('');
+ return `<div class="wk-today-plan"><div class="wk-today-plan-head">${esc(weekT('Planned for today'))}</div><div class="wk-tchips">${chips}</div></div>`;
 }
 function weekGoalsHTML(start){
  const w=weekData(),days=weekDays(start),hasWork=!!(CFG.h.work&&CFG.h.work.on!==false);
  let html='';
  if(hasWork){
   const total=days.reduce((n,d)=>n+workDayCash(d),0),pct=w.cash?Math.min(100,total/w.cash*100):0,today=todayKey();
+  const proj=total+days.filter(d=>d>today&&weekPlanned('work',d)).reduce((n,d)=>n+weekWorkFull(d),0);
   const slots=days.filter(d=>weekDayItems(d).some(i=>i.id==='work')).map(d=>{
-   const f=d<=today?doneFrac(getChecked(d).work):0,cash=workDayCash(d),fut=d>today;
-   return `<button type="button" class="wk-slot${f>=1?' on':f>0?' half':''}"${fut?' disabled':''} ${fut?'':ui('click','weekSlot','work',d)}><b>${esc(weekFmt(d,{weekday:'short'}))}</b><small>${cash?esc(weekMoney(cash)):f>0?'½':''}</small></button>`;
+   const f=d<=today?doneFrac(getChecked(d).work):0,cash=workDayCash(d),fut=d>today,pl=fut&&weekPlanned('work',d);
+   if(fut)return `<button type="button" class="wk-slot${pl?' wk-slot-plan':' wk-slot-empty'}" ${ui('click',pl?'weekPlanDrop':'weekPlanAdd','work',d)}><b>${esc(weekFmt(d,{weekday:'short'}))}</b><small>${pl?esc(weekMoney(weekWorkFull(d))):'+'}</small></button>`;
+   return `<button type="button" class="wk-slot${f>=1?' on':f>0?' half':''}" ${ui('click','weekSlot','work',d)}><b>${esc(weekFmt(d,{weekday:'short'}))}</b><small>${cash?esc(weekMoney(cash)):f>0?'½':''}</small></button>`;
   }).join('');
-  html+=`<div class="wk-card wk-plan wk-money"><div class="wk-card-head"><span>💰 ${esc(weekT('Money'))}</span><small>${esc(weekT('from Work'))}</small></div>${slots?`<div class="wk-slots">${slots}</div>`:''}<div class="wk-total"><b>${esc(weekMoney(total))}</b>${w.cash?`<span>/ ${esc(weekMoney(w.cash))}</span><em>${Math.round(pct)}%</em>`:''}</div>${w.cash?`<div class="wk-bar"><i ${uiStyle(`width:${pct.toFixed(1)}%`)}></i></div>`:''}</div>`;
+  html+=`<div class="wk-card wk-plan wk-money"><div class="wk-card-head"><span>💰 ${esc(weekT('Money'))}</span><small>${esc(weekT('from Work'))}</small></div>${slots?`<div class="wk-slots">${slots}</div>`:''}<div class="wk-total"><b>${esc(weekMoney(total))}</b>${w.cash?`<span>/ ${esc(weekMoney(w.cash))}</span><em>${Math.round(pct)}%</em>`:''}</div>${w.cash?`<div class="wk-bar"><i ${uiStyle(`width:${pct.toFixed(1)}%`)}></i></div>`:''}${proj>total?`<div class="wk-pace">${esc(weekT('Projected'))}: ${esc(weekMoney(proj))}${w.cash?` · ${Math.round(Math.min(100,proj/w.cash*100))}%`:''}</div>`:''}</div>`;
  }
  const ids=CFG.order.filter(id=>w.goals[id]&&CFG.h[id]);
  const cards=ids.map(id=>weekPlanCard(id,w.goals[id],days)).join('');
- html+=`<div class="wk-card wk-plan-head"><div class="wk-card-head"><span>${esc(weekT('Weekly goals'))}</span><button type="button" class="wk-link" ${ui('click','weekGoalsEdit')}>${esc(weekT(weekGoalsEdit?'Done':'Edit goals'))}</button></div>${cards?'':`<p class="wk-empty">${esc(weekT('Pick which habits to count per week.'))}</p>`}</div>${cards}`;
+ html+=`<div class="wk-card wk-plan-head"><div class="wk-card-head"><span>${esc(weekT('Weekly goals'))}</span>${cards&&weekOffset===0?`<button type="button" class="wk-link wk-auto" ${ui('click','weekAutoPlan')}>${esc(weekT('Plan the rest'))}</button>`:''}<button type="button" class="wk-link" ${ui('click','weekGoalsEdit')}>${esc(weekT(weekGoalsEdit?'Done':'Edit goals'))}</button></div>${cards?'':`<p class="wk-empty">${esc(weekT('Pick which habits to count per week.'))}</p>`}</div>${cards}`;
  if(weekGoalsEdit){
   const editor=CFG.order.filter(id=>CFG.h[id]&&CFG.h[id].on!==false).map(id=>{
    const g=w.goals[id],h=CFG.h[id],k=g?.k||'off';
@@ -6569,6 +6631,7 @@ function renderToday(key,nested=false){
   const RSZ=(window.matchMedia&&window.matchMedia("(min-width:880px)").matches)?196:115;
   return`<div class="fade-up today${nested?" history-day-editor":""}${core&&!nested&&isToday?" sf-today-v27":""}${(!nested&&isToday&&isNight())?" night":""}" ${uiStyle(`padding:${nested?"10px":"2px"} 16px ${nested?"24px":`calc(50px + env(safe-area-inset-bottom))`};display:flex;flex-direction:column;align-items:center;gap:10px`)}>
     ${(!nested&&isToday&&core)?tipCardHTML(key):''}
+    ${(!nested&&isToday)?weekTodayStripHTML(key):''}
     ${(!nested&&!isToday)?`<div class="t-head" ${uiStyle(`text-align:center;width:100%`)}>
       <div ${uiStyle(`font-family:'Bebas Neue';font-size:15px;letter-spacing:0.13em;color:#8888a4`)}>${interfaceText('dayScore')}</div>
       <div ${uiStyle(`font-size:14.5px;color:#c0c0cd;letter-spacing:0.12em;margin-top:3px`)}>${keyToDate(key).toLocaleDateString(interfaceLanguage,{weekday:"long",day:"numeric",month:"long"}).toUpperCase()}</div>

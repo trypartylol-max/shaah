@@ -5565,3 +5565,23 @@ shaah-section[name="week"]{}
 .wk-plan.wk-hit .wk-card-head small{color:var(--aurora-success,#68e0bb);font-weight:700}
 .wk-plan-head{padding-bottom:6px}
 .wk-person-when{margin-inline-start:auto}
+.wk-slot-plan{border-style:dashed;border-color:var(--skin-focus,#7aa2ff);color:var(--skin-focus,#7aa2ff);background:rgba(122,162,255,.06)}
+.wk-slot-plan.now{border-style:solid}
+.wk-slot-plan.miss{border-color:#ff8a8a;color:#ff8a8a;background:rgba(255,138,138,.06)}
+.wk-picker button.mark{border-color:var(--aurora-success,#68e0bb);color:var(--aurora-success,#68e0bb)}
+.wk-pace{margin-top:8px;font-size:12.5px;font-weight:600;color:var(--skin-muted,#adadbf)}
+.wk-pace.late{color:#ff8a8a}
+.wk-auto{margin-left:auto;font-size:13px}
+.wk-auto+.wk-link{margin-left:0}
+.wk-pchips{display:flex;flex-direction:column;gap:4px;margin-bottom:4px}
+.wk-pchip{min-height:36px;text-align:start;border-radius:9px;border:1px dashed var(--skin-focus,#7aa2ff);background:rgba(122,162,255,.06);color:var(--skin-focus,#7aa2ff);font:inherit;font-size:12.5px;font-weight:600;padding:4px 8px;cursor:pointer;overflow-wrap:anywhere}
+.wk-pchip.on{border-style:solid;border-color:var(--aurora-success,#68e0bb);color:var(--aurora-success,#68e0bb);background:rgba(104,224,187,.08)}
+.wk-pchip.half{border-style:solid;border-color:#f5c879;color:#f5c879}
+.wk-pchip.miss{border-color:#ff8a8a;color:#ff8a8a;background:none}
+.wk-today-plan{width:100%;max-width:560px;border:1px solid var(--skin-edge,#303047);border-radius:14px;padding:10px 12px;background:var(--skin-panel,#10101c)}
+.wk-today-plan-head{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--skin-focus,#7aa2ff);margin-bottom:8px}
+.wk-tchips{display:flex;flex-wrap:wrap;gap:8px}
+.wk-tchip{min-height:44px;padding:0 14px;border-radius:12px;border:1px dashed var(--skin-focus,#7aa2ff);background:none;color:inherit;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.wk-tchip.on{border-style:solid;border-color:var(--aurora-success,#68e0bb);color:var(--aurora-success,#68e0bb);background:rgba(104,224,187,.1)}
+.wk-tchip.half{border-style:solid;border-color:#f5c879;color:#f5c879}
+.wk-pace.ok{color:var(--aurora-success,#68e0bb)}

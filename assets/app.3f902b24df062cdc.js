@@ -5933,6 +5933,10 @@ const WEEK_COPY={
  "More":["More","Más","יותר"],
  "{n} of {target}":["{n} of {target}","{n} de {target}","{n} מתוך {target}"],
  "Today":["Today","Hoy","היום"],
+ "Habits":["Habits","Hábitos","הרגלים"],
+ "pts":["pts","pts","נק׳"],
+ "Light":["Light","Light","קל"],
+ "Not in plan":["Not in plan","Fuera del plan","לא בתוכנית"],
  "vs last week":["vs last week","vs semana pasada","לעומת שבוע שעבר"],
  "Goal met":["Goal met","Meta cumplida","היעד הושג"],
  "People to see":["People to see","Gente que toca ver","אנשים לפגוש"],
@@ -5968,7 +5972,43 @@ function weekItemsFor(key){
  const anchors=list.filter(([,it])=>it.k!=='n').sort((a,b)=>(a[1].t||'99').localeCompare(b[1].t||'99'));
  return {anchors,notes:list.filter(([,it])=>it.k==='n')};
 }
-function weekHabitCount(id,days){const today=todayKey();return days.filter(d=>d<=today&&doneFrac(getChecked(d)[id])>0).length;}
+// Mismo criterio que calcScore: plan vigente ese día (época y modo), "light" = media vez, combo marcado = hecho.
+function weekDayItems(key){const C=cfgForDate(key);return [1,2,3].flatMap(n=>C['L'+n].map(i=>({...i,lv:n})));}
+function weekItemState(key,item){
+ const v=getChecked(key)[item.id];
+ if(item.combo){
+  if(!v)return {frac:0,pts:0};
+  const soc=getSocial(key),subs=cfgForDate(key).subs,on=subs.filter(x=>soc[x.id]);
+  return {frac:1,pts:on.length?on.reduce((a,x)=>a+x.p,0):item.pts};
+ }
+ const f=doneFrac(v);return {frac:f,pts:Math.round(safePts(item.pts)*f)};
+}
+function weekHabitCount(id,days){
+ const today=todayKey();let n=0;
+ days.forEach(d=>{if(d>today)return;const it=weekDayItems(d).find(i=>i.id===id);if(it)n+=weekItemState(d,it).frac;});
+ return Math.round(n*2)/2;
+}
+function weekHabitsHTML(start){
+ const today=todayKey(),days=weekDays(start),rows=new Map();
+ days.forEach(d=>weekDayItems(d).forEach((it,idx)=>{if(!rows.has(it.id))rows.set(it.id,{it,lv:it.lv,ord:idx});}));
+ if(!rows.size)return '';
+ let got=0,max=0;
+ const body=[...rows.values()].sort((a,b)=>a.lv-b.lv||a.ord-b.ord).map(({it})=>{
+  let rg=0,rm=0;
+  const cells=days.map(d=>{
+   const cur=weekDayItems(d).find(i=>i.id===it.id);
+   if(!cur)return '<span class="wk-hc wk-hc-off" aria-label="—">–</span>';
+   if(d>today)return '<span class="wk-hc wk-hc-future"></span>';
+   const st=weekItemState(d,cur),light=st.frac>0&&st.frac<1;rg+=st.pts;rm+=safePts(cur.pts);
+   const cls=st.frac>=1?'wk-hc-done':light?'wk-hc-light':'wk-hc-miss';
+   return `<span class="wk-hc ${cls}" ${st.frac>0?uiStyle(`color:${cur.col||'#68e0bb'}`):''} title="${st.pts}/${safePts(cur.pts)}">${st.frac>=1?'●':light?'◐':'·'}</span>`;
+  }).join('');
+  got+=rg;max+=rm;
+  return `<div class="wk-hrow"><span class="wk-hname">${esc(it.icon||'')} ${esc(it.label||it.id)}${it.routine?' <small>↻</small>':''}</span>${cells}<span class="wk-hpts">${rm?`${rg}<i>/${rm}</i>`:''}</span></div>`;
+ }).join('');
+ const head=days.map(d=>`<span class="wk-hc wk-hc-head${d===today?' now':''}">${esc(weekFmt(d,{weekday:'narrow'}))}</span>`).join('');
+ return `<div class="wk-card wk-habits"><div class="wk-card-head"><span>${esc(weekT('Habits'))}</span><small>${max?`${got} / ${max} ${esc(weekT('pts'))}`:''}</small></div><div class="wk-hgrid"><div class="wk-hrow wk-hhead"><span></span>${head}<span></span></div>${body}</div><div class="wk-hlegend">● ${esc(weekT('Done'))} · ◐ ${esc(weekT('Light'))} · – ${esc(weekT('Not in plan'))}</div></div>`;
+}
 function weekBiweekly(id,start){
  const days=weekDays(start);if(weekHabitCount(id,days))return 'done';
  for(let i=1;i<=120;i++){const d=dayShift(start,-i);if(doneFrac(getChecked(d)[id])>0)return dayShift(d,-weekDow(d))<dayShift(start,-7)?'due':'free';}
@@ -6098,7 +6138,7 @@ function renderWeekTab(){
   <div class="wk-head"><button type="button" class="wk-nav" aria-label="${esc(weekT('Previous week'))}" ${ui('click','weekNav',-1)}>‹</button><h2>${esc(weekRange(start))}</h2><button type="button" class="wk-nav" aria-label="${esc(weekT('Next week'))}" ${ui('click','weekNav',1)}>›</button>${weekOffset?`<button type="button" class="wk-link" ${ui('click','weekNav',0)}>${esc(weekT('This week'))}</button>`:''}</div>
   ${start<=today?weekSummaryHTML(start):''}
   ${undo}
-  <div class="wk-layout"><div class="wk-grid">${weekDays(start).map(k=>weekDayHTML(k,today)).join('')}</div><aside class="wk-side">${weekGoalsHTML(start)}</aside></div>
+  <div class="wk-layout"><div class="wk-main"><div class="wk-grid">${weekDays(start).map(k=>weekDayHTML(k,today)).join('')}</div>${start<=today?weekHabitsHTML(start):''}</div><aside class="wk-side">${weekGoalsHTML(start)}</aside></div>
  </div>`;
 }
 

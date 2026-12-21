@@ -5555,3 +5555,16 @@ shaah-section[name="week"]{}
 @media(min-width:900px){.wk-today-tag{display:none}}
 .wk-peek{display:none;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;color:var(--skin-muted,#adadbf)}
 @media(max-width:899px){.wk-day:not(.wk-open) .wk-peek{display:block;flex:1}}
+.wk-main{display:flex;flex-direction:column;gap:12px;min-width:0}
+.wk-hgrid{display:flex;flex-direction:column;gap:2px;overflow-x:auto}
+.wk-hrow{display:grid;grid-template-columns:minmax(110px,1.6fr) repeat(7,minmax(26px,1fr)) 64px;align-items:center;gap:2px;min-height:32px;border-radius:8px}
+.wk-hrow:not(.wk-hhead):hover{background:rgba(255,255,255,.03)}
+.wk-hname{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-inline-start:4px}
+.wk-hname small{color:var(--skin-muted,#adadbf);font-weight:500}
+.wk-hc{text-align:center;font-size:15px;line-height:1;color:var(--skin-muted,#adadbf)}
+.wk-hc-head{font-size:11px;font-weight:700;text-transform:uppercase}.wk-hc-head.now{color:var(--skin-focus,#7aa2ff)}
+
+.wk-hc-miss{opacity:.45}.wk-hc-off{opacity:.25;font-size:12px}
+.wk-hpts{text-align:end;font-size:12px;font-variant-numeric:tabular-nums;padding-inline-end:4px}.wk-hpts i{font-style:normal;color:var(--skin-muted,#adadbf)}
+.wk-hlegend{margin-top:8px;font-size:11px;color:var(--skin-muted,#adadbf)}
+@media(max-width:899px){.wk-hrow{grid-template-columns:minmax(84px,1.4fr) repeat(7,minmax(22px,1fr)) 46px}.wk-hname{font-size:12px}}

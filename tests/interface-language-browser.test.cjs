@@ -71,7 +71,7 @@ test('Hebrew reverses swipe navigation and back gestures', async t => {
   await swipe(250, 100);
   assert.equal(await page.evaluate(() => settingsOpen), false);
   await swipe(100, 250);
-  assert.equal(await page.evaluate(() => currentTab), 'log');
+  assert.equal(await page.evaluate(() => currentTab), 'week');
   await swipe(250, 100);
   assert.equal(await page.evaluate(() => currentTab), 'today');
 });

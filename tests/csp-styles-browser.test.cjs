@@ -50,7 +50,7 @@ test('all skins and main screens remain usable under the strict style policy',as
  const writes=await page.evaluate(()=>__mockWrites.filter(row=>row.date!=='cfgbak').length);
  for(const skin of ['classic','matrix','minimal']){
   await page.evaluate(id=>setSkin(id),skin);
-  for(const tab of ['today','log','social','stats','history']){
+  for(const tab of ['today','week','log','social','stats','history']){
    await page.locator('.nav-btn[data-tab="'+tab+'"]').click();
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
    assert.equal(await page.locator('.nav-btn[data-tab="'+tab+'"]').getAttribute('aria-current'),'page');

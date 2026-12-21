@@ -118,7 +118,7 @@ test('Pro sidebar shares today note across tabs, aligns tabs and keeps fixed des
  await p.evaluate(()=>{setLayout('pro');setTab('today')});
  const note=()=>p.locator('.pro-today-grid textarea:visible, .pro-sidebar-note textarea:visible');
  await note().fill('One daily note across tabs');await note().blur();
- for(const tab of ['today','log','social','stats','history']){
+ for(const tab of ['today','week','log','social','stats','history']){
   await p.locator(`.nav-btn[data-tab="${tab}"]`).click();
   assert.equal(await note().inputValue(),'One daily note across tabs',tab);
   const box=await p.locator('.pro-nav-settings').boundingBox();assert.equal(Math.round(box.y+box.height),tab==='today'?824:884,tab);
@@ -150,7 +150,7 @@ test('navigation icons stay consistent across all skins on mobile and desktop',a
   for(const skin of ['classic','glow','matrix','minimal','aurora','pro']){
    await p.evaluate(s=>{setLayout(s==='pro'?'pro':'standard');setSkin(s==='pro'?'classic':s)},skin);
    const ids=await p.locator('#nav .nav-btn[data-tab] .navigation-icon').evaluateAll(es=>es.map(e=>e.dataset.navigationIcon));
-   assert.deepEqual(ids,['today','log','social','stats','history']);
+   assert.deepEqual(ids,['today','week','log','social','stats','history']);
    const settings=p.locator(skin==='pro'&&width>=1180?'.pro-nav-settings .navigation-icon':'#gear .navigation-icon');assert.equal(await settings.isVisible(),true,skin+' '+width);
    assert.equal(await p.locator('.reset-day-trigger .navigation-icon[data-navigation-icon="reset"]').isVisible(),true);
    assert.equal(await p.locator('#scroll').evaluate(e=>e.scrollWidth>e.clientWidth+1),false);

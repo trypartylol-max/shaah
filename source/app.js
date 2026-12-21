@@ -1451,6 +1451,23 @@ const UI_ACTIONS=Object.freeze({
   socialDraftLocation:uiRule('change',['string'],(n,e,id)=>socialDraftLocation(id,n.checked)),
 
   setTab:uiRule('click',['tab'],(n,e,id)=>setTab(id)),
+  weekNav:uiRule('click',['integer'],(n,e,step)=>weekNav(step)),
+  weekAdd:uiRule('click',['string'],(n,e,day)=>weekAdd(day)),
+  weekEdit:uiRule('click',['string','string'],(n,e,id,day)=>weekEdit(id,day)),
+  weekDraftKind:uiRule('click',['string'],(n,e,kind)=>weekDraftKind(kind)),
+  weekDraftTime:uiRule('input',[],n=>weekDraftField('t',n.value)),
+  weekDraftText:uiRule('input',[],n=>weekDraftField('x',n.value)),
+  weekDraftRec:uiRule('change',[],n=>weekDraftField('rec',!!n.checked)),
+  weekDraftDay:uiRule('change',[],n=>weekDraftField('day',n.value)),
+  weekDraftKey:uiRule('keydown',[],(n,e)=>{if(e.key==='Enter'&&n.tagName!=='SELECT'){e.preventDefault();weekSave();}else if(e.key==='Escape')weekCancel();}),
+  weekSave:uiRule('click',[],()=>weekSave()),
+  weekCancel:uiRule('click',[],()=>weekCancel()),
+  weekDelete:uiRule('click',[],()=>weekDelete()),
+  weekUndo:uiRule('click',[],()=>weekUndoDelete()),
+  weekGoalsEdit:uiRule('click',[],()=>{weekGoalsEdit=!weekGoalsEdit;render();}),
+  weekGoalKind:uiRule('click',['string'],(n,e,id)=>weekGoalKind(id)),
+  weekGoalStep:uiRule('click',['string','integer'],(n,e,id,d)=>weekGoalStep(id,d)),
+  weekCash:uiRule('change',[],n=>weekCashGoal(n.value)),
   setSkin:uiRule('click',['skin'],(n,e,id)=>setSkin(id)),
   setLayout:uiRule('click',['layout'],(n,e,id)=>setLayout(id)),
   editProToday:uiRule('click',[],()=>toggleProTodayEditor()),
@@ -1583,7 +1600,7 @@ const UI_ACTIONS=Object.freeze({
   routineSendToEnd:uiRule('click',[],()=>routineSendToEnd())
 });
 const UI_ENUMS=Object.freeze(Object.fromEntries(Object.entries({
-  layout:['standard','pro'],tab:['today','log','social','stats','history'],skin:SUPPORTED_SKINS.map(s=>s.id),
+  layout:['standard','pro'],tab:['today','week','log','social','stats','history'],skin:SUPPORTED_SKINS.map(s=>s.id),
   scope:['all','unassigned'],membership:['add','remove'],resolution:['server','local'],
   mode:['work','vacation'],habitField:['i','l','p','pWork'],socialField:['icon','label','pWork','pVacation'],
   stepField:['label','dur','icon'],personField:['name','sub','every']
@@ -3541,7 +3558,7 @@ function stCard(key,title,col,body,extra){
 }
 function performanceSettingsHTML(){
   const report=window.SHAAHPerformance?.snapshot();if(!report)return '';
-  const labels={app_ready:"Show my screen",data_load:"Load data",tab_today:"Open Today",tab_log:"Open Log",tab_social:"Open Social",tab_stats:"Open Statistics",tab_history:"Open History",habit_response:"Respond to a habit toggle",fcp:"First page content",lcp:"Main startup content",slow_event_max:"Observed slow interaction"};
+  const labels={app_ready:"Show my screen",data_load:"Load data",tab_today:"Open Today",tab_week:"Open Week",tab_log:"Open Log",tab_social:"Open Social",tab_stats:"Open Statistics",tab_history:"Open History",habit_response:"Respond to a habit toggle",fcp:"First page content",lcp:"Main startup content",slow_event_max:"Observed slow interaction"};
   const display=value=>value===null?'—':value>=1000?(value/1000).toFixed(2)+' s':Math.round(value)+' ms';
   const measured=report.metrics.filter(metric=>metric.count>0);
   return `<div class="performance-local"><p>${interfaceCopy("Optional measurements for this account on this device. They stay here and exclude habits, notes, contacts and account data.")}</p>
@@ -3787,6 +3804,7 @@ const interfaceMessages = {
   google: ['Continue with Google', 'Continuar con Google', 'המשך עם Google'],
   demo: ['Try the demo (no account needed)', 'Probar la demo (sin cuenta)', 'נסו את ההדגמה (בלי חשבון)'],
   today: ['TODAY', 'HOY', 'היום'],
+  week: ['WEEK', 'SEMANA', 'שבוע'],
   log: ['LOG', 'REGISTRO', 'יומן'],
   social: ['SOCIAL', 'SOCIAL', 'חברה'],
   stats: ['STATS', 'ESTADÍSTICAS', 'סטטיסטיקה'],
@@ -5870,6 +5888,184 @@ function topbarHTML(){
   ${syncNoticeHTML()}
   ${currentTab==="today"?scoreStripHTML(todayKey()):""}`;
 }
+// ── Semana: plan de domingo a sábado + metas semanales ─────────────────
+// Vive en CFG.week y viaja con la config por saveCfgPref() (no consume copias):
+//  items: {id:{k:'a'|'n', dow:0-6 (ancla recurrente) | date:'YYYY-MM-DD', t:'HH:MM'|'', x:texto}}
+//  goals: {habitId:{k:'goal'|'cap'|'biweekly', n:veces por semana}}
+//  cash:  meta semanal en ₪ (0 = sin meta). El dinero sale de Work (workDayCash).
+// Mapas por id (no arrays) para que mergeCfg combine cambios de dos dispositivos.
+// Sin nada que reiniciar: la semana cambia sola el domingo y lo marcado sigue en los días.
+let weekOffset=0,weekDraft=null,weekGoalsEdit=false,weekUndoItem=null;
+const WEEK_COPY={
+ "This week":["This week","Esta semana","השבוע"],
+ "Previous week":["Previous week","Semana anterior","השבוע הקודם"],
+ "Next week":["Next week","Semana siguiente","השבוע הבא"],
+ "Add to {day}":["Add to {day}","Agregar en {day}","הוספה ל{day}"],
+ "Anchor":["Anchor","Ancla","עוגן"],
+ "Note":["Note","Nota","הערה"],
+ "Time (optional)":["Time (optional)","Hora (opcional)","שעה (לא חובה)"],
+ "Text":["Text","Texto","טקסט"],
+ "Day":["Day","Día","יום"],
+ "Every week":["Every week","Todas las semanas","כל שבוע"],
+ "Save":["Save","Guardar","שמירה"],
+ "Cancel":["Cancel","Cancelar","ביטול"],
+ "Delete":["Delete","Borrar","מחיקה"],
+ "Deleted.":["Deleted.","Borrado.","נמחק."],
+ "Undo":["Undo","Deshacer","ביטול פעולה"],
+ "Repeats every week":["Repeats every week","Se repite cada semana","חוזר כל שבוע"],
+ "Weekly goals":["Weekly goals","Metas de la semana","יעדי השבוע"],
+ "Money":["Money","Plata","כסף"],
+ "from Work":["from Work","de Work","מ-Work"],
+ "Weekly target (₪)":["Weekly target (₪)","Meta semanal (₪)","יעד שבועי (₪)"],
+ "Edit goals":["Edit goals","Editar metas","עריכת יעדים"],
+ "Done":["Done","Listo","סיום"],
+ "Pick which habits to count per week.":["Pick which habits to count per week.","Elegí qué hábitos contar por semana.","בחרו אילו הרגלים לספור בשבוע."],
+ "Off":["Off","No","כבוי"],
+ "Goal":["Goal","Meta","יעד"],
+ "Cap":["Cap","Tope","תקרה"],
+ "Every 2 weeks":["Every 2 weeks","Cada 2 semanas","כל שבועיים"],
+ "Limit reached":["Limit reached","Límite alcanzado","הגעת לתקרה"],
+ "Due this week":["Due this week","Toca esta semana","השבוע זה בתור"],
+ "Done ✓":["Done ✓","Hecha ✓","בוצע ✓"],
+ "Free week":["Free week","Semana libre","שבוע חופשי"],
+ "Fewer":["Fewer","Menos","פחות"],
+ "More":["More","Más","יותר"],
+ "{n} of {target}":["{n} of {target}","{n} de {target}","{n} מתוך {target}"]
+};
+function weekT(en,vars){
+ const row=WEEK_COPY[en],i=Object.keys(interfaceLanguages).indexOf(interfaceLanguage);
+ let s=row?(row[i]||row[0]):en;
+ if(vars)Object.keys(vars).forEach(k=>{s=s.split('{'+k+'}').join(String(vars[k]));});
+ return s;
+}
+function weekTabShown(){return !starterSimple();}
+function weekData(){
+ const w=CFG&&CFG.week&&typeof CFG.week==='object'?CFG.week:{},obj=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};
+ return {items:obj(w.items),goals:obj(w.goals),cash:Math.max(0,Math.round(Number(w.cash)||0))};
+}
+function weekStore(){
+ if(!CFG.week||typeof CFG.week!=='object'||Array.isArray(CFG.week))CFG.week={};
+ ['items','goals'].forEach(k=>{const v=CFG.week[k];if(!v||typeof v!=='object'||Array.isArray(v))CFG.week[k]={};});
+ return CFG.week;
+}
+function weekDow(key){return new Date(key+'T12:00:00Z').getUTCDay();}
+function weekStartKey(off=weekOffset){const t=todayKey();return dayShift(t,-weekDow(t)+7*off);}
+function weekDays(start){return Array.from({length:7},(_,i)=>dayShift(start,i));}
+function weekFmt(key,opts){try{return new Date(key+'T12:00:00Z').toLocaleDateString(interfaceLanguage,Object.assign({timeZone:'UTC'},opts));}catch(_){return key;}}
+function weekRange(start){
+ const end=dayShift(start,6),a=new Date(start+'T12:00:00Z'),b=new Date(end+'T12:00:00Z');
+ return a.getUTCMonth()===b.getUTCMonth()?`${a.getUTCDate()}–${b.getUTCDate()} ${weekFmt(end,{month:'short'})}`:`${weekFmt(start,{day:'numeric',month:'short'})} – ${weekFmt(end,{day:'numeric',month:'short'})}`;
+}
+function weekItemsFor(key){
+ const dow=weekDow(key),list=Object.entries(weekData().items).filter(([,it])=>it&&typeof it.x==='string'&&(it.date===key||(it.date==null&&it.dow===dow)));
+ const anchors=list.filter(([,it])=>it.k!=='n').sort((a,b)=>(a[1].t||'99').localeCompare(b[1].t||'99'));
+ return {anchors,notes:list.filter(([,it])=>it.k==='n')};
+}
+function weekHabitCount(id,days){const today=todayKey();return days.filter(d=>d<=today&&doneFrac(getChecked(d)[id])>0).length;}
+function weekBiweekly(id,start){
+ const days=weekDays(start);if(weekHabitCount(id,days))return 'done';
+ for(let i=1;i<=120;i++){const d=dayShift(start,-i);if(doneFrac(getChecked(d)[id])>0)return dayShift(d,-weekDow(d))<dayShift(start,-7)?'due':'free';}
+ return 'due';
+}
+function weekPrune(){
+ const items=weekStore().items,limit=dayShift(weekStartKey(0),-70);
+ Object.keys(items).forEach(id=>{const it=items[id];if(!it||typeof it!=='object'||(it.date&&it.date<limit))delete items[id];});
+}
+function weekNav(step){weekOffset=step===0?0:Math.max(-52,Math.min(52,weekOffset+step));weekDraft=null;render();}
+function weekAdd(day){if(!DATE_RE.test(day))return;weekDraft={id:null,day,k:'a',t:'',x:'',rec:false};render();weekFocus();}
+function weekEdit(id,day){
+ const it=weekData().items[id];if(!it||!DATE_RE.test(day))return;
+ weekDraft={id,day,k:it.k==='n'?'n':'a',t:it.t||'',x:it.x||'',rec:it.date==null};render();weekFocus();
+}
+function weekFocus(){setTimeout(()=>document.getElementById('wk-text')?.focus(),0);}
+function weekDraftKind(kind){if(!weekDraft||!['a','n'].includes(kind))return;weekDraft.k=kind;render();weekFocus();}
+function weekDraftField(field,value){
+ if(!weekDraft)return;
+ if(field==='t')weekDraft.t=/^\d{2}:\d{2}$/.test(value)?value:'';
+ else if(field==='x')weekDraft.x=String(value).slice(0,80);
+ else if(field==='rec')weekDraft.rec=!!value;
+ else if(field==='day'&&DATE_RE.test(value))weekDraft.day=value;
+}
+function weekSave(){
+ const d=weekDraft;if(!d)return;
+ const x=d.x.trim();if(!x){document.getElementById('wk-text')?.focus();return;}
+ const anchor=d.k==='a',item=anchor&&d.rec?{k:'a',dow:weekDow(d.day),t:d.t,x}:{k:anchor?'a':'n',date:d.day,t:anchor?d.t:'',x};
+ const store=weekStore();store.items[d.id||('w'+Date.now().toString(36)+Math.random().toString(36).slice(2,6))]=item;
+ weekPrune();weekDraft=null;weekUndoItem=null;saveCfgPref();render();
+}
+function weekCancel(){weekDraft=null;render();}
+function weekDelete(){
+ const d=weekDraft;if(!d||!d.id)return;const store=weekStore(),it=store.items[d.id];
+ if(it)weekUndoItem={id:d.id,item:it};
+ delete store.items[d.id];weekDraft=null;saveCfgPref();render();
+}
+function weekUndoDelete(){const u=weekUndoItem;weekUndoItem=null;if(!u)return;weekStore().items[u.id]=u.item;saveCfgPref();render();}
+const WEEK_GOAL_KINDS=['off','goal','cap','biweekly'];
+function weekGoalKind(id){
+ if(!CFG.h[id])return;const goals=weekStore().goals,cur=goals[id]?.k||'off',next=WEEK_GOAL_KINDS[(WEEK_GOAL_KINDS.indexOf(cur)+1)%WEEK_GOAL_KINDS.length];
+ if(next==='off')delete goals[id];else goals[id]={k:next,n:next==='biweekly'?1:Math.max(1,Math.min(7,goals[id]?.n||3))};
+ saveCfgPref();render();
+}
+function weekGoalStep(id,delta){
+ const g=weekStore().goals[id];if(!g||g.k==='biweekly'||![-1,1].includes(delta))return;
+ g.n=Math.max(1,Math.min(7,(g.n||1)+delta));saveCfgPref();render();
+}
+function weekCashGoal(value){const n=Math.max(0,Math.min(1e6,Math.round(Number(value)||0)));weekStore().cash=n;saveCfgPref();render();}
+function weekMoney(n){return Math.round(n).toLocaleString(interfaceLanguage==='en'?'en-US':'es-AR')+'₪';}
+function weekDayHTML(key,today){
+ const {anchors,notes}=weekItemsFor(key),d=weekDraft,editing=d&&d.day===key,dayName=weekFmt(key,{weekday:'short'});
+ const items=anchors.map(([id,it])=>`<button type="button" class="wk-item wk-anchor${editing&&d.id===id?' wk-editing':''}" ${ui('click','weekEdit',id,key)}>${it.t?`<span class="wk-time">${esc(it.t)}</span>`:''}<span class="wk-text">${esc(it.x)}</span>${it.date==null?`<span class="wk-rec" title="${esc(weekT('Repeats every week'))}">↻</span>`:''}</button>`).join('')
+  +notes.map(([id,it])=>`<button type="button" class="wk-item wk-note${editing&&d.id===id?' wk-editing':''}" ${ui('click','weekEdit',id,key)}>${esc(it.x)}</button>`).join('');
+ const days=weekDays(dayShift(key,-weekDow(key)));
+ const form=editing?`<div class="wk-form" ${ui('keydown','weekDraftKey')}>
+   <div class="wk-seg" role="group">${[['a','Anchor'],['n','Note']].map(([k,l])=>`<button type="button" class="${d.k===k?'on':''}" aria-pressed="${d.k===k}" ${ui('click','weekDraftKind',k)}>${esc(weekT(l))}</button>`).join('')}</div>
+   <input id="wk-text" type="text" maxlength="80" autocomplete="off" value="${esc(d.x)}" placeholder="${esc(weekT('Text'))}" aria-label="${esc(weekT('Text'))}" ${ui('input','weekDraftText')}>
+   ${d.k==='a'?`<input type="time" value="${esc(d.t)}" aria-label="${esc(weekT('Time (optional)'))}" title="${esc(weekT('Time (optional)'))}" ${ui('input','weekDraftTime')}>`:''}
+   <select aria-label="${esc(weekT('Day'))}" ${ui('change','weekDraftDay')}>${days.map(k=>`<option value="${k}"${k===d.day?' selected':''}>${esc(weekFmt(k,{weekday:'long'}))}</option>`).join('')}</select>
+   ${d.k==='a'?`<label class="wk-check"><input type="checkbox"${d.rec?' checked':''} ${ui('change','weekDraftRec')}> ${esc(weekT('Every week'))}</label>`:''}
+   <div class="wk-actions">${d.id?`<button type="button" class="wk-danger" ${ui('click','weekDelete')}>${esc(weekT('Delete'))}</button>`:''}<span></span><button type="button" ${ui('click','weekCancel')}>${esc(weekT('Cancel'))}</button><button type="button" class="wk-primary" ${ui('click','weekSave')}>${esc(weekT('Save'))}</button></div>
+  </div>`:`<button type="button" class="wk-add" aria-label="${esc(weekT('Add to {day}',{day:weekFmt(key,{weekday:'long'})}))}" ${ui('click','weekAdd',key)}>+</button>`;
+ return `<section class="wk-day${key===today?' wk-today':''}${key<today?' wk-past':''}"><div class="wk-day-head"><span class="wk-dow">${esc(dayName)}</span><span class="wk-num">${new Date(key+'T12:00:00Z').getUTCDate()}</span></div><div class="wk-items">${items}</div>${form}</section>`;
+}
+function weekGoalsHTML(start){
+ const w=weekData(),days=weekDays(start),hasWork=!!(CFG.h.work&&CFG.h.work.on!==false);
+ let html='';
+ if(hasWork){
+  const total=days.reduce((n,d)=>n+workDayCash(d),0),pct=w.cash?Math.min(100,total/w.cash*100):0;
+  html+=`<div class="wk-card wk-money"><div class="wk-card-head"><span>${esc(weekT('Money'))}</span><small>${esc(weekT('from Work'))}</small></div><div class="wk-total"><b>${esc(weekMoney(total))}</b>${w.cash?`<span>/ ${esc(weekMoney(w.cash))}</span>`:''}</div>${w.cash?`<div class="wk-bar"><i ${uiStyle(`width:${pct.toFixed(1)}%`)}></i></div>`:''}</div>`;
+ }
+ const ids=CFG.order.filter(id=>w.goals[id]&&CFG.h[id]);
+ const rows=ids.map(id=>{
+  const g=w.goals[id],h=CFG.h[id],count=weekHabitCount(id,days);
+  let status='',pips='';
+  if(g.k==='biweekly'){const s=weekBiweekly(id,start);status=`<span class="wk-pill wk-${s}">${esc(weekT(s==='done'?'Done ✓':s==='due'?'Due this week':'Free week'))}</span>`;}
+  else{
+   const n=g.n||1;pips=`<span class="wk-pips" aria-hidden="true">${Array.from({length:Math.max(n,count)},(_,i)=>`<i class="${i<count?'on':''}${i>=n?' over':''}"></i>`).join('')}</span>`;
+   status=g.k==='cap'&&count>=n?`<span class="wk-pill wk-cap">${esc(weekT('Limit reached'))}</span>`:`<span class="wk-count">${esc(weekT('{n} of {target}',{n:count,target:n}))}</span>`;
+  }
+  return `<div class="wk-goal wk-k-${g.k}"><span class="wk-goal-name">${esc(h.i||'')} ${esc(h.l||id)}${g.k==='cap'?` <small>${esc(weekT('Cap'))}</small>`:''}</span>${pips}${status}</div>`;
+ }).join('');
+ html+=`<div class="wk-card"><div class="wk-card-head"><span>${esc(weekT('Weekly goals'))}</span><button type="button" class="wk-link" ${ui('click','weekGoalsEdit')}>${esc(weekT(weekGoalsEdit?'Done':'Edit goals'))}</button></div>${rows||`<p class="wk-empty">${esc(weekT('Pick which habits to count per week.'))}</p>`}</div>`;
+ if(weekGoalsEdit){
+  const editor=CFG.order.filter(id=>CFG.h[id]&&CFG.h[id].on!==false).map(id=>{
+   const g=w.goals[id],h=CFG.h[id],k=g?.k||'off';
+   const step=g&&g.k!=='biweekly'?`<span class="wk-step"><button type="button" aria-label="${esc(weekT('Fewer'))}" ${ui('click','weekGoalStep',id,-1)}>−</button><b>${g.n||1}</b><button type="button" aria-label="${esc(weekT('More'))}" ${ui('click','weekGoalStep',id,1)}>+</button></span>`:'';
+   return `<div class="wk-edit-row"><span class="wk-goal-name">${esc(h.i||'')} ${esc(h.l||id)}</span><button type="button" class="wk-kind wk-k-${k}" ${ui('click','weekGoalKind',id)}>${esc(weekT(k==='off'?'Off':k==='goal'?'Goal':k==='cap'?'Cap':'Every 2 weeks'))}</button>${step}</div>`;
+  }).join('');
+  html+=`<div class="wk-card wk-editor">${editor}${hasWork?`<label class="wk-cash-goal">${esc(weekT('Weekly target (₪)'))}<input type="number" min="0" step="100" inputmode="numeric" value="${w.cash||''}" ${ui('change','weekCash')}></label>`:''}</div>`;
+ }
+ return html;
+}
+function renderWeekTab(){
+ const start=weekStartKey(),today=todayKey();
+ const undo=weekUndoItem?`<div class="wk-undo" role="status"><span>${esc(weekT('Deleted.'))}</span><button type="button" ${ui('click','weekUndo')}>${esc(weekT('Undo'))}</button></div>`:'';
+ return `<div class="wk fade-up">
+  <div class="wk-head"><button type="button" class="wk-nav" aria-label="${esc(weekT('Previous week'))}" ${ui('click','weekNav',-1)}>‹</button><h2>${esc(weekRange(start))}</h2><button type="button" class="wk-nav" aria-label="${esc(weekT('Next week'))}" ${ui('click','weekNav',1)}>›</button>${weekOffset?`<button type="button" class="wk-link" ${ui('click','weekNav',0)}>${esc(weekT('This week'))}</button>`:''}</div>
+  ${undo}
+  <div class="wk-layout"><div class="wk-grid">${weekDays(start).map(k=>weekDayHTML(k,today)).join('')}</div><aside class="wk-side">${weekGoalsHTML(start)}</aside></div>
+ </div>`;
+}
+
 function render(){
   socialGroupDialogSync();
   routineDialogSync();
@@ -5889,6 +6085,9 @@ function render(){
   const hbtn=nav.querySelector('.nav-btn[data-tab="history"]');
   if(hbtn)hbtn.hidden=!historyTabShown();
   if(currentTab==='history'&&!historyTabShown())currentTab='today';
+  const wbtn=nav.querySelector('.nav-btn[data-tab="week"]');
+  if(wbtn)wbtn.hidden=!weekTabShown();
+  if(currentTab==='week'&&!weekTabShown())currentTab='today';
   const lbtn=nav.querySelector('.nav-btn[data-tab="log"]');
   if(lbtn)lbtn.hidden=!logTabShown();
   if(currentTab==='log'&&!logTabShown())currentTab='today';
@@ -5904,6 +6103,7 @@ function render(){
   });
   if(currentTab==="social")uiHTML(el,bar+renderSocial());
   else if(currentTab==="today")uiHTML(el,bar+installHintHTML()+renderToday(todayKey()));
+  else if(currentTab==="week")uiHTML(el,bar+renderWeekTab());
   else if(currentTab==="log")uiHTML(el,bar+renderDayLogTab());
   else if(currentTab==="stats")renderStatsUpdate(el,bar);
   else if(currentTab==="history")uiHTML(el,bar+renderHistory());
@@ -7474,7 +7674,7 @@ function renderRoutineTimer(){
   }
 }
 
-function tabsOrder(){ return ["today","log","social","stats","history"].filter(t=>(t!=="log"||logTabShown())&&(t!=="social"||socialTabShown())&&(t!=="history"||historyTabShown())); }
+function tabsOrder(){ return ["today","week","log","social","stats","history"].filter(t=>(t!=="week"||weekTabShown())&&(t!=="log"||logTabShown())&&(t!=="social"||socialTabShown())&&(t!=="history"||historyTabShown())); }
 let touchStartX=0,touchStartY=0;
 document.addEventListener("touchstart",e=>{touchStartX=e.touches[0].clientX;touchStartY=e.touches[0].clientY;},{passive:true});
 document.addEventListener("touchend",e=>{
@@ -7797,6 +7997,13 @@ function workPayPeriod(key){
  const start=d<=7?1:d<=15?8:d<=22?16:23,end=start===1?7:start===8?15:start===16?22:last;
  const pad=n=>String(n).padStart(2,'0'),month=key.slice(0,8);
  return {from:month+pad(start),to:month+pad(end),days:end-start+1};
+}
+// ₪ de un día (misma regla que workWeeklyCash, que queda intacta): milestone alcanzado + Work extra. Días futuros o de Vacation: 0.
+function workDayCash(day){
+ if(day>todayKey()||cfgForDate(day).inVacation)return 0;
+ const fraction=doneFrac(getChecked(day).work),phases=workMilestonesFor(day);
+ let amount=0;phases.forEach((p,n)=>{if(fraction+1e-9>=p[2])amount=workMilestoneRules(day)[n].amount;});
+ return amount+getWorkCash(day);
 }
 function workWeeklyCash(key){
  const {from,to,days}=workPayPeriod(key),today=todayKey();let total=0;

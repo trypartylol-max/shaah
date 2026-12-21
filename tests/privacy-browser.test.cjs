@@ -83,7 +83,7 @@ test('Original static Pages runs navigation and skins under the stricter script-
   await page.getByRole('button',{name:'Settings',exact:true}).click();
   await page.locator('[data-skin-choice="matrix"]').click();
   await page.getByRole('button',{name:'Back',exact:true}).click();
-  for(const tab of ['today','log','social','stats','history']){
+  for(const tab of ['today','week','log','social','stats','history']){
     await page.locator(`.nav-btn[data-tab="${tab}"]`).click();
     assert.equal(await page.locator(`.nav-btn[data-tab="${tab}"]`).getAttribute('aria-current'),'page');
   }

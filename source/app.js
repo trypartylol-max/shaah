@@ -1453,6 +1453,8 @@ const UI_ACTIONS=Object.freeze({
   setTab:uiRule('click',['tab'],(n,e,id)=>setTab(id)),
   weekNav:uiRule('click',['integer'],(n,e,step)=>weekNav(step)),
   weekToggle:uiRule('click',['string'],(n,e,day)=>weekToggle(day)),
+  weekPick:uiRule('click',['string'],(n,e,id)=>weekPickOpen(id)),
+  weekSlot:uiRule('click',['string','string'],(n,e,id,day)=>weekSlot(id,day)),
   weekAdd:uiRule('click',['string'],(n,e,day)=>weekAdd(day)),
   weekEdit:uiRule('click',['string','string'],(n,e,id,day)=>weekEdit(id,day)),
   weekDraftKind:uiRule('click',['string'],(n,e,kind)=>weekDraftKind(kind)),
@@ -5896,7 +5898,7 @@ function topbarHTML(){
 //  cash:  meta semanal en ₪ (0 = sin meta). El dinero sale de Work (workDayCash).
 // Mapas por id (no arrays) para que mergeCfg combine cambios de dos dispositivos.
 // Sin nada que reiniciar: la semana cambia sola el domingo y lo marcado sigue en los días.
-let weekOffset=0,weekDraft=null,weekGoalsEdit=false,weekUndoItem=null,weekOpen=new Set(),weekOpenStart=null;
+let weekPick=null,weekOffset=0,weekDraft=null,weekGoalsEdit=false,weekUndoItem=null,weekOpen=new Set(),weekOpenStart=null;
 const WEEK_COPY={
  "This week":["This week","Esta semana","השבוע"],
  "Previous week":["Previous week","Semana anterior","השבוע הקודם"],
@@ -5988,27 +5990,6 @@ function weekHabitCount(id,days){
  days.forEach(d=>{if(d>today)return;const it=weekDayItems(d).find(i=>i.id===id);if(it)n+=weekItemState(d,it).frac;});
  return Math.round(n*2)/2;
 }
-function weekHabitsHTML(start){
- const today=todayKey(),days=weekDays(start),rows=new Map();
- days.forEach(d=>weekDayItems(d).forEach((it,idx)=>{if(!rows.has(it.id))rows.set(it.id,{it,lv:it.lv,ord:idx});}));
- if(!rows.size)return '';
- let got=0,max=0;
- const body=[...rows.values()].sort((a,b)=>a.lv-b.lv||a.ord-b.ord).map(({it})=>{
-  let rg=0,rm=0;
-  const cells=days.map(d=>{
-   const cur=weekDayItems(d).find(i=>i.id===it.id);
-   if(!cur)return '<span class="wk-hc wk-hc-off" aria-label="—">–</span>';
-   if(d>today)return '<span class="wk-hc wk-hc-future"></span>';
-   const st=weekItemState(d,cur),light=st.frac>0&&st.frac<1;rg+=st.pts;rm+=safePts(cur.pts);
-   const cls=st.frac>=1?'wk-hc-done':light?'wk-hc-light':'wk-hc-miss';
-   return `<span class="wk-hc ${cls}" ${st.frac>0?uiStyle(`color:${cur.col||'#68e0bb'}`):''} title="${st.pts}/${safePts(cur.pts)}">${st.frac>=1?'●':light?'◐':'·'}</span>`;
-  }).join('');
-  got+=rg;max+=rm;
-  return `<div class="wk-hrow"><span class="wk-hname">${esc(it.icon||'')} ${esc(it.label||it.id)}${it.routine?' <small>↻</small>':''}</span>${cells}<span class="wk-hpts">${rm?`${rg}<i>/${rm}</i>`:''}</span></div>`;
- }).join('');
- const head=days.map(d=>`<span class="wk-hc wk-hc-head${d===today?' now':''}">${esc(weekFmt(d,{weekday:'narrow'}))}</span>`).join('');
- return `<div class="wk-card wk-habits"><div class="wk-card-head"><span>${esc(weekT('Habits'))}</span><small>${max?`${got} / ${max} ${esc(weekT('pts'))}`:''}</small></div><div class="wk-hgrid"><div class="wk-hrow wk-hhead"><span></span>${head}<span></span></div>${body}</div><div class="wk-hlegend">● ${esc(weekT('Done'))} · ◐ ${esc(weekT('Light'))} · – ${esc(weekT('Not in plan'))}</div></div>`;
-}
 function weekBiweekly(id,start){
  const days=weekDays(start);if(weekHabitCount(id,days))return 'done';
  for(let i=1;i<=120;i++){const d=dayShift(start,-i);if(doneFrac(getChecked(d)[id])>0)return dayShift(d,-weekDow(d))<dayShift(start,-7)?'due':'free';}
@@ -6060,10 +6041,6 @@ function weekGoalStep(id,delta){
 function weekCashGoal(value){const n=Math.max(0,Math.min(1e6,Math.round(Number(value)||0)));weekStore().cash=n;saveCfgPref();render();}
 function weekMoney(n){return Math.round(n).toLocaleString(interfaceLanguage==='en'?'en-US':'es-AR')+'₪';}
 function weekToggle(key){if(!DATE_RE.test(key))return;weekOpen.has(key)?weekOpen.delete(key):weekOpen.add(key);render();}
-function weekRing(frac,color,inner,size=52){
- const r=(size-8)/2,c=2*Math.PI*r,f=Math.max(0,Math.min(1,frac||0));
- return `<svg class="wk-ring" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" aria-hidden="true"><circle cx="${size/2}" cy="${size/2}" r="${r}" class="wk-ring-bg"/><circle cx="${size/2}" cy="${size/2}" r="${r}" class="wk-ring-fg" stroke="${esc(color)}" stroke-dasharray="${(c*f).toFixed(2)} ${c.toFixed(2)}" transform="rotate(-90 ${size/2} ${size/2})"/><text x="50%" y="50%" class="wk-ring-text">${inner}</text></svg>`;
-}
 function weekDayHTML(key,today){
  const {anchors,notes}=weekItemsFor(key),d=weekDraft,editing=d&&d.day===key,dayName=weekFmt(key,{weekday:'short'});
  const open=editing||weekOpen.has(key),rec=key<=today?getDayRecord(key):null,G=rec&&rec.max>0?GRADE(rec.score,rec.max):null,pct=G?Math.round(rec.score/rec.max*100):0;
@@ -6105,21 +6082,42 @@ function weekPeopleHTML(start){
  if(!due.length)return '';
  return `<div class="wk-card wk-people"><div class="wk-card-head"><span>${esc(weekT('People to see'))}</span></div>${due.map(p=>`<div class="wk-person"><span class="wk-person-name">${esc(p.name||'')}</span><span class="wk-person-when${p.overdue>0?' late':''}">${p.days==null?esc(weekT('never')):esc(weekT('{n}d ago',{n:p.days}))}</span></div>`).join('')}</div>`;
 }
+function weekPickOpen(id){weekPick=weekPick===id?null:id;render();}
+// Una casilla = un día real. Tocarla aplica toggleHabit, el mismo ciclo que en Hoy (rutinas: light → completo → nada).
+function weekSlot(id,day){
+ if(!DATE_RE.test(day)||day>todayKey()||!CFG.h[id]||!weekDayItems(day).some(i=>i.id===id))return;
+ weekPick=null;toggleHabit(id,day);
+}
+function weekPlanCard(id,g,days){
+ const h=CFG.h[id],today=todayKey(),col=LVL_COL[h.lv]||'#a78bfa';
+ const done=days.filter(d=>d<=today).map(d=>{const it=weekDayItems(d).find(i=>i.id===id);return it?{d,f:weekItemState(d,it).frac}:null;}).filter(x=>x&&x.f>0);
+ const count=Math.round(done.reduce((a,x)=>a+x.f,0)*2)/2,bi=g.k==='biweekly',n=bi?1:(g.n||1),cap=g.k==='cap';
+ const slot=x=>`<button type="button" class="wk-slot ${x.f>=1?'on':'half'}" ${ui('click','weekSlot',id,x.d)}><b>${esc(weekFmt(x.d,{weekday:'short'}))}</b><small>${x.f>=1?'✓':'½'}</small></button>`;
+ const free=days.filter(d=>d<=today&&!done.some(x=>x.d===d)&&weekDayItems(d).some(i=>i.id===id));
+ const empty=Math.max(0,n-done.length),open=weekPick===id;
+ const blanks=Array.from({length:empty},(_,i)=>`<button type="button" class="wk-slot wk-slot-empty${open?' picking':''}"${free.length?'':' disabled'} ${free.length?ui('click','weekPick',id):''}><small>${bi?'+':i+done.length+1}</small></button>`).join('');
+ const add=!empty&&!cap&&!bi&&free.length?`<button type="button" class="wk-slot wk-slot-more" ${ui('click','weekPick',id)} aria-label="${esc(weekT('More'))}"><small>+</small></button>`:'';
+ const picker=open&&free.length?`<div class="wk-picker">${free.map(d=>`<button type="button" ${ui('click','weekSlot',id,d)}>${esc(weekFmt(d,{weekday:'short'}))} ${new Date(d+'T12:00:00Z').getUTCDate()}</button>`).join('')}</div>`:'';
+ let status='';
+ if(bi){const s=weekBiweekly(id,days[0]);status=`<span class="wk-pill wk-${s}">${esc(weekT(s==='done'?'Done ✓':s==='due'?'Due this week':'Free week'))}</span>`;}
+ else if(cap&&count>=n)status=`<span class="wk-pill wk-cap">${esc(weekT('Limit reached'))}</span>`;
+ const meta=bi?weekT('Every 2 weeks'):cap?`${weekT('Cap')} ${n}`:`${count}/${n}`;
+ return `<div class="wk-card wk-plan${!bi&&!cap&&count>=n?' wk-hit':''}" ${uiStyle(`border-top:3px solid ${col}`)}><div class="wk-card-head"><span>${esc(h.i||'')} ${esc(h.l||id)}</span><small>${esc(meta)}</small></div><div class="wk-slots">${done.map(slot).join('')}${blanks}${add}</div>${picker}${status}</div>`;
+}
 function weekGoalsHTML(start){
  const w=weekData(),days=weekDays(start),hasWork=!!(CFG.h.work&&CFG.h.work.on!==false);
  let html='';
  if(hasWork){
-  const total=days.reduce((n,d)=>n+workDayCash(d),0),pct=w.cash?Math.min(100,total/w.cash*100):0;
-  html+=`<div class="wk-card wk-money"><div class="wk-card-head"><span>${esc(weekT('Money'))}</span><small>${esc(weekT('from Work'))}</small></div><div class="wk-total"><b>${esc(weekMoney(total))}</b>${w.cash?`<span>/ ${esc(weekMoney(w.cash))}</span><em>${Math.round(pct)}%</em>`:''}</div>${w.cash?`<div class="wk-bar"><i ${uiStyle(`width:${pct.toFixed(1)}%`)}></i></div>`:''}</div>`;
+  const total=days.reduce((n,d)=>n+workDayCash(d),0),pct=w.cash?Math.min(100,total/w.cash*100):0,today=todayKey();
+  const slots=days.filter(d=>weekDayItems(d).some(i=>i.id==='work')).map(d=>{
+   const f=d<=today?doneFrac(getChecked(d).work):0,cash=workDayCash(d),fut=d>today;
+   return `<button type="button" class="wk-slot${f>=1?' on':f>0?' half':''}"${fut?' disabled':''} ${fut?'':ui('click','weekSlot','work',d)}><b>${esc(weekFmt(d,{weekday:'short'}))}</b><small>${cash?esc(weekMoney(cash)):f>0?'½':''}</small></button>`;
+  }).join('');
+  html+=`<div class="wk-card wk-plan wk-money"><div class="wk-card-head"><span>💰 ${esc(weekT('Money'))}</span><small>${esc(weekT('from Work'))}</small></div>${slots?`<div class="wk-slots">${slots}</div>`:''}<div class="wk-total"><b>${esc(weekMoney(total))}</b>${w.cash?`<span>/ ${esc(weekMoney(w.cash))}</span><em>${Math.round(pct)}%</em>`:''}</div>${w.cash?`<div class="wk-bar"><i ${uiStyle(`width:${pct.toFixed(1)}%`)}></i></div>`:''}</div>`;
  }
  const ids=CFG.order.filter(id=>w.goals[id]&&CFG.h[id]);
- const tiles=ids.map(id=>{
-  const g=w.goals[id],h=CFG.h[id],count=weekHabitCount(id,days),col=LVL_COL[h.lv]||'#a78bfa';
-  if(g.k==='biweekly'){const s=weekBiweekly(id,start);return `<div class="wk-tile wk-k-biweekly">${weekRing(s==='done'?1:0,'#68e0bb',s==='done'?'✓':esc(h.i||''))}<span class="wk-tile-name">${esc(h.l||id)}</span><span class="wk-pill wk-${s}">${esc(weekT(s==='done'?'Done ✓':s==='due'?'Due this week':'Free week'))}</span></div>`;}
-  const n=g.n||1,cap=g.k==='cap',hit=count>=n;
-  return `<div class="wk-tile wk-k-${g.k}${hit?' wk-hit':''}">${weekRing(count/n,cap?'#f5c879':col,`${count}/${n}`)}<span class="wk-tile-name">${esc(h.i||'')} ${esc(h.l||id)}</span>${cap&&hit?`<span class="wk-pill wk-cap">${esc(weekT('Limit reached'))}</span>`:cap||hit?`<span class="wk-tile-sub">${esc(weekT(cap?'Cap':'Goal met'))}</span>`:''}</div>`;
- }).join('');
- html+=`<div class="wk-card"><div class="wk-card-head"><span>${esc(weekT('Weekly goals'))}</span><button type="button" class="wk-link" ${ui('click','weekGoalsEdit')}>${esc(weekT(weekGoalsEdit?'Done':'Edit goals'))}</button></div>${tiles?`<div class="wk-tiles">${tiles}</div>`:`<p class="wk-empty">${esc(weekT('Pick which habits to count per week.'))}</p>`}</div>`;
+ const cards=ids.map(id=>weekPlanCard(id,w.goals[id],days)).join('');
+ html+=`<div class="wk-card wk-plan-head"><div class="wk-card-head"><span>${esc(weekT('Weekly goals'))}</span><button type="button" class="wk-link" ${ui('click','weekGoalsEdit')}>${esc(weekT(weekGoalsEdit?'Done':'Edit goals'))}</button></div>${cards?'':`<p class="wk-empty">${esc(weekT('Pick which habits to count per week.'))}</p>`}</div>${cards}`;
  if(weekGoalsEdit){
   const editor=CFG.order.filter(id=>CFG.h[id]&&CFG.h[id].on!==false).map(id=>{
    const g=w.goals[id],h=CFG.h[id],k=g?.k||'off';
@@ -6138,7 +6136,7 @@ function renderWeekTab(){
   <div class="wk-head"><button type="button" class="wk-nav" aria-label="${esc(weekT('Previous week'))}" ${ui('click','weekNav',-1)}>‹</button><h2>${esc(weekRange(start))}</h2><button type="button" class="wk-nav" aria-label="${esc(weekT('Next week'))}" ${ui('click','weekNav',1)}>›</button>${weekOffset?`<button type="button" class="wk-link" ${ui('click','weekNav',0)}>${esc(weekT('This week'))}</button>`:''}</div>
   ${start<=today?weekSummaryHTML(start):''}
   ${undo}
-  <div class="wk-layout"><div class="wk-main"><div class="wk-grid">${weekDays(start).map(k=>weekDayHTML(k,today)).join('')}</div>${start<=today?weekHabitsHTML(start):''}</div><aside class="wk-side">${weekGoalsHTML(start)}</aside></div>
+  <div class="wk-layout"><div class="wk-main"><div class="wk-grid">${weekDays(start).map(k=>weekDayHTML(k,today)).join('')}</div></div><aside class="wk-side">${weekGoalsHTML(start)}</aside></div>
  </div>`;
 }
 
@@ -6773,7 +6771,7 @@ function renderDayLogTab(){
   const panelEnd=panelEv?dayLogPanelTime(panelEv.end):'';
   const totalStart=6*60,totalEnd=24*60,span=totalEnd-totalStart;
   const ticks=[6,8,10,12,14,16,18,20,22,24];
-  const icon=panelEv?.type==='habit'?'◐':panelEv?.type==='routine'?'◆':'✣';
+  const icon=panelEv?.type==='habit'?'½':panelEv?.type==='routine'?'◆':'✣';
   const byHour=Array.from({length:24},()=>0);
   evs.forEach(e=>{const a=dayLogMinutes(e.start),d=dayLogDuration(e);if(a!=null&&d>0)byHour[Math.min(23,Math.floor(a/60))]+=d;});
   return `<div class="fade-up logdesk-shell">

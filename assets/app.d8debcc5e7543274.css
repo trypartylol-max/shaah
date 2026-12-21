@@ -2463,7 +2463,7 @@ html[data-skin] button:focus-visible,html[data-skin] [role="button"]:focus-visib
 @media(min-width:880px){
  #scroll .today.sf-today-v27{align-items:start!important;align-content:start!important}
  #scroll .today.sf-today-v27>.t-score-hero{grid-row:1!important;grid-column:1/-1!important}
- #scroll .today:is(.sf-today-v27,.sf-today-routines)>.t-rout{grid-row:2!important;grid-column:1/-1!important;order:2!important;width:100%!important}
+ #scroll .today.sf-today-v27>.t-rout{grid-row:2!important;grid-column:1/-1!important;order:2!important;width:100%!important}
  #scroll .today.sf-today-v27>.t-lvl2{grid-row:3!important;grid-column:1/span 4!important;order:3!important;align-self:start!important}
  #scroll .today.sf-today-v27>.t-lvl3{grid-row:3!important;grid-column:5/span 4!important;order:4!important;align-self:start!important}
  #scroll .today.sf-today-v27>.t-social-independent{grid-row:3!important;grid-column:9/span 4!important;order:5!important;align-self:start!important}
@@ -2476,15 +2476,15 @@ html[data-skin] button:focus-visible,html[data-skin] [role="button"]:focus-visib
  #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine>div:nth-child(2){min-width:0!important}
  #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body .sf-work{padding:16px!important}
 }
-@media(max-width:879px){.today.sf-today-v27>.t-lvl2{order:3!important}.today.sf-today-v27>.t-lvl3{order:4!important}.today.sf-today-v27>.t-social-independent{order:5!important}.today.sf-today-v27>.t-daylog{order:6!important}.today.sf-today-v27>.t-note{order:7!important}.today:is(.sf-today-v27,.sf-today-routines)>.t-rout{order:2!important}}
+@media(max-width:879px){.today.sf-today-v27>.t-lvl2{order:3!important}.today.sf-today-v27>.t-lvl3{order:4!important}.today.sf-today-v27>.t-social-independent{order:5!important}.today.sf-today-v27>.t-daylog{order:6!important}.today.sf-today-v27>.t-note{order:7!important}.today.sf-today-v27>.t-rout{order:2!important}}
 @media(prefers-reduced-motion:reduce){.sf-reveal,.sf-work-segment{transition:none!important}}
 
 .sf-work{gap:0}.sf-work-head{margin-bottom:10px}.sf-work-progress{margin-bottom:6px}.sf-work-targets{margin-bottom:10px}.sf-work .sf-reveal-inner>.sf-buttons{padding-top:10px}
 
 /* Consistent Today rhythm: no legacy vertical shifts or capped column widths. */
-#scroll .today:is(.sf-today-v27,.sf-today-routines)>.t-rout,#scroll .today.sf-today-v27>.t-lvl,#scroll .today.sf-today-v27>.t-note{margin:0!important;transform:none!important;width:100%!important;max-width:none!important;box-sizing:border-box}
+#scroll .today.sf-today-v27>.t-rout,#scroll .today.sf-today-v27>.t-lvl,#scroll .today.sf-today-v27>.t-note{margin:0!important;transform:none!important;width:100%!important;max-width:none!important;box-sizing:border-box}
 #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>.sf-core-routine{border:1px solid rgba(var(--skin-rgb-8888a4,136,136,164),.42)!important;box-shadow:0 1px 4px rgba(var(--skin-rgb-000000,0,0,0),0.0784313725490196)}
-#scroll .today:is(.sf-today-v27,.sf-today-routines)>.t-rout{border-color:rgba(var(--skin-rgb-8888a4,136,136,164),.32)!important}
+#scroll .today.sf-today-v27>.t-rout{border-color:rgba(var(--skin-rgb-8888a4,136,136,164),.32)!important}
 .sf-work-targets small{display:block;font-size:10px;opacity:.8;margin-top:3px}
 .sf-work-register{min-height:42px}
 @media(min-width:880px){
@@ -2514,7 +2514,7 @@ html[data-skin] button:focus-visible,html[data-skin] [role="button"]:focus-visib
 @media(min-width:880px){.soc .sf-combo-category .sf-buttons .sf-button{font-size:19px}}
 
 /* Compact shared palette for Core and the standard Today boxes. */
-#scroll .today:is(.sf-today-v27,.sf-today-routines)>.t-rout{background:rgba(var(--skin-rgb-0d0d19,13,13,25),1)!important;border-color:rgba(var(--skin-rgb-1d1d33,29,29,51),1)!important;padding:14px!important}
+#scroll .today.sf-today-v27>.t-rout{background:rgba(var(--skin-rgb-0d0d19,13,13,25),1)!important;border-color:rgba(var(--skin-rgb-1d1d33,29,29,51),1)!important;padding:14px!important}
 #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout .t-rout-body{padding:0!important;margin:0!important;gap:10px!important}
 #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>.sf-core-routine{background:rgba(var(--skin-rgb-111120,17,17,32),1)!important;border-color:rgba(var(--skin-rgb-34344a,52,52,74),1)!important;padding:12px!important;box-shadow:none!important}
 #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine{grid-template-columns:36px minmax(0,1fr)!important;grid-template-rows:auto auto!important;gap:10px!important;align-content:start!important;height:auto!important}
@@ -2572,7 +2572,7 @@ html[data-skin] button:focus-visible,html[data-skin] [role="button"]:focus-visib
 
 /* Today card system: Level 2 is the shared visual reference. */
 .today.sf-today-v27, .today.sf-today-routines>.t-rout{--today-card-bg:rgba(var(--skin-rgb-0d0d19,13,13,25),1);--today-card-border:rgba(var(--skin-rgb-1d1d33,29,29,51),1);--today-title:rgba(var(--skin-rgb-a0a0b6,160,160,182),1);--today-copy:var(--skin-copy);--today-muted:var(--skin-muted);--today-accent:rgba(var(--skin-rgb-a78bfa,167,139,250),1);--today-active:rgba(var(--skin-rgb-a78bfa,167,139,250),.12)}
-#scroll .today.sf-today-v27>.t-lvl,#scroll .today:is(.sf-today-v27,.sf-today-routines)>.t-rout,#scroll .today.sf-today-v27>.t-note,#scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>.sf-core-routine{background:var(--today-card-bg)!important;border:1px solid var(--today-card-border)!important;border-radius:16px!important;box-shadow:none!important;padding:15px 20px!important}
+#scroll .today.sf-today-v27>.t-lvl,#scroll .today.sf-today-v27>.t-rout,#scroll .today.sf-today-v27>.t-note,#scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>.sf-core-routine{background:var(--today-card-bg)!important;border:1px solid var(--today-card-border)!important;border-radius:16px!important;box-shadow:none!important;padding:15px 20px!important}
 #scroll .today.sf-today-v27 .sec,#scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout .r-lab{font-size:13px!important;font-weight:500!important;letter-spacing:.1em!important;text-transform:uppercase!important;color:var(--today-title)!important;line-height:1.4!important;text-decoration:none!important}
 #scroll .today:is(.sf-today-v27,.sf-today-routines)>.t-rout>.sec,#scroll .today.sf-today-v27>.t-lvl>.sec,#scroll .today.sf-today-v27 .sf-combo-heading{min-height:30px;margin:0 0 10px!important;padding:0!important;display:flex;align-items:center;gap:8px}
 .sf-core-total,.sf-routine-total{margin-left:auto;font-size:11px;font-weight:400;letter-spacing:0;color:rgba(var(--skin-rgb-7e7e97,126,126,151),1);white-space:nowrap}
@@ -2587,7 +2587,7 @@ html[data-skin] button:focus-visible,html[data-skin] [role="button"]:focus-visib
 #scroll .today.sf-today-v27 .sf-category-toggle.sf-selected,#scroll .today.sf-today-v27 .sf-button.sf-selected{background:var(--today-active);color:var(--today-accent);border-color:var(--today-accent)}
 #scroll .today.sf-today-v27 .t-lvl3 .row.on>span{color:var(--today-accent)!important}
 #scroll .today.sf-today-v27 .sf-combo-heading>span{font-size:11px;color:rgba(var(--skin-rgb-7e7e97,126,126,151),1);letter-spacing:0;text-transform:none}
-@media(max-width:879px){#scroll .today.sf-today-v27>.t-lvl,#scroll .today:is(.sf-today-v27,.sf-today-routines)>.t-rout,#scroll .today.sf-today-v27>.t-note,#scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>.sf-core-routine{padding:14px!important}}
+@media(max-width:879px){#scroll .today.sf-today-v27>.t-lvl,#scroll .today.sf-today-v27>.t-rout,#scroll .today.sf-today-v27>.t-note,#scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>.sf-core-routine{padding:14px!important}}
 
 #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine{grid-template-rows:1fr auto!important;align-content:stretch!important}
 #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>.sf-work-reference{grid-template-rows:auto 1fr auto!important;align-content:stretch!important}
@@ -2651,7 +2651,7 @@ html[data-skin] button:focus-visible,html[data-skin] [role="button"]:focus-visib
 .sf-work-reference .sf-core-actions{align-items:center;justify-content:space-between;gap:10px}.sf-work-weekly{display:flex;flex-direction:column;gap:3px;text-align:right;margin-left:auto;min-width:0}.sf-work-weekly>span{font-size:9px;letter-spacing:.07em;color:var(--skin-muted)}.sf-work-weekly>strong{font-size:18px;line-height:1.2;font-weight:500;color:var(--today-accent,var(--skin-copy));font-variant-numeric:tabular-nums}
 
 /* OG: Core Routines is a plain heading above independently framed cards. */
-#scroll .today:is(.sf-today-v27,.sf-today-routines)>.t-rout{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important}
+#scroll .today.sf-today-v27>.t-rout{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important}
 #scroll .today:is(.sf-today-v27,.sf-today-routines)>.t-rout>.t-rout-toggle{background:transparent!important;border:0!important;box-shadow:none!important;flex-wrap:nowrap}
 #scroll .today:is(.sf-today-v27,.sf-today-routines)>.t-rout>.t-rout-toggle>.sf-core-total{margin-left:0}
 /* Who to See: Family is a fixed-size visual filter beside Location. */
@@ -3886,7 +3886,7 @@ shaah-section[name="today-mobile-order"]{}
     margin-top:0 !important;
     margin-bottom:2px !important;
   }
-  #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) > .t-rout {order:20 !important;}
+  #scroll .today.sf-today-v27:not(.history-day-editor) > .t-rout {order:20 !important;}
   #scroll .today.sf-today-v27:not(.history-day-editor) > .t-lvl1 {order:30 !important;}
   #scroll .today.sf-today-v27:not(.history-day-editor) > .t-lvl2 {order:40 !important;}
   #scroll .today.sf-today-v27:not(.history-day-editor) > .t-lvl3 {order:50 !important;}
@@ -3956,7 +3956,7 @@ shaah-section[name="today-mobile-density"]{}
   }
 
   /* Keep Core Routines as a bare disclosure row, never a card. */
-  #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) > .t-rout {
+  #scroll .today.sf-today-v27:not(.history-day-editor) > .t-rout {
     background:transparent !important;
     border:0 !important;
     box-shadow:none !important;
@@ -4111,6 +4111,9 @@ shaah-section[name="core-routines-compact"]{}
  border-color:currentColor!important;box-shadow:inset 0 -3px currentColor!important;
 }
 #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.cr-compact-card .r-btn:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+/* Non-Core Today (new accounts): the routines box is narrower than Core's full row,
+   so its cards get at least 340px each instead of three thin columns. */
+@media(min-width:880px){#scroll .today.sf-today-routines .t-rout-body{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))!important}}
 
 /* ===== social-capsules (antes assets/social-capsules-20261029.css) ===== */
 shaah-section[name="social-capsules"]{}
@@ -4163,7 +4166,7 @@ shaah-section[name="pro-mode"]{}
  html[data-layout="pro"] #app #scroll .today:is(.sf-today-v27,.sf-today-routines) .cr-log-orb .cr-orb-button{width:112px;height:112px;margin:0;box-shadow:none}
  html[data-layout="pro"] #app #scroll .today:is(.sf-today-v27,.sf-today-routines) .cr-log-orb .cr-orb-label{position:static;max-width:100%;margin-top:10px;font-size:12px}
  html[data-layout="pro"] #app #scroll .today:is(.sf-today-v27,.sf-today-routines) .cr-log-orb .cr-orb-add{inset-inline-end:calc(50% - 76px);top:118px}
- html[data-layout="pro"] #app #scroll .today:is(.sf-today-v27,.sf-today-routines)>.t-rout{background:transparent!important;border:0!important;padding:0!important;box-shadow:none!important}
+ html[data-layout="pro"] #app #scroll .today.sf-today-v27>.t-rout{background:transparent!important;border:0!important;padding:0!important;box-shadow:none!important}
  html[data-layout="pro"] #app #scroll .today:is(.sf-today-v27,.sf-today-routines)>.t-rout>.sec{min-height:24px!important;margin:0 0 8px!important;font-size:12px!important;color:var(--pro-muted)!important;letter-spacing:.08em!important}
  html[data-layout="pro"] #app #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout .t-rout-body{gap:16px!important}
  html[data-layout="pro"] #app #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>.sf-core-routine,
@@ -4279,7 +4282,7 @@ html[data-layout="pro"] #app #scroll .today:not(.history-day-editor) .sf-reveal 
  html[data-layout="pro"] #app #scroll .today.sf-today-v27 .t-score-hero .t-grade,
  html[data-layout="pro"] #app #scroll .today.sf-today-v27 .t-score-hero .today-log-start,
  html[data-layout="pro"] #app #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-score-hero .cr-log-orb{height:100%!important;min-height:216px}
- html[data-layout="pro"] #app #scroll .today:is(.sf-today-v27,.sf-today-routines)>.t-rout{display:flex!important;flex-direction:column!important;min-height:174px}
+ html[data-layout="pro"] #app #scroll .today.sf-today-v27>.t-rout{display:flex!important;flex-direction:column!important;min-height:174px}
  html[data-layout="pro"] #app #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout .t-rout-body{flex:1;min-height:140px}
  html[data-layout="pro"] #app #scroll .today:is(.sf-today-v27,.sf-today-routines)>.t-rout.collapsed{min-height:0}
  html[data-layout="pro"] #app #scroll .today.sf-today-v27>.t-lvl{align-self:start!important;min-height:0;overflow:visible}
@@ -4955,7 +4958,7 @@ shaah-section[name="today-fit"]{}
  html[data-today-fit~="compact"][data-layout="standard"] body #topbar{min-height:0!important;padding-top:4px!important;padding-bottom:0!important}
 
  /* ---------- Core routines ---------- */
- html[data-today-fit~="compact"][data-layout] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-rout{row-gap:6px!important;gap:6px!important}
+ html[data-today-fit~="compact"][data-layout] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-rout{row-gap:6px!important;gap:6px!important}
  html[data-today-fit~="compact"][data-layout] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-rout-toggle{margin-bottom:8px!important;min-height:0!important;height:34px!important}
  html[data-today-fit~="compact"][data-layout] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-rout-body>.sf-core-routine{padding:12px 16px!important;min-height:0!important;height:auto!important;gap:8px!important}
  html[data-today-fit~="compact"][data-layout] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card]{min-height:0!important;grid-template-rows:auto 44px!important;row-gap:10px!important}
@@ -5005,7 +5008,7 @@ shaah-section[name="today-fit"]{}
  html[data-today-hero~="tight"][data-layout="standard"] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-ring>svg{width:88px!important;height:88px!important}
  html[data-today-hero~="tight"][data-layout="standard"] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-score-hero .t-grade.t-levelstatus{min-height:0!important;height:92px!important;justify-content:space-between!important}
 
- html[data-today-fit~="tight"][data-layout] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-rout{row-gap:4px!important;gap:4px!important}
+ html[data-today-fit~="tight"][data-layout] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-rout{row-gap:4px!important;gap:4px!important}
  html[data-today-fit~="tight"][data-layout] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-rout-toggle{margin-bottom:6px!important;height:28px!important}
  html[data-today-fit~="tight"][data-layout] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .today-sections-toggle{min-height:26px!important}
  html[data-today-fit~="tight"][data-layout] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-rout-body>.sf-core-routine{padding:6px 14px!important}
@@ -5049,7 +5052,7 @@ html[data-today-fit][data-layout="pro"] body #app #scroll .today.sf-today-v27:no
  html[data-today-hero~="mild"][data-layout="standard"] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-ring>div>div:first-child{font-size:46px!important}
  html[data-today-hero~="mild"][data-layout="standard"] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-score-hero .t-grade.t-levelstatus{padding:14px 20px!important;height:auto!important;min-height:0!important}
 
- html[data-today-fit~="mild"][data-layout] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-rout{row-gap:8px!important;gap:8px!important}
+ html[data-today-fit~="mild"][data-layout] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-rout{row-gap:8px!important;gap:8px!important}
  html[data-today-fit~="mild"][data-layout] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-rout-toggle{margin-bottom:6px!important}
  html[data-today-fit~="mild"][data-layout] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-rout-body>.sf-core-routine{padding:14px 18px!important;min-height:0!important;height:auto!important}
  html[data-today-fit~="mild"][data-layout] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card]{min-height:0!important;row-gap:12px!important}
@@ -5277,14 +5280,14 @@ shaah-section[name="tip-card"]{}
  #scroll .today:not(.sf-today-v27):not(.history-day-editor):not(.starter-today):has(>.t-flat-social):not(:has(>.t-flat))>.t-lvl3{grid-row:2!important}
  #scroll .today:not(.sf-today-v27):not(.history-day-editor):not(.starter-today):has(>.t-flat-social):not(:has(>.t-flat))>.t-flat-social{grid-row:3/span 2!important;grid-column:9/span 4!important;align-self:start!important;min-width:0!important}
  #scroll .today:not(.sf-today-v27):not(.history-day-editor):not(.starter-today):has(>.t-flat-social):not(:has(>.t-flat)):not(:has(>.t-lvl3))>.t-flat-social{grid-row:2/span 3!important}
- #scroll .today:not(:is(.sf-today-v27,.sf-today-routines)):not(.history-day-editor):not(.starter-today):has(>.t-flat-social):not(:has(>.t-flat))>.t-rout{grid-row:3!important}
+ #scroll .today:not(.sf-today-v27):not(.history-day-editor):not(.starter-today):has(>.t-flat-social):not(:has(>.t-flat))>.t-rout{grid-row:3!important}
  #scroll .today:not(.sf-today-v27):not(.history-day-editor):not(.starter-today):has(>.t-flat-social):not(:has(>.t-flat))>.t-note{grid-row:4!important;grid-column:1/span 8!important}
  #scroll .today:not(:is(.sf-today-v27,.sf-today-routines)):not(.history-day-editor):not(.starter-today):has(>.t-flat-social):not(:has(>.t-flat)):not(:has(>.t-rout))>.t-note{grid-row:3!important}
  #scroll .today:not(.sf-today-v27):not(.history-day-editor):not(.starter-today):has(>.t-flat-social):not(:has(>.t-flat))>.t-reset{grid-row:5!important}
  #scroll .today:not(.sf-today-v27):not(.history-day-editor):not(.starter-today):has(>.t-flat-social):not(:has(>.t-flat)):has(>.tip-card)>.t-lvl3{grid-row:3!important}
  #scroll .today:not(.sf-today-v27):not(.history-day-editor):not(.starter-today):has(>.t-flat-social):not(:has(>.t-flat)):has(>.tip-card)>.t-flat-social{grid-row:4/span 2!important;grid-column:9/span 4!important;align-self:start!important;min-width:0!important}
  #scroll .today:not(.sf-today-v27):not(.history-day-editor):not(.starter-today):has(>.t-flat-social):not(:has(>.t-flat)):has(>.tip-card):not(:has(>.t-lvl3))>.t-flat-social{grid-row:3/span 3!important}
- #scroll .today:not(:is(.sf-today-v27,.sf-today-routines)):not(.history-day-editor):not(.starter-today):has(>.t-flat-social):not(:has(>.t-flat)):has(>.tip-card)>.t-rout{grid-row:4!important}
+ #scroll .today:not(.sf-today-v27):not(.history-day-editor):not(.starter-today):has(>.t-flat-social):not(:has(>.t-flat)):has(>.tip-card)>.t-rout{grid-row:4!important}
  #scroll .today:not(.sf-today-v27):not(.history-day-editor):not(.starter-today):has(>.t-flat-social):not(:has(>.t-flat)):has(>.tip-card)>.t-note{grid-row:5!important;grid-column:1/span 8!important}
  #scroll .today:not(:is(.sf-today-v27,.sf-today-routines)):not(.history-day-editor):not(.starter-today):has(>.t-flat-social):not(:has(>.t-flat)):has(>.tip-card):not(:has(>.t-rout))>.t-note{grid-row:4!important}
  #scroll .today:not(.sf-today-v27):not(.history-day-editor):not(.starter-today):has(>.t-flat-social):not(:has(>.t-flat)):has(>.tip-card)>.t-reset{grid-row:6!important}
@@ -5297,7 +5300,7 @@ shaah-section[name="tip-card"]{}
  #scroll .today.sf-today-v27:not(.history-day-editor)>.tip-card p{margin:0!important;flex:1;min-width:0}
  #scroll .today.sf-today-v27:not(.history-day-editor)>.tip-card .tip-actions{flex-wrap:nowrap;flex-shrink:0}
  #scroll .today.sf-today-v27:not(.history-day-editor)>.tip-card .tip-later{margin-left:0}
- #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor):has(>.tip-card)>.t-rout{grid-row:3!important}
+ #scroll .today.sf-today-v27:not(.history-day-editor):has(>.tip-card)>.t-rout{grid-row:3!important}
  #scroll .today.sf-today-v27:not(.history-day-editor):has(>.tip-card)>:is(.t-lvl1,.t-lvl2,.t-lvl3,.t-social-independent){grid-row:4!important}
  #scroll .today.sf-today-v27:not(.history-day-editor):has(>.tip-card)>.t-note{grid-row:5!important}
  #scroll .today.sf-today-v27:not(.history-day-editor):has(>.tip-card)>.t-reset{grid-row:6!important}

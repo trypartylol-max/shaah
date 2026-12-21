@@ -4111,6 +4111,9 @@ shaah-section[name="core-routines-compact"]{}
  border-color:currentColor!important;box-shadow:inset 0 -3px currentColor!important;
 }
 #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.cr-compact-card .r-btn:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+/* Non-Core Today (new accounts): the routines box is narrower than Core's full row,
+   so its cards get at least 340px each instead of three thin columns. */
+@media(min-width:880px){#scroll .today.sf-today-routines .t-rout-body{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))!important}}
 
 /* ===== social-capsules (antes assets/social-capsules-20261029.css) ===== */
 shaah-section[name="social-capsules"]{}

@@ -1453,6 +1453,12 @@ const UI_ACTIONS=Object.freeze({
   setTab:uiRule('click',['tab'],(n,e,id)=>setTab(id)),
   weekNav:uiRule('click',['integer'],(n,e,step)=>weekNav(step)),
   weekSelect:uiRule('click',['string'],(n,e,day)=>weekSelect(day)),
+  weekCalNew:uiRule('click',['string','string'],(n,e,day,h)=>weekCalNew(day,h)),
+  weekCalPick:uiRule('click',['string','string'],(n,e,day,id)=>weekCalPick(day,id)),
+  weekLogSave:uiRule('click',[],()=>weekLogSave()),
+  weekLogCancel:uiRule('click',[],()=>weekLogCancel()),
+  weekLogDelete:uiRule('click',[],()=>weekLogDelete()),
+  weekLogKey:uiRule('keydown',[],(n,e)=>{if(e.key==='Enter'){e.preventDefault();weekLogSave();}else if(e.key==='Escape')weekLogCancel();}),
   weekPick:uiRule('click',['string'],(n,e,day)=>weekPickToggle(day)),
   weekSlot:uiRule('click',['string','string'],(n,e,id,day)=>weekSlot(id,day)),
   weekPlanAdd:uiRule('click',['string','string'],(n,e,id,day)=>weekPlanSet(id,day,true)),
@@ -5903,7 +5909,7 @@ function topbarHTML(){
 //  cash:  meta semanal en ₪ (0 = sin meta). El dinero sale de Work (workDayCash).
 // Mapas por id (no arrays) para que mergeCfg combine cambios de dos dispositivos.
 // Sin nada que reiniciar: la semana cambia sola el domingo y lo marcado sigue en los días.
-let weekSel=null,weekPickDay=null,weekOffset=0,weekDraft=null,weekGoalsEdit=false,weekUndoItem=null;
+let weekSel=null,weekLogDraft=null,weekPickDay=null,weekOffset=0,weekDraft=null,weekGoalsEdit=false,weekUndoItem=null;
 const WEEK_COPY={
  "This week":["This week","Esta semana","השבוע"],
  "Previous week":["Previous week","Semana anterior","השבוע הקודם"],
@@ -5969,6 +5975,17 @@ const WEEK_COPY={
  "Repeat last week's plan":["Repeat last week's plan","Repetir el plan de la semana pasada","לחזור על התוכנית"],
  "Do it all: {p}% {g}":["With the plan: {p}% {g}","Con lo planeado: {p}% {g}","עם התוכנית: {p}% {g}"],
  "Next up":["Next up","Lo próximo","הבא בתור"],
+ "Week calendar":["Week calendar","Calendario de la semana","לוח השבוע"],
+ "Log at {t}":["Log at {t}","Registrar a las {t}","לרשום ב-{t}"],
+ "Logged":["Logged","Registrado","נרשם"],
+ "Tap an empty hour to log it":["Tap an empty hour to log it","Toca una hora vacía para registrarla","הקש על שעה ריקה כדי לרשום"],
+ "Wake and sleep times are edited in Log.":["Wake and sleep times are edited in Log.","Las horas de despertar y dormir se editan en Log.","שעות קימה ושינה עורכים ב-Log."],
+ "Activity":["Activity","Actividad","פעילות"],
+ "Start":["Start","Inicio","התחלה"],
+ "End":["End","Fin","סיום"],
+ "Log":["Log","Registro","יומן"],
+ "Add activity":["Add activity","Agregar actividad","הוספת פעילות"],
+ "Nothing logged.":["Nothing logged.","Nada registrado.","לא נרשם כלום."],
  "Days":["Days","Días","ימים"],
  "Upcoming":["Upcoming","Próximo","בקרוב"],
  "Past":["Past","Pasado","עבר"],
@@ -6050,7 +6067,7 @@ function weekPrune(){
 function weekNav(step){weekOffset=step===0?0:Math.max(-52,Math.min(52,weekOffset+step));weekDraft=null;render();}
 function weekAdd(day){if(!DATE_RE.test(day))return;weekSel=day;weekDraft={id:null,day,k:'a',t:'',x:'',rec:false};render();weekFocus();}
 function weekEdit(id,day){
- const it=weekData().items[id];if(!it||!DATE_RE.test(day))return;
+ const it=weekData().items[id];if(!it||!DATE_RE.test(day))return;weekSel=day;weekLogDraft=null;
  weekDraft={id,day,k:it.k==='n'?'n':'a',t:it.t||'',x:it.x||'',rec:it.date==null};render();weekFocus();
 }
 function weekFocus(){setTimeout(()=>document.getElementById('wk-text')?.focus(),0);}
@@ -6222,7 +6239,7 @@ function weekTodayStripHTML(key){
  return `<div class="wk-today-plan"><div class="wk-today-plan-head"><span>${esc(weekT('Planned for today'))}</span>${G?`<small>${esc(weekT('Do it all: {p}% {g}',{p:Math.round(P.proj/P.max*100),g:G.l}))}</small>`:''}</div>${anc?`<div class="wk-tanchors">${anc}</div>`:''}${chips?`<div class="wk-tchips">${chips}</div>`:''}</div>`;
 }
 // ── Vista Semana (v3): marcador de 7 días, panel del día y tablero de metas ──
-function weekSelect(key){if(!DATE_RE.test(key))return;weekSel=key;weekPickDay=null;if(weekDraft&&weekDraft.day!==key)weekDraft=null;render();}
+function weekSelect(key){if(!DATE_RE.test(key))return;weekSel=key;weekPickDay=null;if(weekLogDraft&&weekLogDraft.day!==key)weekLogDraft=null;if(weekDraft&&weekDraft.day!==key)weekDraft=null;render();}
 function weekPickToggle(key){weekPickDay=weekPickDay===key?null:key;render();}
 function weekMiniRing(frac,ghost,col,gcol,label,dim){
  const s=40,r=16,c=2*Math.PI*r,f=x=>Math.max(0,Math.min(1,x||0));
@@ -6294,6 +6311,7 @@ function weekDayPanelHTML(key){
  return `<section class="wk-card wk-daycard">
   <header class="wk-dhead"><div><div class="wk-kicker">${key===today?esc(weekT('Today')):fut?esc(weekT('Upcoming')):esc(weekT('Past'))}</div><h3>${esc(weekFmt(key,{weekday:'long',day:'numeric',month:'long'}))}</h3></div><div class="wk-dmeta">${score}${proj}</div></header>
   ${mins||anchors.length?`<div class="wk-load${mins>=150?' heavy':''}">${mins?`⏱ ${esc(weekFmtMin(mins))} ${esc(weekT('of routines'))}`:''}${mins&&anchors.length?' · ':''}${anchors.length?`📌 ${anchors.length}`:''}</div>`:''}
+  ${weekLogSectionHTML(key)}
   <div class="wk-sec"><div class="wk-sec-h"><span>${esc(weekT('Plan'))}</span><button type="button" class="wk-link" aria-expanded="${weekPickDay===key}" ${ui('click','weekPick',key)}>${weekPickDay===key?'✕':'+ '+esc(weekT('Add habit'))}</button></div>
    ${planned.length?`<div class="wk-hchips">${planned.map(id=>weekHabitChip(id,key)).join('')}</div>`:(weekPickDay===key?'':`<p class="wk-empty">${esc(weekT(fut?'Nothing planned yet.':'No plan for this day.'))}</p>`)}
    ${picker}
@@ -6344,6 +6362,82 @@ function weekBoardHTML(start){
  const empty=!ids.length&&!hasWork?`<p class="wk-empty">${esc(weekT('Pick which habits to count per week.'))}</p>`:'';
  return `<section class="wk-card wk-board"><div class="wk-board-h"><div><div class="wk-kicker">${esc(weekT('Weekly goals'))}</div><h3>${esc(weekT('Plan this week'))}</h3></div><div class="wk-tools">${tools}</div></div>${editor}${ids.length||hasWork?`<div class="wk-table">${head}${rows}</div><div class="wk-legend"><span class="on">✓</span> ${esc(weekT('Done'))}<span class="plan">○</span> ${esc(weekT('Planned'))}<span class="miss">✕</span> ${esc(weekT('Skipped'))}<span>·</span> ${esc(weekT('Tap to plan or mark'))}</div>`:''}${empty}</section>`;
 }
+// ── Semana v4: calendario de la semana + estudio del día (registro, plan y agenda) ──
+const WK_H0=6,WK_H1=24;
+function weekEvMin(v){const t=String(v||'');if(/^\d{1,2}:\d{2}$/.test(t)){const [h,m]=t.split(':').map(Number);return h*60+m;}return dayLogMinutes(t);}
+function weekLogList(key){return dayLogSort(_state[key]?._daylog||[]);}
+function weekHM(m){return `${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`;}
+function weekParseHM(v){if(!/^\d{2}:\d{2}$/.test(v||''))return null;const [h,m]=v.split(':').map(Number);return h*60+m;}
+function weekCalNew(day,hour){
+ if(!DATE_RE.test(day))return;const h=Math.max(0,Math.min(23,Number(hour)||9));
+ if(day>todayKey()){weekSel=day;weekLogDraft=null;weekDraft={id:null,day,k:'a',t:weekHM(h*60),x:'',rec:false};render();weekFocus();return;}
+ weekSel=day;weekDraft=null;weekLogDraft={day,id:null,s:weekHM(h*60),e:weekHM(Math.min(23*60+59,h*60+60)),x:''};render();weekLogFocus();
+}
+function weekCalPick(day,id){
+ const ev=weekLogList(day).find(e=>e.id===id);if(!ev)return;
+ weekSel=day;weekDraft=null;
+ const a=weekEvMin(ev.start),b=ev.end?weekEvMin(ev.end):null;
+ weekLogDraft={day,id,s:a==null?'':weekHM(a),e:b==null?'':weekHM(b),x:ev.title||''};render();
+}
+function weekLogFocus(){setTimeout(()=>document.getElementById('wk-log-title')?.focus(),0);}
+function weekLogCancel(){weekLogDraft=null;render();}
+function weekLogSave(){
+ const d=weekLogDraft;if(!d)return;
+ const ev=d.id?weekLogList(d.day).find(e=>e.id===d.id):null;
+ if(ev&&dayLogIsSleepWake(ev)){weekLogDraft=null;render();return;}
+ const title=(document.getElementById('wk-log-title')?.value??d.x).trim()||(ev&&ev.type!=='manual'?ev.title:'');
+ const a=weekParseHM(document.getElementById('wk-log-start')?.value||d.s),b=weekParseHM(document.getElementById('wk-log-end')?.value||d.e);
+ if(!title){document.getElementById('wk-log-title')?.focus();return;}
+ if(a==null){document.getElementById('wk-log-start')?.focus();return;}
+ if(b==null||b<a){document.getElementById('wk-log-end')?.focus();return;}
+ const s=dayLogDateTime(d.day,a).toISOString(),e=dayLogDateTime(d.day,b).toISOString();
+ if(!ev)dayLogAdd(title,s,e,'manual');
+ else{Object.assign(ev,{title:ev.type==='manual'?title:ev.title,start:s,end:e});if(ev.meta?.running)ev.meta={...ev.meta,running:false};dayLogPersist(d.day);}
+ haptic(8);weekLogDraft=null;render();
+}
+function weekLogDelete(){
+ const d=weekLogDraft;if(!d||!d.id)return;const ev=weekLogList(d.day).find(e=>e.id===d.id);if(!ev)return;
+ if(!confirm(interfaceCopy("Delete “{name}” from the Day Log?").replace('{name}',()=>ev.title)))return;
+ dayLogDelete(ev.id,d.day);weekLogDraft=null;haptic(8);render();
+}
+function weekCalHTML(start){
+ const days=weekDays(start),today=todayKey(),span=(WK_H1-WK_H0)*60,P=weekProjection(start),nowM=dayLogMinutes(new Date().toISOString());
+ const pos=(a,b)=>{const aa=Math.max(WK_H0*60,Math.min(WK_H1*60,a)),bb=Math.max(aa+15,Math.min(WK_H1*60,b));return `top:${((aa-WK_H0*60)/span*100).toFixed(2)}%;height:${((bb-aa)/span*100).toFixed(2)}%`;};
+ const hours=Array.from({length:WK_H1-WK_H0},(_,i)=>WK_H0+i);
+ const gutter=`<div class="wk-cal-gutter"><div class="wk-cal-hd"></div><div class="wk-cal-body">${hours.map(h=>`<span ${uiStyle(`top:${((h-WK_H0)/(WK_H1-WK_H0)*100).toFixed(2)}%`)}>${String(h).padStart(2,'0')}</span>`).join('')}</div></div>`;
+ const cols=days.map((d,i)=>{
+  const p=P.per[i],sel=d===weekSel,fut=d>today||(d===today&&p&&p.score===0);
+  const ring=p?weekMiniRing(fut?0:p.score/p.max,p.proj/p.max,GRADE(p.score,p.max).c,GRADE(p.proj,p.max).c,fut?GRADE(p.proj,p.max).l:GRADE(p.score,p.max).l,fut):'';
+  const evs=weekLogList(d),{anchors}=weekItemsFor(d),tracked=evs.reduce((n,e)=>n+(dayLogDuration(e)||0),0);
+  const slots=hours.map(h=>`<button type="button" class="wk-cal-slot" ${uiStyle(`top:${((h-WK_H0)/(WK_H1-WK_H0)*100).toFixed(2)}%`)} aria-label="${esc(weekT('Log at {t}',{t:weekHM(h*60)}))}" ${ui('click','weekCalNew',d,String(h))}></button>`).join('');
+  const blocks=evs.map((e,k)=>{
+   const a=weekEvMin(e.start);if(a==null)return '';
+   if(dayLogIsSleepWake(e)){const role=dayLogSleepRole(e);return `<button type="button" class="wk-ev point" ${uiStyle(pos(a,a+15))} ${ui('click','weekCalPick',d,e.id)}>${role==='sleep'?'🌙':'☀️'} ${esc(weekHM(a))}</button>`;}
+   const run=dayLogIsRunning(e),b=e.end?weekEvMin(e.end):(run?nowM:a+20);
+   const pick=weekLogDraft&&weekLogDraft.id===e.id;
+   return `<button type="button" class="wk-ev t-${esc(e.type||'manual')} c${k%4}${run?' run':''}${pick?' pick':''}${(b??a+20)-a<60?' short':''}" ${uiStyle(pos(a,b??a+20))} ${ui('click','weekCalPick',d,e.id)}><b>${esc(e.title||'')}</b><small>${esc(weekHM(a))}${b!=null&&!run?'–'+esc(weekHM(b)):run?' · '+esc(interfaceCopy('NOW')):''}</small></button>`;
+  }).join('');
+  const anc=anchors.filter(([,it])=>it.t).map(([id,it])=>{const a=weekParseHM(it.t);return a==null?'':`<button type="button" class="wk-ev anchor short" ${uiStyle(pos(a,a+45))} ${ui('click','weekEdit',id,d)}><b>${esc(it.x)}</b><small>📌 ${esc(it.t)}</small></button>`;}).join('');
+  const now=d===today&&nowM!=null&&nowM>=WK_H0*60?`<i class="wk-now" ${uiStyle(`top:${((nowM-WK_H0*60)/span*100).toFixed(2)}%`)}></i>`:'';
+  return `<div class="wk-cal-col${sel?' sel':''}${d===today?' wk-istoday':''}"><button type="button" class="wk-cal-hd" aria-pressed="${sel}" ${ui('click','weekSelect',d)}><span class="wk-sd-dow">${esc(weekFmt(d,{weekday:'short'}))}</span><span class="wk-sd-num">${new Date(d+'T12:00:00Z').getUTCDate()}</span>${ring}<small>${tracked?esc(dayLogFmt(tracked)):'&nbsp;'}</small></button><div class="wk-cal-body">${slots}${anc}${blocks}${now}</div></div>`;
+ }).join('');
+ return `<section class="wk-card wk-cal" aria-label="${esc(weekT('Week calendar'))}"><div class="wk-cal-grid">${gutter}${cols}</div><div class="wk-legend"><span class="on">■</span> ${esc(weekT('Logged'))}<span class="plan">▭</span> ${esc(weekT('Anchor'))}<span>·</span> ${esc(weekT('Tap an empty hour to log it'))}</div></section>`;
+}
+function weekLogSectionHTML(key){
+ const today=todayKey(),evs=weekLogList(key),tracked=evs.reduce((n,e)=>n+(dayLogDuration(e)||0),0),active=key===today?dayLogActiveId():null;
+ if(key>today)return '';
+ const d=weekLogDraft&&weekLogDraft.day===key?weekLogDraft:null,ev=d&&d.id?evs.find(e=>e.id===d.id):null,sw=ev&&dayLogIsSleepWake(ev);
+ const live=key===today?`<div class="wk-lognow${active?' run':''}"><input id="dayLogInput" dir="auto" type="text" autocomplete="off" placeholder="${esc(interfaceCopy(active?'Current activity':'What are you doing?'))}" ${ui('keydown','dayLogEnter')}><button type="button" ${ui('click','dayLogToggle')}>${esc(interfaceText(active?'stop':'start'))}</button></div>`:'';
+ const list=evs.map(e=>{const a=weekEvMin(e.start),b=e.end?weekEvMin(e.end):null,dur=dayLogDuration(e);
+  return `<button type="button" class="wk-lrow${d&&d.id===e.id?' pick':''}${dayLogIsRunning(e)?' run':''}" ${ui('click','weekCalPick',key,e.id)}><span class="wk-lt">${a==null?'':esc(weekHM(a))}${b!=null?'–'+esc(weekHM(b)):''}</span><span class="wk-lx">${esc(e.title||'')}</span><span class="wk-ld">${dayLogIsSleepWake(e)?(dayLogSleepRole(e)==='sleep'?'🌙':'☀️'):dur!=null?esc(dayLogFmt(dur)):''}</span></button>`;}).join('');
+ const form=d?(sw?`<div class="wk-form"><p class="wk-hint">${esc(weekT('Wake and sleep times are edited in Log.'))}</p><div class="wk-actions"><span></span><button type="button" ${ui('click','weekLogCancel')}>${esc(weekT('Cancel'))}</button></div></div>`
+  :`<div class="wk-form" ${ui('keydown','weekLogKey')}>
+   <input id="wk-log-title" type="text" maxlength="120" autocomplete="off" value="${esc(d.x)}" placeholder="${esc(weekT('Activity'))}" aria-label="${esc(weekT('Activity'))}"${ev&&ev.type!=='manual'?' disabled':''}>
+   <div class="wk-form-row"><input id="wk-log-start" type="time" value="${esc(d.s)}" aria-label="${esc(weekT('Start'))}"><input id="wk-log-end" type="time" value="${esc(d.e)}" aria-label="${esc(weekT('End'))}"></div>
+   <div class="wk-actions">${d.id?`<button type="button" class="wk-danger" ${ui('click','weekLogDelete')}>${esc(weekT('Delete'))}</button>`:''}<span></span><button type="button" ${ui('click','weekLogCancel')}>${esc(weekT('Cancel'))}</button><button type="button" class="wk-primary" ${ui('click','weekLogSave')}>${esc(weekT('Save'))}</button></div>
+  </div>`):'';
+ return `<div class="wk-sec"><div class="wk-sec-h"><span>${esc(weekT('Log'))}${tracked?` · ${esc(dayLogFmt(tracked))}`:''}</span>${d&&!d.id?'':`<button type="button" class="wk-link" ${ui('click','weekCalNew',key,String(key===today?Math.max(0,new Date().getHours()-1):9))}>+ ${esc(weekT('Add activity'))}</button>`}</div>${live}${list?`<div class="wk-llist">${list}</div>`:(d||live?'':`<p class="wk-empty">${esc(weekT('Nothing logged.'))}</p>`)}${form}</div>`;
+}
 function renderWeekTab(){
  const start=weekStartKey(),today=todayKey(),days=weekDays(start);
  if(!weekSel||!days.includes(weekSel))weekSel=days.includes(today)?today:start;
@@ -6354,7 +6448,8 @@ function renderWeekTab(){
   ${weekHeroHTML(start)}
   ${weekScorelineHTML(start)}
   ${undo}
-  <div class="wk-cols"><div class="wk-colA">${weekDayPanelHTML(weekSel)}</div><div class="wk-colB">${weekBoardHTML(start)}${weekReviewHTML(start)}${weekPeopleHTML(start)}</div></div>
+  <div class="wk-top"><div class="wk-calwrap">${weekCalHTML(start)}</div><div class="wk-studio">${weekDayPanelHTML(weekSel)}</div></div>
+  <div class="wk-cols"><div class="wk-colA">${weekBoardHTML(start)}</div><div class="wk-colB">${weekReviewHTML(start)}${weekPeopleHTML(start)}</div></div>
  </div>`;
 }
 

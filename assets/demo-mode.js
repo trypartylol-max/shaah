@@ -11,12 +11,14 @@
   try{
     const q=new URLSearchParams(location.search);
     if(q.has('demo'))sessionStorage.setItem(FLAG,'1');
+    if(q.get('demo')==='new')sessionStorage.setItem(FLAG+'_new','1');
     wanted=sessionStorage.getItem(FLAG)==='1';
   }catch(e){wanted=new URLSearchParams(location.search).has('demo');}
   if(!wanted)return;
 
   const realSession=window.sessionStorage;
-  const exitDemo=()=>{try{realSession.removeItem(FLAG);}catch(e){}location.replace(location.pathname);};
+  let NEW_ACCOUNT=false;try{NEW_ACCOUNT=realSession.getItem(FLAG+'_new')==='1';}catch(e){}
+  const exitDemo=()=>{try{realSession.removeItem(FLAG);realSession.removeItem(FLAG+'_new');}catch(e){}location.replace(location.pathname);};
 
   // ── Storage kept in memory only ─────────────────────────────
   class MemoryStorage{
@@ -92,6 +94,7 @@
   let rows=null;
   function ensureRows(){
     if(rows)return rows;
+    if(NEW_ACCOUNT){rows=[];return rows;}
     /* global DEFAULT_CFG, cfgCopy, todayKey, dayShift */
     // The app's default plan, loaded through the normal account path (its own
     // migrations give it the current Today layout). junkV marks the one migration

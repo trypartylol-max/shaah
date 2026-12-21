@@ -1561,6 +1561,17 @@ const UI_ACTIONS=Object.freeze({
   resetDayConfirm:uiRule('click',['string'],(n,e,key)=>confirmResetDay(key),true),
   resetDayEscape:uiRule('keydown',[],(n,e)=>{if(e.key==='Escape'){resetDayRequest=null;render();}},true),
   dayLogPanelSelect:uiRule('click',['string'],(n,e,id)=>dayLogPanelSelect(id)),
+  weekPick:uiRule('click',['string'],(n,e,k)=>weekPick(k)),
+  weekNav:uiRule('click',['number'],(n,e,d)=>weekNav(d)),
+  weekAdd:uiRule('click',[],()=>weekAdd()),
+  weekEdit:uiRule('click',['string'],(n,e,id)=>weekEdit(id)),
+  weekDraftKind:uiRule('click',['string'],(n,e,k)=>weekDraftKind(k)),
+  weekCancel:uiRule('click',[],()=>weekCancel()),
+  weekSave:uiRule('click',[],()=>weekSave()),
+  weekDelete:uiRule('click',[],()=>weekDelete()),
+  weekStartAnchor:uiRule('click',['string'],(n,e,id)=>weekStartAnchor(id)),
+  weekLogAnchor:uiRule('click',['string'],(n,e,id)=>weekLogAnchor(id)),
+  weekHabitAnchor:uiRule('click',['string'],(n,e,id)=>weekHabitAnchor(id)),
   dayLogPanelSelectNested:uiRule('click',['string'],(n,e,id)=>dayLogPanelSelect(id),true),
   dayLogPanelNew:uiRule('click',[],()=>dayLogPanelNew()),
   dayLogPanelCancel:uiRule('click',[],()=>dayLogPanelCancel()),
@@ -3787,7 +3798,7 @@ const interfaceMessages = {
   google: ['Continue with Google', 'Continuar con Google', 'המשך עם Google'],
   demo: ['Try the demo (no account needed)', 'Probar la demo (sin cuenta)', 'נסו את ההדגמה (בלי חשבון)'],
   today: ['TODAY', 'HOY', 'היום'],
-  log: ['LOG', 'REGISTRO', 'יומן'],
+  log: ['WEEK', 'SEMANA', 'שבוע'],
   social: ['SOCIAL', 'SOCIAL', 'חברה'],
   stats: ['STATS', 'ESTADÍSTICAS', 'סטטיסטיקה'],
   history: ['HISTORY', 'HISTORIAL', 'היסטוריה']
@@ -3909,7 +3920,7 @@ const interfaceCopies = {
   "Show my screen": ["Show my screen", "Mostrar mi pantalla", "הצגת המסך שלי"],
   "Load data": ["Load data", "Cargar datos", "טעינת נתונים"],
   "Open Today": ["Open Today", "Abrir Hoy", "פתיחת היום"],
-  "Open Log": ["Open Log", "Abrir Registro", "פתיחת יומן היום"],
+  "Open Log": ["Open Week", "Abrir Semana", "פתיחת השבוע"],
   "Open Social": ["Open Social", "Abrir Social", "פתיחת חברה"],
   "Open Statistics": ["Open Statistics", "Abrir Estadísticas", "פתיחת סטטיסטיקה"],
   "Open History": ["Open History", "Abrir Historial", "פתיחת היסטוריה"],
@@ -5429,7 +5440,7 @@ const TOUR=[
  {tab:'today',target:'.wg-card',ico:'△',t:'WORK, IN MILESTONES',demo:'work',b:'Work can be split into milestones. Each one you complete lights up one side of the shape: three milestones form a triangle, and the shape changes with how many you set. On the left you see today’s progress; on the right, the week’s total. Try the demo, then reset it — your real Work stays as it is.'},
  {tab:'today',target:'.t-lvl2,.t-flat',ico:'👆',t:'TRY A HABIT',demo:'habit',b:'Try checking this example habit, then undo it. This demo never changes your habits or score.'},
  {tab:'today',target:'.t-rout-toggle',ico:'⚡',t:'TRY A ROUTINE',demo:'routine',b:'Routines guide you through timed steps. Try advancing this two-step example. No real timer or session is started.'},
- {tab:'log',target:'.logdesk-card-title',ico:'◷',t:'TRY DAY LOG',demo:'log',b:'Day Log helps reconstruct your day. Add an example activity below; it stays only inside this tutorial.'},
+ {tab:'log',target:'.logdesk-summary .logdesk-card-title',ico:'◷',t:'TRY DAY LOG',demo:'log',b:'Day Log helps reconstruct your day. Add an example activity below; it stays only inside this tutorial.'},
  {tab:'history',target:'.htab',ico:'◈',t:'HISTORY & STATS',b:'HISTORY lets you review dated entries. STATS shows trends and streaks. Historical scores use the configuration for that date. The navigation below takes you to each area after the guide.'},
  {tab:'today',target:'#gear',ico:'⚙',t:'MAKE IT YOURS',b:'Open Settings to customize habits, weights, timezone and backups. Work/Vacation affects your current day. You can replay this tutorial with VIEW TUTORIAL. Ready for your next small action?'}
 ];
@@ -5754,7 +5765,7 @@ function confirmResetDay(key){
 }
 // Application navigation icons are shared across every skin and breakpoint.
 function navigationIcon(name){
- const icons={"today":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/>","log":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/>","social":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/>","stats":"<path d=\"M8 18v-4m8 4V6M12 18v-8\"/>","history":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8m0-5v5h5m4-1v5l4 2\"/>","settings":"<path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.32-1.915\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","reset":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8m0-5v5h5\"/>"};
+ const icons={"today":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/>","log":"<rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 2v4M8 2v4M3 10h18\"/>","social":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/>","stats":"<path d=\"M8 18v-4m8 4V6M12 18v-8\"/>","history":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8m0-5v5h5m4-1v5l4 2\"/>","settings":"<path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.32-1.915\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","reset":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8m0-5v5h5\"/>"};
  return `<svg class="navigation-icon" data-navigation-icon="${name}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${icons[name]||""}</svg>`;
 }
 
@@ -6451,7 +6462,7 @@ window.__dayLogPanelMode=window.__dayLogPanelMode||'edit';
 window.__dayLogSelectedId=window.__dayLogSelectedId||null;
 function dayLogPanelSelect(id){window.__dayLogSelectedId=id;window.__dayLogPanelMode='edit';render();}
 function dayLogPanelNew(){window.__dayLogPanelMode='new';window.__dayLogSelectedId=null;render();setTimeout(()=>document.getElementById('logPanelName')?.focus(),40);}
-function dayLogPanelCancel(){window.__dayLogPanelMode='edit';render();}
+function dayLogPanelCancel(){window.__dayLogPanelMode='edit';window.__weekPrefill=null;render();}
 function dayLogPanelTime(iso){const m=dayLogMinutes(iso);return m==null?'':`${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`;}
 function dayLogPanelParseTime(v){if(!/^\d{2}:\d{2}$/.test(v||''))return null;const [h,m]=v.split(':').map(Number);return h*60+m;}
 function dayLogPanelSave(key){
@@ -6465,7 +6476,8 @@ function dayLogPanelSave(key){
   if(a==null||(!sleepWake&&b==null)||(b!=null&&!sleepWake&&b<a)){alert(interfaceCopy("Please enter valid start and end times."));return;}
   const start=dayLogDateTime(key,a).toISOString(),end=sleepWake?null:(b==null?null:dayLogDateTime(key,b).toISOString());
   if(window.__dayLogPanelMode==='new'){
-    dayLogAdd(title,start,end,'manual');
+    const pre=window.__weekPrefill?.key===key?window.__weekPrefill:null;
+    dayLogAdd(title,start,end,'manual',null,pre?.id?{meta:{planId:pre.id}}:{});window.__weekPrefill=null;
   }else{
     if(!ev)return;
     if(sleepWake&&ev.end)ev.meta={...(ev.meta||{}),legacyRange:{start:ev.start,end:ev.end}};
@@ -6481,10 +6493,166 @@ function dayLogPanelDelete(key){
   dayLogDelete(ev.id,key);window.__dayLogSelectedId=null;window.__dayLogPanelMode='edit';haptic(8);render();
 }
 
+// ── Semana: agenda de domingo a sábado + Day Log del día elegido (ocupa el tab "log") ──
+// El plan vive en CFG.week.items y viaja con la config por saveCfgPref() (no consume copias).
+// Mapa por id para que mergeCfg combine cambios de dos dispositivos:
+//  {id:{k:'a'|'n', dow:0-6 (ancla recurrente, se repite sola) | date:'YYYY-MM-DD', t:'HH:MM'|'', x:texto, h?:id de hábito}}
+// Futuro = solo plan. Hoy y pasados = plan + Day Log. Un ancla con hábito lo marca (y el Day Log lo registra solo);
+// sin hábito, hoy se "inicia" como actividad con temporizador y en días pasados abre el registro con su hora.
+let weekSel=null,weekOffset=0,weekDraft=null;
+const WEEK_COPY={
+ "WEEK":["WEEK","SEMANA"],
+ "Previous week":["Previous week","Semana anterior"],
+ "Next week":["Next week","Semana siguiente"],
+ "This week":["This week","Esta semana"],
+ "Plan":["Plan","Plan"],
+ "Add":["Add","Agregar"],
+ "Anchor":["Anchor","Ancla"],
+ "Note":["Note","Nota"],
+ "Time (optional)":["Time (optional)","Hora (opcional)"],
+ "Text":["Text","Texto"],
+ "Repeat every {day}":["Repeat every {day}","Repetir cada {day}"],
+ "Habit (optional)":["Habit (optional)","Hábito (opcional)"],
+ "None":["None","Ninguno"],
+ "Nothing planned.":["Nothing planned.","Nada planeado."],
+ "Start":["Start","Iniciar"],
+ "Stop":["Stop","Parar"],
+ "Log it":["Log it","Registrar"],
+ "Mark habit":["Mark habit","Marcar hábito"],
+ "Day Log opens on the day itself.":["Day Log opens on the day itself.","El Day Log se abre el mismo día."],
+ "Deleting a repeating anchor removes it from every week.":["Deleting a repeating anchor removes it from every week.","Borrar un ancla que se repite la quita de todas las semanas."],
+ "Today":["Today","Hoy"],
+ "Timeline":["TIMELINE","CRONOLOGÍA"]
+};
+function weekT(en,vars){
+ const row=WEEK_COPY[en];let s=row?(row[interfaceLanguage==='es'?1:0]||row[0]):en;
+ if(vars)Object.keys(vars).forEach(k=>{s=s.split('{'+k+'}').join(String(vars[k]));});
+ return s;
+}
+function weekStore(){
+ if(!CFG.week||typeof CFG.week!=='object'||Array.isArray(CFG.week))CFG.week={};
+ if(!CFG.week.items||typeof CFG.week.items!=='object'||Array.isArray(CFG.week.items))CFG.week.items={};
+ return CFG.week;
+}
+function weekData(){const w=CFG.week;return w&&typeof w==='object'&&w.items&&typeof w.items==='object'&&!Array.isArray(w.items)?w.items:{};}
+function weekDow(key){return new Date(key+'T12:00:00Z').getUTCDay();}
+function weekStartKey(off=weekOffset){const t=todayKey();return dayShift(t,-weekDow(t)+7*off);}
+function weekDays(start){return Array.from({length:7},(_,i)=>dayShift(start,i));}
+function weekFmt(key,opts){try{return new Date(key+'T12:00:00Z').toLocaleDateString(interfaceLanguage,Object.assign({timeZone:'UTC'},opts));}catch(_){return key;}}
+function weekRange(start){
+ const end=dayShift(start,6),a=new Date(start+'T12:00:00Z'),b=new Date(end+'T12:00:00Z');
+ return a.getUTCMonth()===b.getUTCMonth()?`${a.getUTCDate()}–${b.getUTCDate()} ${weekFmt(end,{month:'short'})}`:`${weekFmt(start,{day:'numeric',month:'short'})} – ${weekFmt(end,{day:'numeric',month:'short'})}`;
+}
+function weekItemsFor(key){
+ const dow=weekDow(key),list=Object.entries(weekData()).filter(([,it])=>it&&typeof it.x==='string'&&(it.date===key||(it.date==null&&it.dow===dow)));
+ const anchors=list.filter(([,it])=>it.k!=='n').sort((a,b)=>(a[1].t||'99').localeCompare(b[1].t||'99'));
+ return [...anchors,...list.filter(([,it])=>it.k==='n')];
+}
+function weekPrune(){
+ const items=weekStore().items,limit=dayShift(weekStartKey(0),-70);
+ Object.keys(items).forEach(id=>{const it=items[id];if(!it||typeof it!=='object'||(it.date&&it.date<limit))delete items[id];});
+}
+function weekHabits(key){const C=cfgForDate(key);return [...C.L1,...C.L2,...C.L3].filter(i=>i.id!=='sleep'&&!i.combo);}
+function weekLogged(key){return (_state[key]?._daylog||[]).reduce((n,e)=>n+(dayLogDuration(e)||0),0);}
+function weekPick(day){if(!DATE_RE.test(day))return;weekSel=day;weekDraft=null;window.__dayLogSelectedId=null;window.__dayLogPanelMode='edit';window.__weekPrefill=null;render();}
+function weekNav(step){weekOffset=step===0?0:Math.max(-52,Math.min(52,weekOffset+step));weekSel=null;weekDraft=null;render();}
+function weekFocus(){setTimeout(()=>document.getElementById('wk-text')?.focus(),0);}
+function weekAdd(){weekDraft={id:null,k:'a',t:'',x:'',rec:false,h:''};render();weekFocus();}
+function weekEdit(id){const it=weekData()[id];if(!it)return;weekDraft={id,k:it.k==='n'?'n':'a',t:it.t||'',x:it.x||'',rec:it.date==null,h:it.h||''};render();weekFocus();}
+function weekDraftRead(){
+ const d=weekDraft;if(!d)return null;
+ const v=id=>document.getElementById(id);
+ if(v('wk-text'))d.x=v('wk-text').value;
+ if(v('wk-time'))d.t=v('wk-time').value;
+ if(v('wk-rec'))d.rec=v('wk-rec').checked;
+ if(v('wk-habit'))d.h=v('wk-habit').value;
+ return d;
+}
+function weekDraftKind(k){if(!weekDraftRead())return;weekDraft.k=k==='n'?'n':'a';render();weekFocus();}
+function weekCancel(){weekDraft=null;render();}
+function weekSave(){
+ const d=weekDraftRead();if(!d)return;
+ const x=d.x.trim().slice(0,80);if(!x){document.getElementById('wk-text')?.focus();return;}
+ const anchor=d.k==='a',item=anchor&&d.rec?{k:'a',dow:weekDow(weekSel),t:d.t,x}:{k:anchor?'a':'n',date:weekSel,t:anchor?d.t:'',x};
+ if(anchor&&d.h&&weekHabits(weekSel).some(i=>i.id===d.h))item.h=d.h;
+ weekStore().items[d.id||('w'+Date.now().toString(36)+Math.random().toString(36).slice(2,6))]=item;
+ weekPrune();weekDraft=null;haptic(8);saveCfgPref();render();
+}
+function weekDelete(){
+ const d=weekDraft;if(!d?.id)return;const it=weekStore().items[d.id];
+ if(it&&it.date==null&&!confirm(weekT('Deleting a repeating anchor removes it from every week.')))return;
+ delete weekStore().items[d.id];weekDraft=null;saveCfgPref();render();
+}
+function weekRunning(key,id){return (_state[key]?._daylog||[]).find(e=>e.meta?.planId===id&&dayLogIsRunning(e))||null;}
+function weekDone(key,id,it){
+ if(it.h)return doneFrac(getChecked(key)[it.h])>0;
+ return (_state[key]?._daylog||[]).some(e=>e.meta?.planId===id);
+}
+// Hoy: el ancla pasa a ser la actividad en curso del Day Log (para la que hubiera).
+function weekStartAnchor(id){
+ const it=weekData()[id];if(!it)return;
+ const open=dayLogActiveId();if(open)dayLogStop(open);
+ const ev=dayLogAdd(it.x,dayLogNowISO(),null,'manual',null,{running:true,meta:{planId:id}});
+ window.__dayLogActive=ev?.id||null;window.__dayLogSelectedId=ev?.id||null;window.__dayLogPanelMode='edit';haptic(10);render();
+}
+// Día pasado: abre el registro con el nombre y la hora planeada; tú pones el final.
+function weekLogAnchor(id){
+ const it=weekData()[id];if(!it||!weekSel)return;
+ window.__weekPrefill={key:weekSel,id,x:it.x,t:it.t||''};window.__dayLogSelectedId=null;window.__dayLogPanelMode='new';render();
+ setTimeout(()=>document.getElementById('logPanelEnd')?.focus(),40);
+}
+function weekHabitAnchor(id){const it=weekData()[id];if(it?.h&&weekSel)toggleHabit(it.h,weekSel);}
+function weekFormHTML(){
+ const d=weekDraft,day=weekFmt(weekSel,{weekday:'long'});
+ const habits=weekHabits(weekSel);
+ return `<div class="wk-form">
+  <div class="wk-seg"><button type="button" class="${d.k==='a'?'on':''}" ${ui('click','weekDraftKind','a')}>⚓ ${esc(weekT('Anchor'))}</button><button type="button" class="${d.k==='n'?'on':''}" ${ui('click','weekDraftKind','n')}>📝 ${esc(weekT('Note'))}</button></div>
+  <div class="logdesk-field"><label for="wk-text">${esc(weekT('Text'))}</label><input id="wk-text" class="logdesk-input" dir="auto" maxlength="80" autocomplete="off" value="${esc(d.x)}"></div>
+  ${d.k==='a'?`<div class="logdesk-field"><label for="wk-time">${esc(weekT('Time (optional)'))}</label><input id="wk-time" class="logdesk-input" type="time" value="${esc(d.t)}"></div>
+  <div class="logdesk-field"><label for="wk-habit">${esc(weekT('Habit (optional)'))}</label><select id="wk-habit" class="logdesk-input"><option value="">${esc(weekT('None'))}</option>${habits.map(h=>`<option value="${esc(h.id)}" ${h.id===d.h?'selected':''}>${esc(h.label)}</option>`).join('')}</select></label>
+  <label class="wk-check"><input id="wk-rec" type="checkbox" ${d.rec?'checked':''}> 🔁 ${esc(weekT('Repeat every {day}',{day}))}</label>`:''}
+  <div class="logdesk-actions">${d.id?`<button type="button" class="logdesk-delete" ${ui('click','weekDelete')}>${interfaceText('delete')}</button>`:''}<button type="button" class="logdesk-cancel" ${ui('click','weekCancel')}>${interfaceText('cancel')}</button><button type="button" class="logdesk-save" ${ui('click','weekSave')}>${interfaceText('save')}</button></div>
+ </div>`;
+}
+function weekPlanHTML(key){
+ const today=todayKey(),list=weekItemsFor(key);
+ const rows=list.map(([id,it])=>{
+  const done=key<=today&&weekDone(key,id,it),run=key===today&&weekRunning(key,id);
+  const hab=it.h?weekHabits(key).find(h=>h.id===it.h):null;
+  let act='';
+  if(it.k!=='n'&&key<=today){
+   if(hab)act=`<button type="button" class="wk-act ${done?'on':''}" aria-pressed="${done}" title="${esc(weekT('Mark habit'))}" ${ui('click','weekHabitAnchor',id)}>${done?'✓':'○'}</button>`;
+   else if(run)act=`<button type="button" class="wk-act run" ${ui('click','dayLogStop',run.id)}>■ ${esc(weekT('Stop'))}</button>`;
+   else if(key===today)act=`<button type="button" class="wk-act ${done?'on':''}" ${ui('click','weekStartAnchor',id)}>▶ ${esc(weekT('Start'))}</button>`;
+   else if(!done)act=`<button type="button" class="wk-act" ${ui('click','weekLogAnchor',id)}>＋ ${esc(weekT('Log it'))}</button>`;
+   else act='<span class="wk-act on">✓</span>';
+  }
+  return `<div class="wk-item ${it.k==='n'?'note':'anchor'} ${done?'done':''}"><button type="button" class="wk-item-main" ${ui('click','weekEdit',id)}>${it.t?`<b dir="ltr">${esc(it.t)}</b>`:''}<span dir="auto">${esc(it.x)}</span>${it.date==null?' <i title="🔁">🔁</i>':''}${hab?` <small>◐ ${esc(hab.label)}</small>`:''}</button>${act}</div>`;
+ }).join('');
+ return `<section class="logdesk-list-card wk-plan">
+  <div class="logdesk-list-head"><div class="logdesk-card-title">${esc(weekT('Plan'))} · ${esc(weekFmt(key,{weekday:'long',day:'numeric',month:'short'}))}</div>${weekDraft?'':`<button type="button" class="wk-btn" ${ui('click','weekAdd')}>＋ ${esc(weekT('Add'))}</button>`}</div>
+  ${rows||(weekDraft?'':`<div class="logdesk-empty">${esc(weekT('Nothing planned.'))}</div>`)}
+  ${weekDraft?weekFormHTML():''}
+ </section>`;
+}
 function renderDayLogTab(){
-  const key=todayKey();
-  dayLogNormalizeSleepWake(key);
-  const s=dayLogSummary(key), evs=dayLogSort(dayLogEvents(key));
+ const start=weekStartKey(),today=todayKey(),days=weekDays(start);
+ if(!weekSel||!days.includes(weekSel))weekSel=days.includes(today)?today:start;
+ const strip=days.map(k=>{
+  const n=weekItemsFor(k).length,m=k<=today?weekLogged(k):0;
+  return `<button type="button" class="wk-day ${k===weekSel?'sel':''} ${k===today?'wk-today':''} ${k<today?'past':''}" aria-pressed="${k===weekSel}" ${ui('click','weekPick',k)}><span>${esc(weekFmt(k,{weekday:'short'}))}</span><b>${new Date(k+'T12:00:00Z').getUTCDate()}</b><small>${n?n+' ⚓':''}${n&&m?' · ':''}${m?esc(dayLogFmt(m)):''}</small></button>`;
+ }).join('');
+ return `<div class="fade-up wk">
+  <div class="wk-head"><button type="button" class="wk-nav" aria-label="${esc(weekT('Previous week'))}" ${ui('click','weekNav',-1)}>‹</button><h2>${esc(weekRange(start))}</h2><button type="button" class="wk-nav" aria-label="${esc(weekT('Next week'))}" ${ui('click','weekNav',1)}>›</button>${weekOffset?`<button type="button" class="wk-btn" ${ui('click','weekNav',0)}>${esc(weekT('Today'))}</button>`:''}</div>
+  <div class="wk-strip">${strip}</div>
+  ${weekPlanHTML(weekSel)}
+ </div>
+ ${weekSel<=today?dayLogDeskHTML(weekSel):`<p class="wk-future">${esc(weekT('Day Log opens on the day itself.'))}</p>`}`;
+}
+
+function dayLogDeskHTML(key){
+  if(_state[key]?._daylog)dayLogNormalizeSleepWake(key);
+  const s=dayLogSummary(key), evs=dayLogSort(_state[key]?._daylog||[]);
   const active=!!dayLogActiveId();
   if(!window.__dayLogSelectedId || !evs.some(e=>e.id===window.__dayLogSelectedId)) window.__dayLogSelectedId=evs[0]?.id||null;
   const selected=evs.find(e=>e.id===window.__dayLogSelectedId)||null;
@@ -6492,8 +6660,9 @@ function renderDayLogTab(){
   window.__dayLogPanelMode=mode;
   const panelEv=mode==='edit'?selected:null;
   const panelSleepRole=dayLogSleepRole(panelEv);
-  const panelTitle=panelEv?.title||'';
-  const panelStart=panelEv?dayLogPanelTime(panelEv.start):'';
+  const pre=mode==='new'&&window.__weekPrefill?.key===key?window.__weekPrefill:{};
+  const panelTitle=panelEv?.title||pre.x||'';
+  const panelStart=panelEv?dayLogPanelTime(panelEv.start):(pre.t||'');
   const panelEnd=panelEv?dayLogPanelTime(panelEv.end):'';
   const totalStart=6*60,totalEnd=24*60,span=totalEnd-totalStart;
   const ticks=[6,8,10,12,14,16,18,20,22,24];
@@ -6505,7 +6674,7 @@ function renderDayLogTab(){
       <div class="logdesk-left">
         <section class="logdesk-list-card logdesk-summary" aria-label="${interfaceCopy("Day summary")}"><div class="logdesk-card-title">${interfaceText('daySummary')}</div><div id="dayLogRecap" data-daylog-key="${esc(key)}" data-daylog-owner="${esc(USER?.id||'')}">${dayLogRecapHTML(key)}</div></section>
         <div class="logdesk-timeline-card">
-          <div class="logdesk-card-title">${interfaceText('timeline')}</div>
+          <div class="logdesk-card-title">${key===todayKey()?interfaceText('timeline'):esc(weekT('Timeline'))}</div>
           <div class="logdesk-ticks" dir="ltr">${ticks.map(h=>`<span>${String(h).padStart(2,'0')}</span>`).join('')}</div>
           <div class="logdesk-timeline" dir="ltr">
             ${evs.filter(e=>!dayLogIsSleepWake(e)).map((e,i)=>{

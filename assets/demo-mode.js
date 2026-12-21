@@ -82,10 +82,12 @@
       if(!subs.some(x=>social[x]))social[subs.includes('friends')?'friends':subs[0]]=true;
       for(const p of PEOPLE)if(social[p.sub]&&r()<.45)people.push(p.id);
     }
+    // El Day Log guarda instantes ISO, no horas sueltas.
+    const demoIso=(k,hm)=>{const [h,m]=String(hm).split(':').map(Number);return typeof dayLogDateTime==='function'?dayLogDateTime(k,h*60+m).toISOString():hm;};
     const data={_checks:checks,_social:social,_people:people,_note:!isToday&&r()<.12?NOTES[Math.floor(r()*NOTES.length)]:'',_daylog:[]};
     if(age<=12){
       const plan=DAYLOG[Math.floor(r()*DAYLOG.length)];
-      data._daylog=plan.filter((_,i)=>!isToday||i<2).map(([start,end,title],i)=>({id:'demo-'+key+'-'+i,title,type:'manual',start,end}));
+      data._daylog=plan.filter((_,i)=>!isToday||i<2).map(([start,end,title],i)=>({id:'demo-'+key+'-'+i,title,type:'manual',start:demoIso(key,start),end:demoIso(key,end)}));
     }
     return {user_id:USER_ID,date:key,data,settings_revision:0};
   }

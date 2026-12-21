@@ -5423,3 +5423,38 @@ html[data-demo] #app{padding-top:28px}
 @media(min-width:880px){.shaah-demo-banner{left:58px;transform:none;top:calc(env(safe-area-inset-top) + 12px)}}
 .login-demo-link{color:#adadbf;font-size:15px;text-decoration:underline;text-underline-offset:3px}
 .login-demo-link:hover,.login-demo-link:focus-visible{color:#e2e2e2}
+shaah-section[name="week"]{}
+/* Semana: agenda de 7 días sobre el Day Log del día elegido (reutiliza las tarjetas logdesk-*) */
+.wk{width:min(1420px,100%);margin:0 auto;padding:6px 20px 0;box-sizing:border-box}
+.wk+.logdesk-shell{padding-top:0}
+.wk-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.wk-head h2{margin:0;flex:1;text-align:center;font-family:'Bebas Neue';font-weight:400;font-size:22px;letter-spacing:.08em;color:rgba(var(--skin-rgb-e2e2e2,226,226,226),1)}
+.wk-nav,.wk-btn,.wk-act{min-height:40px;min-width:40px;border-radius:10px;border:1px solid rgba(var(--skin-rgb-22223a,34,34,58),1);background:rgba(var(--skin-rgb-0f0f1d,15,15,29),1);color:rgba(var(--skin-rgb-d5d5df,213,213,223),1);font:inherit;font-size:13px;cursor:pointer;padding:0 12px}
+.wk-nav{font-size:20px;padding:0}
+.wk-strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.wk-day{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:64px;padding:8px 2px;border-radius:12px;border:1px solid rgba(var(--skin-rgb-22223a,34,34,58),1);background:rgba(var(--skin-rgb-0f0f1d,15,15,29),1);color:rgba(var(--skin-rgb-aaaabd,170,170,189),1);font:inherit;cursor:pointer}
+.wk-day span{font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.wk-day b{font-size:18px;color:rgba(var(--skin-rgb-e2e2e2,226,226,226),1)}
+.wk-day small{font-size:9.5px;min-height:12px;white-space:nowrap;overflow:hidden;max-width:100%}
+.wk-day.past{opacity:.72}
+.wk-day.wk-today{border-color:rgba(var(--skin-rgb-5268ff,82,104,255),.7)}
+.wk-day.sel{opacity:1;background:rgba(var(--skin-rgb-5268ff,82,104,255),.18);border-color:rgba(var(--skin-rgb-5268ff,82,104,255),1)}
+.wk-item{display:flex;align-items:center;gap:8px;border-top:1px solid rgba(var(--skin-rgb-22223a,34,34,58),1);padding:6px 0}
+.wk-item-main{flex:1;min-width:0;min-height:40px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;text-align:start;background:none;border:0;color:rgba(var(--skin-rgb-d5d5df,213,213,223),1);font:inherit;font-size:14px;cursor:pointer;padding:0}
+.wk-item-main b{font-variant-numeric:tabular-nums;color:rgba(var(--skin-rgb-5268ff,82,104,255),1);font-size:12.5px}
+.wk-item-main i{font-style:normal;font-size:11px}
+.wk-item-main small{font-size:11px;color:rgba(var(--skin-rgb-aaaabd,170,170,189),1)}
+.wk-item.note .wk-item-main{font-style:italic;color:rgba(var(--skin-rgb-ddd6a6,221,214,166),1)}
+.wk-item.done .wk-item-main span{text-decoration:line-through;opacity:.65}
+.wk-act.on{border-color:rgba(var(--skin-rgb-12cfa8,18,207,168),1);color:rgba(var(--skin-rgb-12cfa8,18,207,168),1)}
+.wk-act.run{border-color:rgba(var(--skin-rgb-f4b62b,244,182,43),1);color:rgba(var(--skin-rgb-f4b62b,244,182,43),1)}
+span.wk-act{display:inline-flex;align-items:center;justify-content:center}
+.wk-form{display:flex;flex-direction:column;gap:10px;padding-top:10px}
+.wk-seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.wk-seg button{min-height:40px;border-radius:10px;border:1px solid rgba(var(--skin-rgb-22223a,34,34,58),1);background:none;color:rgba(var(--skin-rgb-aaaabd,170,170,189),1);font:inherit;cursor:pointer}
+.wk-seg button.on{background:rgba(var(--skin-rgb-5268ff,82,104,255),.18);border-color:rgba(var(--skin-rgb-5268ff,82,104,255),1);color:rgba(var(--skin-rgb-ffffff,255,255,255),1)}
+.wk-check{display:flex;align-items:center;gap:10px;min-height:40px;font-size:13px;color:rgba(var(--skin-rgb-d5d5df,213,213,223),1)}
+.wk-check input{width:20px;height:20px}
+.wk-future{text-align:center;font-size:13px;color:rgba(var(--skin-rgb-aaaabd,170,170,189),1);padding:8px 20px calc(88px + env(safe-area-inset-bottom))}
+@media (max-width:767px){.wk{padding:4px 13px 0}.wk-strip{gap:4px}.wk-day{min-height:58px;padding:6px 0}.wk-day small{font-size:8.5px}}
+@media (min-width:768px){.wk{padding-top:22px}}

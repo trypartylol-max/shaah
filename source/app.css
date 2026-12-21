@@ -5508,3 +5508,55 @@ shaah-section[name="week"]{}
 /* Pro (escritorio): con la pestaña WEEK hay un botón más en la barra lateral; la nota baja lo mismo. */
 @media(min-width:1180px){html[data-layout="pro"]:has(#nav .nav-btn[data-tab="week"]:not([hidden])){--pro-note-top:480px}}
 @media(min-width:1180px) and (max-height:760px){html[data-layout="pro"]:has(#nav .nav-btn[data-tab="week"]:not([hidden])){--pro-note-top:388px}}
+/* Semana v2: nota por día, resumen, Day Log, anillos de metas, gente y días plegables en móvil. */
+.wk-day-head{display:flex;align-items:center;gap:6px;width:100%;min-height:44px;padding:4px;border:0;background:none;color:inherit;font:inherit;text-align:start;cursor:pointer}
+.wk-head-end{margin-inline-start:auto;display:flex;align-items:center;gap:6px}
+.wk-today-tag{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;background:var(--skin-focus,#7aa2ff);color:#0b0b14;border-radius:6px;padding:2px 6px}
+.wk-grade{min-width:26px;height:22px;padding:0 5px;border:1.5px solid;border-radius:7px;display:inline-grid;place-items:center;font-size:12px;font-weight:800}
+.wk-count-chip{font-size:11px;font-weight:700;color:var(--skin-muted,#adadbf);background:var(--skin-active-bg,#1e1b31);border-radius:99px;padding:2px 7px}
+.wk-chev{display:none;color:var(--skin-muted,#adadbf);transition:transform .2s}
+.wk-open .wk-chev{transform:rotate(180deg)}
+.wk-score{height:4px;border-radius:2px;background:var(--skin-active-bg,#1e1b31);overflow:hidden;margin:0 4px}
+.wk-score i{display:block;height:100%;border-radius:2px}
+.wk-score-empty{opacity:.5}
+.wk-past{opacity:1}
+.wk-past .wk-anchor,.wk-past .wk-note{opacity:.75}
+.wk-body{display:flex;flex-direction:column;gap:6px;flex:1}
+.wk-log{border-top:1px solid var(--skin-edge,#303047);padding-top:6px;display:flex;flex-direction:column;gap:3px}
+.wk-log-head{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--skin-muted,#adadbf);padding:0 4px}
+.wk-log-row{display:flex;gap:6px;font-size:12px;color:var(--skin-muted,#adadbf);padding:0 4px;overflow-wrap:anywhere}
+.wk-log-row span:first-child{font-variant-numeric:tabular-nums;flex:none;opacity:.8}
+.wk-log-more{font-size:11px;color:var(--skin-muted,#adadbf);padding:0 4px}
+.wk-summary{display:flex;flex-direction:column;gap:8px}
+.wk-summary .hw-summary{background:var(--skin-panel,#10101c);border:1px solid var(--skin-edge,#303047);border-radius:14px;padding:12px 14px}
+.wk-streak{font-size:13px;color:var(--skin-muted,#adadbf);font-weight:600}
+.wk-streak b{color:#ffd700}
+.wk-total em{margin-inline-start:auto;font-style:normal;font-size:13px;color:var(--aurora-success,#68e0bb);font-weight:700}
+.wk-total{width:100%}
+.wk-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.wk-tile{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:6px 2px;border-radius:12px;min-width:0}
+.wk-hit{background:rgba(104,224,187,.06)}
+.wk-k-cap.wk-hit{background:rgba(245,200,121,.08)}
+.wk-ring-bg{fill:none;stroke:var(--skin-active-bg,#1e1b31);stroke-width:5}
+.wk-ring-fg{fill:none;stroke-width:5;stroke-linecap:round;transition:stroke-dasharray .45s ease}
+.wk-ring-text{fill:var(--skin-copy,#ececf2);font-size:12px;font-weight:700;text-anchor:middle;dominant-baseline:central;font-family:inherit}
+.wk-tile-name{font-size:12.5px;font-weight:600;line-height:1.2;overflow-wrap:anywhere}
+.wk-tile-sub{font-size:11px;color:var(--skin-muted,#adadbf)}
+.wk-hit .wk-tile-sub{color:var(--aurora-success,#68e0bb);font-weight:600}
+.wk-person{display:flex;align-items:center;gap:8px;min-height:32px;font-size:14px}
+.wk-person-name{flex:1;min-width:0;font-weight:600;overflow-wrap:anywhere}
+.wk-person-when{font-size:12px;color:var(--skin-muted,#adadbf)}
+.wk-person-when.late{color:var(--aurora-danger,#ff879f);font-weight:600}
+@media(max-width:899px){
+ .wk-chev{display:inline}
+ .wk-day:not(.wk-open) .wk-body{display:none}
+ .wk-day:not(.wk-open){gap:4px;padding-block:4px}
+ .wk-summary .hw-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:900px){
+ .wk-day-head{cursor:default}
+}
+@media(prefers-reduced-motion:reduce){.wk-ring-fg,.wk-chev{transition:none}}
+@media(min-width:900px){.wk-today-tag{display:none}}
+.wk-summary .hw-stat-value{font-size:24px;line-height:1.1}
+@media(max-width:899px){.wk-summary .hw-stat-value{font-size:16px}.wk-summary .hw-stat{padding:8px 10px}}

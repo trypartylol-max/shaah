@@ -76,7 +76,9 @@ test('older unlinked activity stays out of the account and can be downloaded for
 test('Original static Pages runs navigation and skins under the stricter script-element CSP',async t=>{
   const markup=require('./helpers.cjs').html;
   const csp=markup.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)"/)[1];
-  assert.match(csp,/script-src 'self'; script-src-elem 'self';/);
+  // Only Google Analytics (Google tag) is allowed besides 'self'; no 'unsafe-inline' nor eval.
+  assert.match(csp,/script-src 'self' https:\/\/www\.googletagmanager\.com; script-src-elem 'self' https:\/\/www\.googletagmanager\.com;/);
+  assert.doesNotMatch(csp,/unsafe-/);
   assert.match(csp,/script-src-attr 'none';/,'Event attributes are blocked');
   assert.equal([...markup.matchAll(/<script\b([^>]*)>/g)].filter(([,attrs])=>! /\bsrc\s*=/.test(attrs)).length,0);
   const page=await openApp(t,locationFixture(),{width:390,height:844});

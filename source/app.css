@@ -2469,12 +2469,12 @@ html[data-skin] button:focus-visible,html[data-skin] [role="button"]:focus-visib
  #scroll .today.sf-today-v27>.t-social-independent{grid-row:3!important;grid-column:9/span 4!important;order:5!important;align-self:start!important}
  #scroll .today.sf-today-v27>.t-note{grid-row:4!important;grid-column:1/-1!important;order:6!important;width:100%!important}
  #scroll .today.sf-today-v27>.t-reset{grid-row:5!important;grid-column:1/-1!important;order:8!important}
- #scroll .today.sf-today-v27 .t-rout .t-rout-body{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important;align-items:stretch!important}
- #scroll .today.sf-today-v27 .t-rout-body>.sf-work{grid-column:auto!important;order:0!important;align-self:stretch!important}
- #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine{display:grid!important;grid-template-columns:46px minmax(0,1fr)!important;gap:12px!important;align-content:stretch!important;grid-template-rows:1fr auto!important;margin-bottom:0!important;height:100%;min-width:0!important}
- #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine>div:last-child{grid-column:1/-1;display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;gap:6px!important;align-self:end;justify-content:flex-start!important}
- #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine>div:nth-child(2){min-width:0!important}
- #scroll .today.sf-today-v27 .t-rout-body .sf-work{padding:16px!important}
+ #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout .t-rout-body{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important;align-items:stretch!important}
+ #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>.sf-work{grid-column:auto!important;order:0!important;align-self:stretch!important}
+ #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine{display:grid!important;grid-template-columns:46px minmax(0,1fr)!important;gap:12px!important;align-content:stretch!important;grid-template-rows:1fr auto!important;margin-bottom:0!important;height:100%;min-width:0!important}
+ #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine>div:last-child{grid-column:1/-1;display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;gap:6px!important;align-self:end;justify-content:flex-start!important}
+ #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine>div:nth-child(2){min-width:0!important}
+ #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body .sf-work{padding:16px!important}
 }
 @media(max-width:879px){.today.sf-today-v27>.t-lvl2{order:3!important}.today.sf-today-v27>.t-lvl3{order:4!important}.today.sf-today-v27>.t-social-independent{order:5!important}.today.sf-today-v27>.t-daylog{order:6!important}.today.sf-today-v27>.t-note{order:7!important}.today.sf-today-v27>.t-rout{order:2!important}}
 @media(prefers-reduced-motion:reduce){.sf-reveal,.sf-work-segment{transition:none!important}}
@@ -2483,14 +2483,14 @@ html[data-skin] button:focus-visible,html[data-skin] [role="button"]:focus-visib
 
 /* Consistent Today rhythm: no legacy vertical shifts or capped column widths. */
 #scroll .today.sf-today-v27>.t-rout,#scroll .today.sf-today-v27>.t-lvl,#scroll .today.sf-today-v27>.t-note{margin:0!important;transform:none!important;width:100%!important;max-width:none!important;box-sizing:border-box}
-#scroll .today.sf-today-v27 .t-rout-body>.sf-core-routine{border:1px solid rgba(var(--skin-rgb-8888a4,136,136,164),.42)!important;box-shadow:0 1px 4px rgba(var(--skin-rgb-000000,0,0,0),0.0784313725490196)}
+#scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>.sf-core-routine{border:1px solid rgba(var(--skin-rgb-8888a4,136,136,164),.42)!important;box-shadow:0 1px 4px rgba(var(--skin-rgb-000000,0,0,0),0.0784313725490196)}
 #scroll .today.sf-today-v27>.t-rout{border-color:rgba(var(--skin-rgb-8888a4,136,136,164),.32)!important}
 .sf-work-targets small{display:block;font-size:10px;opacity:.8;margin-top:3px}
 .sf-work-register{min-height:42px}
 @media(min-width:880px){
  #scroll .today.sf-today-v27{row-gap:16px!important;column-gap:16px!important}
  #scroll .today.sf-today-v27>.t-lvl{align-self:stretch!important;height:100%;justify-self:stretch!important}
- #scroll .today.sf-today-v27 .t-rout-body{margin-bottom:0!important}
+ #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body{margin-bottom:0!important}
 }
 /* Compact directory and groups; editing stays direct and all filters remain. */
 .sf-directory{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:8px}
@@ -2515,11 +2515,11 @@ html[data-skin] button:focus-visible,html[data-skin] [role="button"]:focus-visib
 
 /* Compact shared palette for Core and the standard Today boxes. */
 #scroll .today.sf-today-v27>.t-rout{background:rgba(var(--skin-rgb-0d0d19,13,13,25),1)!important;border-color:rgba(var(--skin-rgb-1d1d33,29,29,51),1)!important;padding:14px!important}
-#scroll .today.sf-today-v27 .t-rout .t-rout-body{padding:0!important;margin:0!important;gap:10px!important}
-#scroll .today.sf-today-v27 .t-rout-body>.sf-core-routine{background:rgba(var(--skin-rgb-111120,17,17,32),1)!important;border-color:rgba(var(--skin-rgb-34344a,52,52,74),1)!important;padding:12px!important;box-shadow:none!important}
-#scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine{grid-template-columns:36px minmax(0,1fr)!important;grid-template-rows:auto auto!important;gap:10px!important;align-content:start!important;height:auto!important}
-#scroll .today.sf-today-v27 .t-rout-body>.sf-core-routine>div:first-child{width:36px!important;height:36px!important;font-size:21px!important;border-radius:9px!important;background:rgba(var(--skin-rgb-161626,22,22,38),1)!important}
-#scroll .today.sf-today-v27 .t-rout-body>.sf-work{display:grid!important;grid-template-columns:36px minmax(0,1fr)!important;gap:10px!important;align-content:start!important;padding:12px!important}
+#scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout .t-rout-body{padding:0!important;margin:0!important;gap:10px!important}
+#scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>.sf-core-routine{background:rgba(var(--skin-rgb-111120,17,17,32),1)!important;border-color:rgba(var(--skin-rgb-34344a,52,52,74),1)!important;padding:12px!important;box-shadow:none!important}
+#scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine{grid-template-columns:36px minmax(0,1fr)!important;grid-template-rows:auto auto!important;gap:10px!important;align-content:start!important;height:auto!important}
+#scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>.sf-core-routine>div:first-child{width:36px!important;height:36px!important;font-size:21px!important;border-radius:9px!important;background:rgba(var(--skin-rgb-161626,22,22,38),1)!important}
+#scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>.sf-work{display:grid!important;grid-template-columns:36px minmax(0,1fr)!important;gap:10px!important;align-content:start!important;padding:12px!important}
 .sf-work .r-lab{display:flex;align-items:center;gap:8px;justify-content:space-between}.sf-work-points{font-size:11px;font-weight:400;color:rgba(var(--skin-rgb-adadbf,173,173,191),1)}
 .sf-work .sf-core-actions{grid-column:1/-1;margin-top:0}.sf-work .r-sub{margin-top:3px;font-size:13px}
 .sf-work-phases{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.sf-work-phase{font-size:12px;border:1px solid rgba(var(--skin-rgb-34344a,52,52,74),1);border-radius:6px;padding:4px 8px;color:rgba(var(--skin-rgb-adadbf,173,173,191),1)}
@@ -2528,14 +2528,14 @@ html[data-skin] button:focus-visible,html[data-skin] [role="button"]:focus-visib
 .sf-people-box{margin-top:14px}.sf-people-toggle{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;color:inherit;text-align:left;cursor:pointer;padding:0;margin:0;min-height:32px;font:inherit;font-size:14px;letter-spacing:.08em}.sf-people-toggle span{margin-left:auto;color:rgba(var(--skin-rgb-adadbf,173,173,191),1);font-size:12px}.sf-people-box .sf-reveal-inner>.sf-heading{padding-top:12px}
 .sd-time-pill{border:1px solid currentColor;box-sizing:border-box}.sd-pill-fill{opacity:.38}
 .sf-work-info .r-lab{color:rgba(var(--skin-rgb-e2e2e2,226,226,226),1)}.sf-work-info .r-sub{color:rgba(var(--skin-rgb-adadbf,173,173,191),1)}
-#scroll .today.sf-today-v27 .t-rout>.sec{margin:0 0 8px!important;font-size:14px!important;line-height:1.3}
-#scroll .today.sf-today-v27 .t-rout-body .r-lab{font-size:17px!important}
-#scroll .today.sf-today-v27 .t-rout-body .r-sub{font-size:13px!important}
-#scroll .today.sf-today-v27 .t-rout-body .r-step{font-size:12px!important;padding:2px 5px!important}
-#scroll .today.sf-today-v27 .t-rout-body .r-btn{font-size:14px!important;min-height:36px!important;padding:8px 10px!important}
+#scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout>.sec{margin:0 0 8px!important;font-size:14px!important;line-height:1.3}
+#scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body .r-lab{font-size:17px!important}
+#scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body .r-sub{font-size:13px!important}
+#scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body .r-step{font-size:12px!important;padding:2px 5px!important}
+#scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body .r-btn{font-size:14px!important;min-height:36px!important;padding:8px 10px!important}
 
 /* One tactile Work control, with three visual segments and no duplicate chips. */
-#scroll .today.sf-today-v27 .t-rout-body>.sf-work-segmented{align-items:center!important;row-gap:10px!important}
+#scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>.sf-work-segmented{align-items:center!important;row-gap:10px!important}
 .sf-work-meter{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;width:100%;padding:0;border:0;background:transparent;color:inherit;font:inherit;cursor:pointer;border-radius:9px}
 .sf-work-meter-part{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:64px;border-radius:8px;border:1px solid rgba(var(--skin-rgb-34344a,52,52,74),1);background:rgba(var(--skin-rgb-171725,23,23,37),1);color:rgba(var(--skin-rgb-8888a4,136,136,164),1);transition:background .2s,border-color .2s,color .2s}
 .sf-work-meter-amount{font-size:15px;line-height:1.2;white-space:nowrap}.sf-work-meter-part small{font-size:11px;line-height:1.2;opacity:.8}
@@ -2553,7 +2553,7 @@ html[data-skin] button:focus-visible,html[data-skin] [role="button"]:focus-visib
 .sf-group-dialog input{background:var(--skin-panel);border-color:var(--skin-edge);color:var(--skin-copy)}
 .sf-group-dialog .sf-buttons{justify-content:flex-end;margin:18px 0 0}.sf-group-dialog [role=alert]{color:rgba(var(--skin-rgb-f87171,248,113,113),1);font-size:13px}
 /* Core shares the existing level-card palette; Work is one continuous bar. */
-#scroll .today.sf-today-v27 .t-rout-body>.sf-core-routine{background:transparent!important;border-color:rgba(var(--skin-rgb-34344a,52,52,74),.65)!important}
+#scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>.sf-core-routine{background:transparent!important;border-color:rgba(var(--skin-rgb-34344a,52,52,74),.65)!important}
 .sf-work-meter{gap:0;border:1px solid var(--skin-edge);overflow:hidden;background:var(--skin-panel);border-radius:9px}
 .sf-work-meter-part{min-height:48px;border:0;border-right:1px solid var(--skin-edge);border-radius:0;background:transparent;color:var(--skin-muted);gap:3px}
 .sf-work-meter-part:last-child{border-right:0}.sf-work-meter-amount{font-size:14px}
@@ -2571,28 +2571,28 @@ html[data-skin] button:focus-visible,html[data-skin] [role="button"]:focus-visib
 .sf-work-next{font:inherit;font-size:14px;line-height:1.3;padding:10px 14px;min-height:42px;border:0;border-radius:10px;background:var(--skin-copy);color:var(--skin-panel);cursor:pointer}
 
 /* Today card system: Level 2 is the shared visual reference. */
-.today.sf-today-v27{--today-card-bg:rgba(var(--skin-rgb-0d0d19,13,13,25),1);--today-card-border:rgba(var(--skin-rgb-1d1d33,29,29,51),1);--today-title:rgba(var(--skin-rgb-a0a0b6,160,160,182),1);--today-copy:var(--skin-copy);--today-muted:var(--skin-muted);--today-accent:rgba(var(--skin-rgb-a78bfa,167,139,250),1);--today-active:rgba(var(--skin-rgb-a78bfa,167,139,250),.12)}
-#scroll .today.sf-today-v27>.t-lvl,#scroll .today.sf-today-v27>.t-rout,#scroll .today.sf-today-v27>.t-note,#scroll .today.sf-today-v27 .t-rout-body>.sf-core-routine{background:var(--today-card-bg)!important;border:1px solid var(--today-card-border)!important;border-radius:16px!important;box-shadow:none!important;padding:15px 20px!important}
-#scroll .today.sf-today-v27 .sec,#scroll .today.sf-today-v27 .t-rout .r-lab{font-size:13px!important;font-weight:500!important;letter-spacing:.1em!important;text-transform:uppercase!important;color:var(--today-title)!important;line-height:1.4!important;text-decoration:none!important}
-#scroll .today.sf-today-v27>.t-rout>.sec,#scroll .today.sf-today-v27>.t-lvl>.sec,#scroll .today.sf-today-v27 .sf-combo-heading{min-height:30px;margin:0 0 10px!important;padding:0!important;display:flex;align-items:center;gap:8px}
+.today.sf-today-v27, .today.sf-today-routines>.t-rout{--today-card-bg:rgba(var(--skin-rgb-0d0d19,13,13,25),1);--today-card-border:rgba(var(--skin-rgb-1d1d33,29,29,51),1);--today-title:rgba(var(--skin-rgb-a0a0b6,160,160,182),1);--today-copy:var(--skin-copy);--today-muted:var(--skin-muted);--today-accent:rgba(var(--skin-rgb-a78bfa,167,139,250),1);--today-active:rgba(var(--skin-rgb-a78bfa,167,139,250),.12)}
+#scroll .today.sf-today-v27>.t-lvl,#scroll .today.sf-today-v27>.t-rout,#scroll .today.sf-today-v27>.t-note,#scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>.sf-core-routine{background:var(--today-card-bg)!important;border:1px solid var(--today-card-border)!important;border-radius:16px!important;box-shadow:none!important;padding:15px 20px!important}
+#scroll .today.sf-today-v27 .sec,#scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout .r-lab{font-size:13px!important;font-weight:500!important;letter-spacing:.1em!important;text-transform:uppercase!important;color:var(--today-title)!important;line-height:1.4!important;text-decoration:none!important}
+#scroll .today:is(.sf-today-v27,.sf-today-routines)>.t-rout>.sec,#scroll .today.sf-today-v27>.t-lvl>.sec,#scroll .today.sf-today-v27 .sf-combo-heading{min-height:30px;margin:0 0 10px!important;padding:0!important;display:flex;align-items:center;gap:8px}
 .sf-core-total,.sf-routine-total{margin-left:auto;font-size:11px;font-weight:400;letter-spacing:0;color:rgba(var(--skin-rgb-7e7e97,126,126,151),1);white-space:nowrap}
-#scroll .today.sf-today-v27 .t-rout .r-lab{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout .r-lab{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 #scroll .today.sf-today-v27 .sf-work-points{font-size:11px;letter-spacing:0;line-height:1.4;color:rgba(var(--skin-rgb-7e7e97,126,126,151),1)}
-#scroll .today.sf-today-v27 .t-rout-body{gap:12px!important}
-#scroll .today.sf-today-v27 .t-rout-body .r-btn,#scroll .today.sf-today-v27 .sf-work-next{background:transparent!important;border:1px solid var(--today-card-border)!important;color:var(--today-copy)!important;box-shadow:none!important;font-family:inherit;font-size:13px!important;font-weight:500!important;letter-spacing:.02em;line-height:1.4;border-radius:9px;padding:8px 11px!important;min-height:38px!important}
-#scroll .today.sf-today-v27 .t-rout-body .sf-routine-primary,#scroll .today.sf-today-v27 .sf-work-next{background:var(--today-accent)!important;border-color:var(--today-accent)!important;color:rgba(var(--skin-rgb-080810,8,8,16),1)!important}
+#scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body{gap:12px!important}
+#scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body .r-btn,#scroll .today.sf-today-v27 .sf-work-next{background:transparent!important;border:1px solid var(--today-card-border)!important;color:var(--today-copy)!important;box-shadow:none!important;font-family:inherit;font-size:13px!important;font-weight:500!important;letter-spacing:.02em;line-height:1.4;border-radius:9px;padding:8px 11px!important;min-height:38px!important}
+#scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body .sf-routine-primary,#scroll .today.sf-today-v27 .sf-work-next{background:var(--today-accent)!important;border-color:var(--today-accent)!important;color:rgba(var(--skin-rgb-080810,8,8,16),1)!important}
 #scroll .today.sf-today-v27 .sf-work-segment.is-done{background:var(--today-accent)}
 #scroll .today.sf-today-v27 .r-step{background:transparent!important;border-color:var(--today-card-border)!important;color:var(--today-muted)!important;box-shadow:none!important}
 #scroll .today.sf-today-v27 .sf-category-toggle{font-size:16px;padding:10px 12px;min-height:44px;border:0;border-radius:13px;color:var(--today-copy)}
 #scroll .today.sf-today-v27 .sf-category-toggle.sf-selected,#scroll .today.sf-today-v27 .sf-button.sf-selected{background:var(--today-active);color:var(--today-accent);border-color:var(--today-accent)}
 #scroll .today.sf-today-v27 .t-lvl3 .row.on>span{color:var(--today-accent)!important}
 #scroll .today.sf-today-v27 .sf-combo-heading>span{font-size:11px;color:rgba(var(--skin-rgb-7e7e97,126,126,151),1);letter-spacing:0;text-transform:none}
-@media(max-width:879px){#scroll .today.sf-today-v27>.t-lvl,#scroll .today.sf-today-v27>.t-rout,#scroll .today.sf-today-v27>.t-note,#scroll .today.sf-today-v27 .t-rout-body>.sf-core-routine{padding:14px!important}}
+@media(max-width:879px){#scroll .today.sf-today-v27>.t-lvl,#scroll .today.sf-today-v27>.t-rout,#scroll .today.sf-today-v27>.t-note,#scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>.sf-core-routine{padding:14px!important}}
 
-#scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine{grid-template-rows:1fr auto!important;align-content:stretch!important}
-#scroll .today.sf-today-v27 .t-rout-body>.sf-work-reference{grid-template-rows:auto 1fr auto!important;align-content:stretch!important}
+#scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine{grid-template-rows:1fr auto!important;align-content:stretch!important}
+#scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>.sf-work-reference{grid-template-rows:auto 1fr auto!important;align-content:stretch!important}
 #scroll .today.sf-today-v27 .sf-work-track{align-self:center}
-#scroll .today.sf-today-v27 .t-rout-body>.sf-core-routine>.sf-core-actions{align-self:end}
+#scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>.sf-core-routine>.sf-core-actions{align-self:end}
 .sf-work-settings{padding:14px;margin-bottom:10px}.sf-work-settings-row{display:grid;grid-template-columns:20px 1fr 1fr;gap:10px;align-items:center;margin:10px 0}.sf-work-settings-row label{display:grid;gap:5px;color:var(--skin-muted);font-size:13px}.sf-work-settings-row input{width:100%;min-width:0;box-sizing:border-box;background:var(--skin-input-bg,rgba(var(--skin-rgb-111120,17,17,32),1));border:1px solid var(--skin-input-border,rgba(var(--skin-rgb-29293c,41,41,60),1));color:var(--skin-copy,rgba(var(--skin-rgb-e2e2e2,226,226,226),1));border-radius:8px;padding:8px;font:inherit}#work-settings-error{color:rgba(var(--skin-rgb-f87171,248,113,113),1);font-size:13px}
 
 /* Keep the last Social controls clear of the fixed mobile navigation. */
@@ -2652,8 +2652,8 @@ html[data-skin] button:focus-visible,html[data-skin] [role="button"]:focus-visib
 
 /* OG: Core Routines is a plain heading above independently framed cards. */
 #scroll .today.sf-today-v27>.t-rout{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important}
-#scroll .today.sf-today-v27>.t-rout>.t-rout-toggle{background:transparent!important;border:0!important;box-shadow:none!important;flex-wrap:nowrap}
-#scroll .today.sf-today-v27>.t-rout>.t-rout-toggle>.sf-core-total{margin-left:0}
+#scroll .today:is(.sf-today-v27,.sf-today-routines)>.t-rout>.t-rout-toggle{background:transparent!important;border:0!important;box-shadow:none!important;flex-wrap:nowrap}
+#scroll .today:is(.sf-today-v27,.sf-today-routines)>.t-rout>.t-rout-toggle>.sf-core-total{margin-left:0}
 /* Who to See: Family is a fixed-size visual filter beside Location. */
 .sd-location-control{display:flex;align-items:center;gap:7px;min-width:0;max-width:100%;margin:8px 0 12px}
 .sd-location-control>div{min-width:0}.sd-location-control>div>div{margin:0!important}
@@ -2690,7 +2690,7 @@ html[data-skin] button:focus-visible,html[data-skin] [role="button"]:focus-visib
 .sf-people-box .sf-directory-actions{justify-content:flex-start;gap:8px}
 
 /* Approved Work: daily amount, smaller weekly estimate and wide action. */
-#scroll .today.sf-today-v27 .t-rout-body>.sf-work-essential{grid-template-rows:auto auto auto auto!important;align-content:stretch!important}
+#scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>.sf-work-essential{grid-template-rows:auto auto auto auto!important;align-content:stretch!important}
 .sf-work-essential .sf-work-cash-row{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr);align-items:center;gap:20px;margin:18px 0 14px;width:100%;min-width:0}
 .sf-work-essential .sf-work-daily,.sf-work-essential .sf-work-weekly{min-width:0;display:flex;flex-direction:column}
 .sf-work-essential .sf-work-daily>span{font-size:11px;letter-spacing:.08em;color:var(--skin-muted);margin-bottom:8px}
@@ -2728,7 +2728,7 @@ html[data-skin="glow"] .sf-work-next:focus-visible{outline:2px solid #62ddec;out
 .sf-work-settings-row{grid-template-columns:20px minmax(0,1fr) minmax(0,1fr) 44px}.sf-work-settings-row button{min-height:44px;padding:4px}.sf-work-progress{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
 
 /* Normal / Original WORK only. A single native button owns every click. */
-#scroll .today.sf-today-v27 .t-rout-body>.wg-card{display:flex!important;flex-direction:column!important;gap:10px!important;align-self:start!important;min-height:0!important;height:auto!important;padding:12px 14px!important;text-align:left;cursor:pointer;font-family:inherit;color:#e2e2e2;touch-action:manipulation;width:100%;box-sizing:border-box}
+#scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>.wg-card{display:flex!important;flex-direction:column!important;gap:10px!important;align-self:start!important;min-height:0!important;height:auto!important;padding:12px 14px!important;text-align:left;cursor:pointer;font-family:inherit;color:#e2e2e2;touch-action:manipulation;width:100%;box-sizing:border-box}
 .wg-card .wg-head{display:flex;align-items:center;justify-content:space-between;width:100%;font-size:13px;letter-spacing:.06em}
 .wg-card .wg-points{font-size:11px;color:#a4a4ba;letter-spacing:0}
 .wg-card .wg-row{display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr);align-items:center;gap:8px;width:100%}
@@ -3173,7 +3173,7 @@ html[data-skin] #app #scroll div.today div.today-disclosure-box.today-box-collap
   html:not([data-layout="pro"]) #app #scroll .today:not(.history-day-editor) :is(.today-routines-label,.today-sections-toggle,.wg-points,.wg-daily,.wg-weekly,.cr-routine-name,.sf-routine-total,.r-sub,.lvl-n,.sf-combo-heading>span:last-child,.sf-category-toggle,.sf-category-mark,.combo-category-chevron,.t-daylog-meta,.row,.row>*,.row>*>span:not([class]),.wg-daily strong,.wg-weekly strong){color:rgba(var(--skin-rgb-a0a0b6,160,160,182),1)!important;}
 }
 @media(min-width:880px){
-  html:not([data-layout="pro"]) #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .r-sub{color:rgba(var(--skin-rgb-a0a0b6,160,160,182),1)!important;}
+  html:not([data-layout="pro"]) #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .r-sub{color:rgba(var(--skin-rgb-a0a0b6,160,160,182),1)!important;}
 }
 
 /* Stats desktop cards (2026-11-13): icon + value, a per-card mini visual, and a context line. */
@@ -3468,7 +3468,7 @@ html.shaah-aurora #app{background:transparent!important}
 html.shaah-aurora #nav{background:linear-gradient(180deg,#101c38,#091226)!important;border-color:var(--skin-edge)!important;box-shadow:0 -4px 22px #050b1b66}
 html.shaah-aurora #nav .nav-btn{color:var(--skin-muted)}
 html.shaah-aurora #nav .nav-btn.active{color:var(--aurora-accent)!important;text-shadow:0 0 12px #67dfff40}
-html.shaah-aurora .today.sf-today-v27{
+html.shaah-aurora .today.sf-today-v27, html.shaah-aurora .today.sf-today-routines>.t-rout{
  --today-card-bg:var(--skin-panel);--today-card-border:var(--skin-edge);
  --today-title:var(--skin-muted);--today-copy:var(--skin-copy);--today-muted:var(--skin-muted);
  --today-accent:var(--aurora-accent);--today-active:var(--skin-active-bg);
@@ -3596,7 +3596,7 @@ shaah-section[name="ui-refinement"]{}
 #scroll .sf-capture .sf-heading strong { font-size:19px !important; }
 #scroll .sf-tile .sf-name { font-size:19px !important; }
 @media (max-width:879px) {
-  #scroll .today.sf-today-v27 .t-rout-body > .wg-card {height:auto !important;min-height:142px !important}
+  #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body > .wg-card {height:auto !important;min-height:142px !important}
   #scroll .sf-combo-category .sf-category-toggle > span { font-size:18px !important; }
 }
 
@@ -3611,7 +3611,7 @@ shaah-section[name="ui-refinement"]{}
 
 
 /* WORK routine: approved larger interior, unchanged heading/points and card footprint. */
-#scroll .today.sf-today-v27 .t-rout-body > .wg-card {
+#scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body > .wg-card {
   height:auto !important;
   min-height:122px !important;
   gap:7px !important;
@@ -3637,7 +3637,7 @@ shaah-section[name="ui-refinement"]{}
 }
 /* 48px baseline: 175% mobile, 150% desktop. Keep SVG and grid in sync. */
 @media (max-width:879px) {
-  #scroll .today.sf-today-v27 .t-rout-body > .wg-card {height:auto !important;min-height:142px !important}
+  #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body > .wg-card {height:auto !important;min-height:142px !important}
   #scroll .today.sf-today-v27 .wg-card .wg-row {grid-template-columns:minmax(0,1fr) 84px minmax(0,1fr)}
   #scroll .today.sf-today-v27 .wg-card .wg-figure {width:84px;height:84px}
 }
@@ -3654,31 +3654,31 @@ shaah-section[name="ui-refinement"]{}
 @media (min-width:880px) {
   #scroll .today.sf-today-v27 .wg-card .wg-row {grid-template-columns:minmax(0,1fr) 84px minmax(0,1fr);flex:1;align-items:center}
   #scroll .today.sf-today-v27 .wg-card .wg-figure {width:84px;height:84px}
-  #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] {grid-template-columns:24px minmax(0,1fr)!important;grid-template-rows:minmax(36px,1fr) 56px!important;gap:12px 8px!important;min-height:134px!important;align-items:center!important}
-  #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card]>.cr-compact-icon {width:24px!important;height:36px!important;font-size:22px!important}
-  #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card]>.cr-compact-copy {display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;column-gap:8px;width:100%;min-width:0;min-height:36px}
-  #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .r-lab {display:contents!important}
-  #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .cr-routine-name {grid-column:1;grid-row:1;font-size:22px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--today-copy)}
-  #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .r-sub {grid-column:2;grid-row:1;margin:0!important;font-size:12px!important;line-height:1.35!important;white-space:nowrap}
-  #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .sf-routine-total {grid-column:3;grid-row:1;font-size:12px!important}
-  #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .r-btn {min-height:56px!important;font-size:14px!important}
+  #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] {grid-template-columns:24px minmax(0,1fr)!important;grid-template-rows:minmax(36px,1fr) 56px!important;gap:12px 8px!important;min-height:134px!important;align-items:center!important}
+  #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card]>.cr-compact-icon {width:24px!important;height:36px!important;font-size:22px!important}
+  #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card]>.cr-compact-copy {display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;column-gap:8px;width:100%;min-width:0;min-height:36px}
+  #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .r-lab {display:contents!important}
+  #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .cr-routine-name {grid-column:1;grid-row:1;font-size:22px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--today-copy)}
+  #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .r-sub {grid-column:2;grid-row:1;margin:0!important;font-size:12px!important;line-height:1.35!important;white-space:nowrap}
+  #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .sf-routine-total {grid-column:3;grid-row:1;font-size:12px!important}
+  #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .r-btn {min-height:56px!important;font-size:14px!important}
 }
 
 @media (min-width:880px) and (max-width:1199px) {
-  #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] {grid-template-columns:minmax(0,1fr)!important}
-  #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card]>.cr-compact-icon {display:none!important}
-  #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card]>.cr-compact-copy {column-gap:4px}
-  #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .cr-routine-name {font-size:clamp(17px,calc(1.8 * var(--app-vw, 1vw)),20px);letter-spacing:0}
-  #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .r-sub {font-size:10px!important}
-  #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .sf-routine-total {font-size:11px!important}
+  #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] {grid-template-columns:minmax(0,1fr)!important}
+  #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card]>.cr-compact-icon {display:none!important}
+  #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card]>.cr-compact-copy {column-gap:4px}
+  #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .cr-routine-name {font-size:clamp(17px,calc(1.8 * var(--app-vw, 1vw)),20px);letter-spacing:0}
+  #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .r-sub {font-size:10px!important}
+  #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .sf-routine-total {font-size:11px!important}
 }
 
 /* Center WORK geometry in the whole card, independent of its header/cash labels. */
 @media (min-width:880px) {
-  #scroll .today.sf-today-v27 .t-rout-body>.wg-card {position:relative;min-height:134px!important;align-self:stretch!important}
+  #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>.wg-card {position:relative;min-height:134px!important;align-self:stretch!important}
   #scroll .today.sf-today-v27 .wg-card .wg-daily {grid-column:1}
   #scroll .today.sf-today-v27 .wg-card .wg-weekly {grid-column:3}
-  #scroll .today.sf-today-v27 .t-rout-body>.wg-card .wg-figure {position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+  #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>.wg-card .wg-figure {position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
 }
 @media (min-width:880px) and (max-width:1199px) {
   #scroll .today.sf-today-v27 .wg-card .wg-daily>strong {font-size:24px}
@@ -3687,20 +3687,20 @@ shaah-section[name="ui-refinement"]{}
 
 /* Core metadata stays readable; icon order is LIGHT / PLAY / DONE. */
 #scroll .today.sf-today-v27 .wg-card .wg-points {font-size:14px;font-weight:600;color:var(--today-copy,var(--skin-copy,#e2e2e2))}
-#scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .r-sub,
-#scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .sf-routine-total {font-size:15px!important;font-weight:500;line-height:1.45!important;color:var(--today-copy)!important;opacity:.9}
-#scroll .today.sf-today-v27 .cr-compact-actions .r-btn {display:flex;align-items:center;justify-content:center}
-#scroll .today.sf-today-v27 .cr-compact-actions .cr-action-icon {width:24px;height:24px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .r-sub,
+#scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .sf-routine-total {font-size:15px!important;font-weight:500;line-height:1.45!important;color:var(--today-copy)!important;opacity:.9}
+#scroll .today:is(.sf-today-v27,.sf-today-routines) .cr-compact-actions .r-btn {display:flex;align-items:center;justify-content:center}
+#scroll .today:is(.sf-today-v27,.sf-today-routines) .cr-compact-actions .cr-action-icon {width:24px;height:24px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 @media (min-width:880px) and (max-width:1439px) {
-  #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] {grid-template-columns:minmax(0,1fr)!important}
-  #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card]>.cr-compact-icon {display:none!important}
-  #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .r-sub,
-  #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .sf-routine-total {font-size:14px!important}
+  #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] {grid-template-columns:minmax(0,1fr)!important}
+  #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card]>.cr-compact-icon {display:none!important}
+  #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .r-sub,
+  #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .sf-routine-total {font-size:14px!important}
 }
 @media (min-width:880px) and (max-width:1199px) {
-  #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card]>.cr-compact-copy {grid-template-columns:minmax(0,1fr) auto;row-gap:4px}
-  #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .sf-routine-total {grid-column:2;grid-row:1}
-  #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .r-sub {grid-column:1/-1;grid-row:2}
+  #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card]>.cr-compact-copy {grid-template-columns:minmax(0,1fr) auto;row-gap:4px}
+  #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .sf-routine-total {grid-column:2;grid-row:1}
+  #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .r-sub {grid-column:1/-1;grid-row:2}
 }
 
 /* ===== today-disclosure (antes assets/today-disclosure-20261027.css) ===== */
@@ -3718,9 +3718,9 @@ shaah-section[name="today-disclosure"]{}
  #scroll input,#scroll textarea,#scroll select{font-size:16px!important;line-height:1.5}
  #scroll .today.sf-today-v27 .sec{font-size:14px!important;letter-spacing:.06em!important}
  #scroll .today.sf-today-v27 .row span{font-size:16px!important}
- #scroll .today.sf-today-v27 .t-rout .r-lab{font-size:15px!important;line-height:1.4!important;overflow-wrap:anywhere}
- #scroll .today.sf-today-v27 .t-rout-body .r-sub,#scroll .today.sf-today-v27 .t-rout-body .r-step{font-size:14px!important}
- #scroll .today.sf-today-v27 .t-rout-body .r-btn{font-size:14px!important;min-height:40px!important;letter-spacing:.04em!important}
+ #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout .r-lab{font-size:15px!important;line-height:1.4!important;overflow-wrap:anywhere}
+ #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body .r-sub,#scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body .r-step{font-size:14px!important}
+ #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body .r-btn{font-size:14px!important;min-height:40px!important;letter-spacing:.04em!important}
  #scroll .today .t-score-hero{order:10!important}
  #scroll .today .t-rout{order:20!important}
  #scroll .today .t-lvl1{order:30!important}
@@ -3738,21 +3738,21 @@ shaah-section[name="today-desktop"]{}
 @media(min-width:880px){
  #scroll .today.sf-today-v27>.t-lvl:has(>.lvl-b.cl){height:auto!important;min-height:0!important;align-self:start!important;padding:12px 18px!important}
  #scroll .today.sf-today-v27>.t-lvl:has(>.lvl-b.cl)>.lvl-h{margin:0!important}
- #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine{grid-template-columns:48px minmax(0,1fr)!important;grid-template-rows:1fr auto!important;column-gap:12px!important;row-gap:20px!important;align-items:start!important;padding:22px!important}
- #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine>div:first-child{width:48px!important;height:48px!important;font-size:28px!important;border-radius:12px!important}
- #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine .r-lab{font-size:20px!important;line-height:1.35!important;letter-spacing:.025em!important;color:var(--today-copy)!important;align-items:baseline!important;gap:8px!important}
- #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine .sf-routine-total{font-size:14px!important;line-height:1.4!important;color:var(--today-muted)!important}
- #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine .r-sub{font-size:16px!important;line-height:1.5!important;margin-top:6px!important;color:var(--today-muted)!important}
- #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine .r-sub+div{gap:6px!important;margin-top:12px!important;font-size:14px!important;line-height:1.5!important}
- #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine .r-step{font-size:14px!important;line-height:1.5!important;padding:4px 8px!important;border-radius:7px!important}
- #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine>div:last-child{gap:8px!important;align-self:end!important}
- #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine .r-btn{flex:1 1 80px;font-size:15px!important;line-height:1.35!important;min-height:44px!important;padding:10px 12px!important;letter-spacing:.025em!important;white-space:nowrap}
+ #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine{grid-template-columns:48px minmax(0,1fr)!important;grid-template-rows:1fr auto!important;column-gap:12px!important;row-gap:20px!important;align-items:start!important;padding:22px!important}
+ #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine>div:first-child{width:48px!important;height:48px!important;font-size:28px!important;border-radius:12px!important}
+ #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine .r-lab{font-size:20px!important;line-height:1.35!important;letter-spacing:.025em!important;color:var(--today-copy)!important;align-items:baseline!important;gap:8px!important}
+ #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine .sf-routine-total{font-size:14px!important;line-height:1.4!important;color:var(--today-muted)!important}
+ #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine .r-sub{font-size:16px!important;line-height:1.5!important;margin-top:6px!important;color:var(--today-muted)!important}
+ #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine .r-sub+div{gap:6px!important;margin-top:12px!important;font-size:14px!important;line-height:1.5!important}
+ #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine .r-step{font-size:14px!important;line-height:1.5!important;padding:4px 8px!important;border-radius:7px!important}
+ #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine>div:last-child{gap:8px!important;align-self:end!important}
+ #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine .r-btn{flex:1 1 80px;font-size:15px!important;line-height:1.35!important;min-height:44px!important;padding:10px 12px!important;letter-spacing:.025em!important;white-space:nowrap}
 }
 @media(min-width:880px) and (max-width:1100px){
- #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine{grid-template-columns:38px minmax(0,1fr)!important;padding:16px!important;column-gap:10px!important;row-gap:14px!important}
- #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine>div:first-child{width:38px!important;height:38px!important;font-size:24px!important}
- #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine .r-lab{font-size:18px!important}
- #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine .r-btn{flex-basis:70px;padding:9px 8px!important}
+ #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine{grid-template-columns:38px minmax(0,1fr)!important;padding:16px!important;column-gap:10px!important;row-gap:14px!important}
+ #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine>div:first-child{width:38px!important;height:38px!important;font-size:24px!important}
+ #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine .r-lab{font-size:18px!important}
+ #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine .r-btn{flex-basis:70px;padding:9px 8px!important}
 }
 
 /* ===== today-type (antes assets/today-type-20261027.css) ===== */
@@ -3761,18 +3761,18 @@ shaah-section[name="today-type"]{}
 @media(min-width:880px){
  #scroll .today.sf-today-v27>.t-lvl2>.lvl-h>.lvl-toggle,
  #scroll .today.sf-today-v27>.t-lvl3>.lvl-h>.lvl-toggle{font-size:19px!important;line-height:1.4!important;letter-spacing:.1em!important}
- #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine .sf-routine-total{font-size:16px!important}
- #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine .r-sub{font-size:17px!important}
- #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine .r-sub+div,
- #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine .r-sub+div>span{font-size:16px!important}
- #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine .r-btn{font-size:16px!important}
+ #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine .sf-routine-total{font-size:16px!important}
+ #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine .r-sub{font-size:17px!important}
+ #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine .r-sub+div,
+ #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine .r-sub+div>span{font-size:16px!important}
+ #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine .r-btn{font-size:16px!important}
 }
 
 /* Today typography harmonization — 2026-10-29.
    Presentation only. Preserve intentional card-less Core Routines and layout.
    Scoped to current Today; historical editing and Social tab are excluded. */
-#scroll .today.sf-today-v27:not(.history-day-editor) > .t-rout > .sec,
-#scroll .today.sf-today-v27:not(.history-day-editor) > .t-rout > .t-rout-toggle,
+#scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) > .t-rout > .sec,
+#scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) > .t-rout > .t-rout-toggle,
 #scroll .today.sf-today-v27:not(.history-day-editor) > .t-lvl > .sec,
 #scroll .today.sf-today-v27:not(.history-day-editor) > .t-note > .sec,
 #scroll .today.sf-today-v27:not(.history-day-editor) .sf-compact-combo .sf-combo-heading {
@@ -3791,7 +3791,7 @@ shaah-section[name="today-type"]{}
   line-height:1.35!important;
 }
 #scroll .today.sf-today-v27:not(.history-day-editor) .t-lvl .lvl-n,
-#scroll .today.sf-today-v27:not(.history-day-editor) .t-rout .sf-routine-total {
+#scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-rout .sf-routine-total {
   font-family:'DM Sans',system-ui,sans-serif!important;
   font-size:13px!important;
   font-weight:400!important;
@@ -3799,7 +3799,7 @@ shaah-section[name="today-type"]{}
   font-variant-numeric:tabular-nums;
 }
 #scroll .today.sf-today-v27:not(.history-day-editor) .t-lvl .row span:not(.lvl-n),
-#scroll .today.sf-today-v27:not(.history-day-editor) .t-rout .r-lab {
+#scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-rout .r-lab {
   font-family:'DM Sans',system-ui,sans-serif!important;
   font-size:16px!important;
   letter-spacing:0!important;
@@ -3904,7 +3904,7 @@ shaah-section[name="today-mobile-order"]{}
   #scroll .today.sf-today-v27:not(.history-day-editor) > .t-reset {order:70 !important;}
 
   /* Equal-width Work/Production routine cards, with a measured gap. */
-  #scroll .today.sf-today-v27:not(.history-day-editor) .t-rout-body {
+  #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-rout-body {
     display:grid !important;
     grid-template-columns:minmax(0,1fr) !important;
     gap:10px !important;
@@ -3913,7 +3913,7 @@ shaah-section[name="today-mobile-order"]{}
     width:100% !important;
     min-width:0 !important;
   }
-  #scroll .today.sf-today-v27:not(.history-day-editor) .t-rout-body > .sf-core-routine {
+  #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-rout-body > .sf-core-routine {
     width:100% !important;
     max-width:none !important;
     min-width:0 !important;
@@ -3921,7 +3921,7 @@ shaah-section[name="today-mobile-order"]{}
     box-sizing:border-box !important;
     align-self:stretch !important;
   }
-  #scroll .today.sf-today-v27:not(.history-day-editor) .t-rout-body > .sf-core-routine .sf-core-actions {
+  #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-rout-body > .sf-core-routine .sf-core-actions {
     width:100%;
     min-width:0;
   }
@@ -3962,11 +3962,11 @@ shaah-section[name="today-mobile-density"]{}
     box-shadow:none !important;
     padding:0 !important;
   }
-  #scroll .today.sf-today-v27:not(.history-day-editor) > .t-rout.collapsed {
+  #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) > .t-rout.collapsed {
     margin:0 !important;
     min-height:0 !important;
   }
-  #scroll .today.sf-today-v27:not(.history-day-editor) > .t-rout.collapsed > .t-rout-toggle {
+  #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) > .t-rout.collapsed > .t-rout-toggle {
     margin:0 !important;
     padding-top:4px !important;
     padding-bottom:4px !important;
@@ -4016,19 +4016,19 @@ shaah-section[name="today-mobile-density"]{}
 /* Short iPhone viewports: keep the closed overview above the fixed dock.
    Only applies while all three disclosures are closed. */
 @media (max-width:879px) and (max-height:740px) {
-  #scroll .today.sf-today-v27:not(.history-day-editor):has(> .t-rout.collapsed):has(> .t-lvl2 > .lvl-b.cl):has(> .t-lvl3 > .lvl-b.cl):has(:is(.sf-compact-combo.is-collapsed,.t-social-independent.today-box-collapsed)) {
+  #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor):has(> .t-rout.collapsed):has(> .t-lvl2 > .lvl-b.cl):has(> .t-lvl3 > .lvl-b.cl):has(:is(.sf-compact-combo.is-collapsed,.t-social-independent.today-box-collapsed)) {
     row-gap:5px !important;
   }
-  #scroll .today.sf-today-v27:not(.history-day-editor):has(> .t-rout.collapsed):has(> .t-lvl2 > .lvl-b.cl):has(> .t-lvl3 > .lvl-b.cl):has(:is(.sf-compact-combo.is-collapsed,.t-social-independent.today-box-collapsed)) > .t-lvl,
-  #scroll .today.sf-today-v27:not(.history-day-editor):has(> .t-rout.collapsed):has(> .t-lvl2 > .lvl-b.cl):has(> .t-lvl3 > .lvl-b.cl):has(:is(.sf-compact-combo.is-collapsed,.t-social-independent.today-box-collapsed)) > .t-social-independent {
+  #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor):has(> .t-rout.collapsed):has(> .t-lvl2 > .lvl-b.cl):has(> .t-lvl3 > .lvl-b.cl):has(:is(.sf-compact-combo.is-collapsed,.t-social-independent.today-box-collapsed)) > .t-lvl,
+  #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor):has(> .t-rout.collapsed):has(> .t-lvl2 > .lvl-b.cl):has(> .t-lvl3 > .lvl-b.cl):has(:is(.sf-compact-combo.is-collapsed,.t-social-independent.today-box-collapsed)) > .t-social-independent {
     padding-top:3px !important;
     padding-bottom:3px !important;
   }
-  #scroll .today.sf-today-v27:not(.history-day-editor):has(> .t-rout.collapsed):has(> .t-lvl2 > .lvl-b.cl):has(> .t-lvl3 > .lvl-b.cl):has(:is(.sf-compact-combo.is-collapsed,.t-social-independent.today-box-collapsed)) > .t-note {
+  #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor):has(> .t-rout.collapsed):has(> .t-lvl2 > .lvl-b.cl):has(> .t-lvl3 > .lvl-b.cl):has(:is(.sf-compact-combo.is-collapsed,.t-social-independent.today-box-collapsed)) > .t-note {
     padding-top:7px !important;
     padding-bottom:7px !important;
   }
-  #scroll .today.sf-today-v27:not(.history-day-editor):has(> .t-rout.collapsed):has(> .t-lvl2 > .lvl-b.cl):has(> .t-lvl3 > .lvl-b.cl):has(:is(.sf-compact-combo.is-collapsed,.t-social-independent.today-box-collapsed)) > .t-note textarea {
+  #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor):has(> .t-rout.collapsed):has(> .t-lvl2 > .lvl-b.cl):has(> .t-lvl3 > .lvl-b.cl):has(:is(.sf-compact-combo.is-collapsed,.t-social-independent.today-box-collapsed)) > .t-note textarea {
     height:60px !important;
     min-height:60px !important;
     padding-top:6px !important;
@@ -4072,10 +4072,10 @@ shaah-section[name="today-mobile-disclosure"]{}
 /* Core routine disclosure must outrank the mobile grid display override.
    On migrated Today, Work and Production live in .t-rout, not .t-lvl1. */
 @media(max-width:879px){
-  #scroll .today.sf-today-v27:not(.history-day-editor) > .t-rout.collapsed{
+  #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) > .t-rout.collapsed{
     height:auto!important;min-height:0!important;align-self:start!important;
   }
-  #scroll .today.sf-today-v27:not(.history-day-editor) > .t-rout.collapsed > .t-rout-body{
+  #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) > .t-rout.collapsed > .t-rout-body{
     display:none!important;
   }
 }
@@ -4083,34 +4083,37 @@ shaah-section[name="today-mobile-disclosure"]{}
 /* ===== core-routines-compact (antes assets/core-routines-compact-20261028.css) ===== */
 shaah-section[name="core-routines-compact"]{}
 /* Shared Today routine geometry for every skin, including mobile disclosure. */
-#scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine.cr-compact-card{
+#scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine.cr-compact-card{
  display:grid!important;grid-template-columns:36px minmax(0,1fr)!important;
  grid-template-rows:1fr auto!important;gap:12px!important;align-items:start!important;
  align-content:stretch!important;padding:14px!important;margin:0!important;height:100%!important;min-width:0!important;
 }
-#scroll .today.sf-today-v27 .t-rout-body>div.cr-compact-card>.cr-compact-icon{
+#scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.cr-compact-card>.cr-compact-icon{
  width:36px!important;height:36px!important;display:flex;align-items:center;justify-content:center;
  font-size:23px!important;border-radius:9px!important;background:var(--today-card-bg)!important;
 }
-#scroll .today.sf-today-v27 .t-rout-body>div.cr-compact-card .r-lab{
+#scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.cr-compact-card .r-lab{
  display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 8px!important;
  font-size:18px!important;line-height:1.35!important;color:var(--today-copy)!important;overflow-wrap:anywhere;
 }
-#scroll .today.sf-today-v27 .t-rout-body>div.cr-compact-card .sf-routine-total{font-size:13px!important;white-space:nowrap;color:var(--today-muted)!important}
-#scroll .today.sf-today-v27 .t-rout-body>div.cr-compact-card .r-sub{font-size:14px!important;line-height:1.5!important;margin-top:4px!important;color:var(--today-muted)!important}
-#scroll .today.sf-today-v27 .t-rout-body>div.cr-compact-card>.cr-compact-actions{
+#scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.cr-compact-card .sf-routine-total{font-size:13px!important;white-space:nowrap;color:var(--today-muted)!important}
+#scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.cr-compact-card .r-sub{font-size:14px!important;line-height:1.5!important;margin-top:4px!important;color:var(--today-muted)!important}
+#scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.cr-compact-card>.cr-compact-actions{
  grid-column:1/-1;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));
  gap:6px!important;align-self:end!important;width:100%;min-width:0;
 }
-#scroll .today.sf-today-v27 .t-rout-body>div.cr-compact-card .r-btn{
+#scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.cr-compact-card .r-btn{
  min-width:0;min-height:44px!important;padding:8px 4px!important;border-radius:9px;
  font:600 12px/1.35 'DM Sans',sans-serif!important;letter-spacing:.025em!important;
  border:1px solid var(--today-card-border);background:transparent;color:var(--today-copy);cursor:pointer;
 }
-#scroll .today.sf-today-v27 .t-rout-body>div.cr-compact-card .r-btn[aria-pressed=true]{
+#scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.cr-compact-card .r-btn[aria-pressed=true]{
  border-color:currentColor!important;box-shadow:inset 0 -3px currentColor!important;
 }
-#scroll .today.sf-today-v27 .t-rout-body>div.cr-compact-card .r-btn:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.cr-compact-card .r-btn:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+/* Non-Core Today (new accounts): the routines box is narrower than Core's full row,
+   so its cards get at least 340px each instead of three thin columns. */
+@media(min-width:880px){#scroll .today.sf-today-routines .t-rout .t-rout-body{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))!important}}
 
 /* ===== social-capsules (antes assets/social-capsules-20261029.css) ===== */
 shaah-section[name="social-capsules"]{}
@@ -4138,7 +4141,7 @@ shaah-section[name="pro-mode"]{}
  html[data-layout="pro"] #app #scroll .today.sf-today-v27 .t-score-hero .t-ring,
  html[data-layout="pro"] #app #scroll .today.sf-today-v27 .t-score-hero .t-grade,
  html[data-layout="pro"] #app #scroll .today.sf-today-v27 .t-score-hero .today-log-start,
- html[data-layout="pro"] #app #scroll .today.sf-today-v27 .t-score-hero .cr-log-orb{width:100%!important;height:216px!important;min-width:0!important;max-width:none!important;margin:0!important;border:1px solid var(--pro-edge)!important;border-radius:14px!important;background:var(--pro-panel)!important;box-shadow:none!important;transform:none!important;zoom:1!important;align-self:stretch!important;box-sizing:border-box!important;position:relative!important}
+ html[data-layout="pro"] #app #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-score-hero .cr-log-orb{width:100%!important;height:216px!important;min-width:0!important;max-width:none!important;margin:0!important;border:1px solid var(--pro-edge)!important;border-radius:14px!important;background:var(--pro-panel)!important;box-shadow:none!important;transform:none!important;zoom:1!important;align-self:stretch!important;box-sizing:border-box!important;position:relative!important}
  html[data-layout="pro"] #app #scroll .today.sf-today-v27 .t-score-hero .t-ring{grid-column:1;grid-row:1;display:flex!important;align-items:center;justify-content:center;padding:8px!important;isolation:isolate}
  html[data-layout="pro"] #app #scroll .today.sf-today-v27 .t-ring::before{content:"";position:absolute;width:196px;height:196px;max-width:calc(100% - 16px);left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:var(--pro-ring-glow,radial-gradient(ellipse,color-mix(in srgb,currentColor 10%,transparent),transparent 72%));box-shadow:var(--pro-ring-shadow,0 0 24px color-mix(in srgb,currentColor 16%,transparent));pointer-events:none;z-index:-1}
  html[data-layout="pro"] #app #scroll .today.sf-today-v27 .t-ring>svg{width:196px!important;height:196px!important;max-width:100%;flex:none;filter:none!important}
@@ -4158,15 +4161,15 @@ shaah-section[name="pro-mode"]{}
  html[data-layout="pro"] #app #scroll .today.sf-today-v27 .t-score-hero .today-log-start::after{content:attr(data-log-label)!important;position:static!important;inset:auto!important;font:500 14px/1.4 var(--identity-font,'DM Sans',sans-serif)!important;letter-spacing:.08em;color:var(--pro-copy);width:auto!important;height:auto!important;background:none!important;border:0!important;transform:none!important}
  html[data-layout="pro"] #app #scroll .today.sf-today-v27 .today-log-start.live>span{color:rgba(var(--skin-rgb-f87171,248,113,113),1)!important;border-color:rgba(var(--skin-rgb-f87171,248,113,113),1);font-size:24px!important}
  html[data-layout="pro"] #app #scroll .today.sf-today-v27 .today-log-start.live>b{font:400 14px 'DM Mono',monospace;color:var(--pro-muted)}
- html[data-layout="pro"] #app #scroll .today.sf-today-v27 .t-score-hero .today-log-start.cr-log-has-orb{display:none!important}
- html[data-layout="pro"] #app #scroll .today.sf-today-v27 .t-score-hero .cr-log-orb{grid-column:3;grid-row:1;display:flex!important;align-items:center;justify-content:center;flex-direction:column;padding:20px!important}
- html[data-layout="pro"] #app #scroll .today.sf-today-v27 .cr-log-orb .cr-orb-button{width:112px;height:112px;margin:0;box-shadow:none}
- html[data-layout="pro"] #app #scroll .today.sf-today-v27 .cr-log-orb .cr-orb-label{position:static;max-width:100%;margin-top:10px;font-size:12px}
- html[data-layout="pro"] #app #scroll .today.sf-today-v27 .cr-log-orb .cr-orb-add{inset-inline-end:calc(50% - 76px);top:118px}
+ html[data-layout="pro"] #app #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-score-hero .today-log-start.cr-log-has-orb{display:none!important}
+ html[data-layout="pro"] #app #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-score-hero .cr-log-orb{grid-column:3;grid-row:1;display:flex!important;align-items:center;justify-content:center;flex-direction:column;padding:20px!important}
+ html[data-layout="pro"] #app #scroll .today:is(.sf-today-v27,.sf-today-routines) .cr-log-orb .cr-orb-button{width:112px;height:112px;margin:0;box-shadow:none}
+ html[data-layout="pro"] #app #scroll .today:is(.sf-today-v27,.sf-today-routines) .cr-log-orb .cr-orb-label{position:static;max-width:100%;margin-top:10px;font-size:12px}
+ html[data-layout="pro"] #app #scroll .today:is(.sf-today-v27,.sf-today-routines) .cr-log-orb .cr-orb-add{inset-inline-end:calc(50% - 76px);top:118px}
  html[data-layout="pro"] #app #scroll .today.sf-today-v27>.t-rout{background:transparent!important;border:0!important;padding:0!important;box-shadow:none!important}
- html[data-layout="pro"] #app #scroll .today.sf-today-v27>.t-rout>.sec{min-height:24px!important;margin:0 0 8px!important;font-size:12px!important;color:var(--pro-muted)!important;letter-spacing:.08em!important}
- html[data-layout="pro"] #app #scroll .today.sf-today-v27 .t-rout .t-rout-body{gap:16px!important}
- html[data-layout="pro"] #app #scroll .today.sf-today-v27 .t-rout-body>.sf-core-routine,
+ html[data-layout="pro"] #app #scroll .today:is(.sf-today-v27,.sf-today-routines)>.t-rout>.sec{min-height:24px!important;margin:0 0 8px!important;font-size:12px!important;color:var(--pro-muted)!important;letter-spacing:.08em!important}
+ html[data-layout="pro"] #app #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout .t-rout-body{gap:16px!important}
+ html[data-layout="pro"] #app #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>.sf-core-routine,
  html[data-layout="pro"] #app #scroll .today.sf-today-v27>.t-lvl,
  html[data-layout="pro"] #app #scroll .today.sf-today-v27>.t-note{background:var(--pro-panel)!important;border:1px solid var(--pro-edge)!important;border-radius:14px!important;padding:16px 18px!important;box-shadow:none!important}
  html[data-layout="pro"] #app #scroll .today.sf-today-v27>.t-lvl{height:auto!important;align-self:stretch!important;min-width:0}
@@ -4189,11 +4192,11 @@ shaah-section[name="pro-mode"]{}
  html[data-layout="pro"] #app #scroll .today.sf-today-v27 .t-note .notecard{border:1px solid var(--pro-edge);border-radius:10px;background:rgba(var(--skin-rgb-090b16,9,11,22),1)}
  html[data-layout="pro"] #app #scroll .today.sf-today-v27 .t-note textarea{min-height:60px!important;padding:12px 14px!important;font-size:15px!important}
  html[data-layout="pro"] #app #scroll .today.sf-today-v27 .t-note .notebar{display:none}
- html[data-layout="pro"] #app #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card]{padding:16px!important;min-height:140px!important}
- html[data-layout="pro"] #app #scroll .today.sf-today-v27 .cr-routine-name{font-size:18px!important;letter-spacing:0!important}
- html[data-layout="pro"] #app #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .r-sub,
- html[data-layout="pro"] #app #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .sf-routine-total{font-size:12px!important;color:var(--pro-muted)!important}
- html[data-layout="pro"] #app #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .r-btn{min-height:48px!important}
+ html[data-layout="pro"] #app #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card]{padding:16px!important;min-height:140px!important}
+ html[data-layout="pro"] #app #scroll .today:is(.sf-today-v27,.sf-today-routines) .cr-routine-name{font-size:18px!important;letter-spacing:0!important}
+ html[data-layout="pro"] #app #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .r-sub,
+ html[data-layout="pro"] #app #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .sf-routine-total{font-size:12px!important;color:var(--pro-muted)!important}
+ html[data-layout="pro"] #app #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .r-btn{min-height:48px!important}
  html[data-layout="pro"] #app #scroll .today.sf-today-v27 .wg-card{min-height:140px!important}
  html[data-layout="pro"] #app #scroll .today.sf-today-v27 .wg-head{font:500 16px/1.4 var(--identity-font,'DM Sans',sans-serif)!important}
  html[data-layout="pro"] #app #scroll .today.sf-today-v27 .wg-points{font-size:12px!important;color:var(--pro-muted)}
@@ -4240,7 +4243,7 @@ html[data-layout="pro"] #app #scroll .today:not(.history-day-editor) .sf-reveal 
  html[data-layout="pro"] #app #scroll .today.sf-today-v27 .sf-combo-heading strong,
  html[data-layout="pro"] #app #scroll .today.sf-today-v27 .today-box-collapsed>.today-box-disclosure,
  html[data-layout="pro"] #app #scroll .today.sf-today-v27 .wg-head,
- html[data-layout="pro"] #app #scroll .today.sf-today-v27 .cr-routine-name{font:600 16px/1.4 var(--identity-font,'DM Sans',sans-serif)!important;letter-spacing:.02em!important;text-transform:uppercase}
+ html[data-layout="pro"] #app #scroll .today:is(.sf-today-v27,.sf-today-routines) .cr-routine-name{font:600 16px/1.4 var(--identity-font,'DM Sans',sans-serif)!important;letter-spacing:.02em!important;text-transform:uppercase}
  html[data-layout="pro"] #app #scroll .today.sf-today-v27 .row>div:first-child>span,
  html[data-layout="pro"] #app #scroll .today.sf-today-v27 .sf-category-toggle>span:first-child{font:400 18px/1.4 var(--identity-font,'DM Sans',sans-serif)!important}
  html[data-layout="pro"] #app #scroll .today.sf-today-v27 .row>span,
@@ -4256,8 +4259,8 @@ html[data-layout="pro"] #app #scroll .today:not(.history-day-editor) .sf-reveal 
  html[data-layout="pro"] #app #scroll .today.sf-today-v27 .row>div:first-child{gap:8px!important}
  html[data-layout="pro"] #app #scroll .today.sf-today-v27 .row>div:first-child>div{width:22px!important;height:22px!important}
  html[data-layout="pro"] #app #scroll .today.sf-today-v27 .wg-points,
- html[data-layout="pro"] #app #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .r-sub,
- html[data-layout="pro"] #app #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .sf-routine-total{font:400 14px/1.4 var(--identity-font,'DM Sans',sans-serif)!important;font-variant-numeric:tabular-nums}
+ html[data-layout="pro"] #app #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .r-sub,
+ html[data-layout="pro"] #app #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .sf-routine-total{font:400 14px/1.4 var(--identity-font,'DM Sans',sans-serif)!important;font-variant-numeric:tabular-nums}
 }
 @media(min-width:1180px){
  html[data-layout="pro"]{--pro-sidebar:176px;--pro-note-top:426px}
@@ -4278,10 +4281,10 @@ html[data-layout="pro"] #app #scroll .today:not(.history-day-editor) .sf-reveal 
  html[data-layout="pro"] #app #scroll .today.sf-today-v27 .t-score-hero .t-ring,
  html[data-layout="pro"] #app #scroll .today.sf-today-v27 .t-score-hero .t-grade,
  html[data-layout="pro"] #app #scroll .today.sf-today-v27 .t-score-hero .today-log-start,
- html[data-layout="pro"] #app #scroll .today.sf-today-v27 .t-score-hero .cr-log-orb{height:100%!important;min-height:216px}
+ html[data-layout="pro"] #app #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-score-hero .cr-log-orb{height:100%!important;min-height:216px}
  html[data-layout="pro"] #app #scroll .today.sf-today-v27>.t-rout{display:flex!important;flex-direction:column!important;min-height:174px}
- html[data-layout="pro"] #app #scroll .today.sf-today-v27 .t-rout .t-rout-body{flex:1;min-height:140px}
- html[data-layout="pro"] #app #scroll .today.sf-today-v27>.t-rout.collapsed{min-height:0}
+ html[data-layout="pro"] #app #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout .t-rout-body{flex:1;min-height:140px}
+ html[data-layout="pro"] #app #scroll .today:is(.sf-today-v27,.sf-today-routines)>.t-rout.collapsed{min-height:0}
  html[data-layout="pro"] #app #scroll .today.sf-today-v27>.t-lvl{align-self:start!important;min-height:0;overflow:visible}
  html[data-layout="pro"] #app #scroll .today.sf-today-v27>.t-lvl:has(>.lvl-b.cl){align-self:start!important}
  html[data-layout="pro"] #app #scroll .today.sf-today-v27>.t-note{position:fixed!important;top:var(--pro-note-top)!important;bottom:178px!important;inset-inline-start:16px!important;width:calc(var(--pro-sidebar) - 32px)!important;max-width:none!important;height:auto!important;min-height:70px!important;margin:0!important;padding:10px 0 0!important;border:0!important;border-top:1px solid var(--pro-edge)!important;border-radius:0!important;background:transparent!important;display:flex;flex-direction:column;z-index:1000;grid-row:auto!important;grid-column:auto!important}
@@ -4292,9 +4295,9 @@ html[data-layout="pro"] #app #scroll .today:not(.history-day-editor) .sf-reveal 
  html[data-layout="pro"] #app #scroll .today.sf-today-v27>.t-reset::before{content:"";position:absolute;inset-inline-start:0;inset-inline-end:0;top:-12px;border-top:1px solid rgba(var(--skin-rgb-45405d,69,64,93),1)}
  html[data-layout="pro"] #app #scroll .today.sf-today-v27>.t-reset>.reset-day-trigger{width:100%;justify-content:flex-start;gap:10px;font-size:12px;letter-spacing:.04em;padding:8px}
  html[data-layout="pro"] #app #scroll .today.sf-today-v27 .reset-day-warning{width:176px}
- html[data-layout="pro"] #app #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card]>.cr-compact-copy{grid-template-columns:minmax(0,1fr) auto!important;row-gap:2px}
- html[data-layout="pro"] #app #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .sf-routine-total{grid-column:2;grid-row:1}
- html[data-layout="pro"] #app #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .r-sub{grid-column:1/-1;grid-row:2}
+ html[data-layout="pro"] #app #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card]>.cr-compact-copy{grid-template-columns:minmax(0,1fr) auto!important;row-gap:2px}
+ html[data-layout="pro"] #app #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .sf-routine-total{grid-column:2;grid-row:1}
+ html[data-layout="pro"] #app #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .r-sub{grid-column:1/-1;grid-row:2}
 }
 @media(min-width:1180px) and (max-height:760px){
  html[data-layout="pro"]{--pro-note-top:348px}
@@ -4318,7 +4321,7 @@ html[data-layout="pro"] #app #scroll .today.sf-today-v27 .sf-category-toggle>.co
  html[data-layout="pro"] #app:has(.today.sf-today-v27) #scroll #mode-status{top:20px;inset-inline-end:20px;bottom:auto;inset-inline-start:auto;width:max(120px,calc((calc(100 * var(--app-vw, 1vw)) - var(--pro-sidebar) - 72px)*.14));min-width:0;height:36px;padding:0 36px 0 12px;text-align:center;line-height:34px;border-color:var(--pro-edge);border-radius:12px;background:var(--pro-panel)}
  html[data-layout="pro"] #app:has(.today.sf-today-v27) #scroll #sync-status{top:20px;inset-inline-end:24px;bottom:auto;inset-inline-start:auto;width:30px;height:36px}
  html[data-layout="pro"] #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-score-hero .today-log-start,
- html[data-layout="pro"] #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-score-hero .cr-log-orb{height:calc(100% - 44px)!important;min-height:172px!important;align-self:end!important}
+ html[data-layout="pro"] #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-score-hero .cr-log-orb{height:calc(100% - 44px)!important;min-height:172px!important;align-self:end!important}
  /* Day Log box: no label, larger centred circle; X in the top-start corner, + in the opposite (bottom-end) corner. */
  html[data-layout="pro"] #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-score-hero .today-log-start{padding:12px!important;gap:10px!important}
  html[data-layout="pro"] #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-score-hero .today-log-start{position:relative}
@@ -4327,19 +4330,19 @@ html[data-layout="pro"] #app #scroll .today.sf-today-v27 .sf-category-toggle>.co
  html[data-layout="pro"] #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-score-hero .today-log-start::after,
  html[data-layout="pro"] #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-score-hero .today-log-start.live>b{position:absolute!important;top:calc(50% + 14px)!important;left:0!important;right:0!important;bottom:auto!important;text-align:center;font-size:11px!important;line-height:1.4!important}
  html[data-layout="pro"] #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-score-hero .today-log-start.live::after{display:none!important}
- html[data-layout="pro"] #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-score-hero .cr-log-orb{--orb:104px;padding:12px!important}
- html[data-layout="pro"] #app #scroll .today.sf-today-v27:not(.history-day-editor) .cr-log-orb .cr-orb-label{display:none}
- html[data-layout="pro"] #app #scroll .today.sf-today-v27:not(.history-day-editor) .cr-log-orb .cr-orb-button{width:var(--orb);height:var(--orb);gap:4px}
- html[data-layout="pro"] #app #scroll .today.sf-today-v27:not(.history-day-editor) .cr-log-orb .cr-orb-add{top:auto;right:auto;bottom:8px;inset-inline-end:8px;width:28px;height:28px;min-height:28px;font-size:20px}
- html[data-layout="pro"] #app #scroll .today.sf-today-v27:not(.history-day-editor) .cr-log-orb .cr-orb-add::before{inset:0}
- html[data-layout="pro"] #app #scroll .today.sf-today-v27:not(.history-day-editor) .cr-log-orb :is(.product-orb-close,.product-end-menu){top:8px;left:auto;inset-inline-start:8px;width:auto}
- html[data-layout="pro"] #app #scroll .today.sf-today-v27:not(.history-day-editor) .cr-log-orb .product-orb-close{width:28px;height:28px;min-height:28px;font-size:19px}
+ html[data-layout="pro"] #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-score-hero .cr-log-orb{--orb:104px;padding:12px!important}
+ html[data-layout="pro"] #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .cr-log-orb .cr-orb-label{display:none}
+ html[data-layout="pro"] #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .cr-log-orb .cr-orb-button{width:var(--orb);height:var(--orb);gap:4px}
+ html[data-layout="pro"] #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .cr-log-orb .cr-orb-add{top:auto;right:auto;bottom:8px;inset-inline-end:8px;width:28px;height:28px;min-height:28px;font-size:20px}
+ html[data-layout="pro"] #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .cr-log-orb .cr-orb-add::before{inset:0}
+ html[data-layout="pro"] #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .cr-log-orb :is(.product-orb-close,.product-end-menu){top:8px;left:auto;inset-inline-start:8px;width:auto}
+ html[data-layout="pro"] #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .cr-log-orb .product-orb-close{width:28px;height:28px;min-height:28px;font-size:19px}
  html[data-layout="pro"] #app #scroll .today.sf-today-v27:not(.history-day-editor)>.t-note{bottom:132px!important}
 }
 @media(min-width:1300px){
  html[data-layout="pro"] #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-score-hero .today-log-start>span{width:120px;height:120px;padding-bottom:20px}
  html[data-layout="pro"] #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-score-hero .today-log-start::after{top:calc(50% + 17px)!important;font-size:12px!important}
- html[data-layout="pro"] #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-score-hero .cr-log-orb{--orb:120px}
+ html[data-layout="pro"] #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-score-hero .cr-log-orb{--orb:120px}
 }
 
 /* Give every desktop sidebar tab the same card treatment. */
@@ -4439,9 +4442,9 @@ html[data-layout="pro"] .pro-week-comparison{display:block}
 
 /* Pro desktop: Core Routines heading matches Standard; Collapse/Expand as a pill button. */
 @media(min-width:880px){
- html[data-layout="pro"] #app #scroll .today.sf-today-v27>.t-rout>.sec{min-height:30px!important;margin:0 0 2px!important;font-size:16px!important;color:var(--pro-copy)!important;letter-spacing:.06em!important}
- html[data-layout="pro"] #app #scroll .today.sf-today-v27 .today-routines-label{font-size:18px!important;font-weight:600!important;color:var(--pro-copy)!important}
- html[data-layout="pro"] #app #scroll .today.sf-today-v27 .today-routines-label .sf-core-total{font-size:14px!important;color:rgba(var(--skin-rgb-7e7e97,126,126,151),1)!important}
+ html[data-layout="pro"] #app #scroll .today:is(.sf-today-v27,.sf-today-routines)>.t-rout>.sec{min-height:30px!important;margin:0 0 2px!important;font-size:16px!important;color:var(--pro-copy)!important;letter-spacing:.06em!important}
+ html[data-layout="pro"] #app #scroll .today:is(.sf-today-v27,.sf-today-routines) .today-routines-label{font-size:18px!important;font-weight:600!important;color:var(--pro-copy)!important}
+ html[data-layout="pro"] #app #scroll .today:is(.sf-today-v27,.sf-today-routines) .today-routines-label .sf-core-total{font-size:14px!important;color:rgba(var(--skin-rgb-7e7e97,126,126,151),1)!important}
  html[data-layout="pro"] #app #scroll .today.sf-today-v27 .today-sections-toggle{font-size:14px!important;color:var(--pro-copy)!important;border-color:color-mix(in srgb,var(--pro-accent) 45%,transparent)!important;background:color-mix(in srgb,var(--pro-accent) 8%,transparent)!important}
  html[data-layout="pro"] #app #scroll .today.sf-today-v27 .today-sections-toggle:hover{background:color-mix(in srgb,var(--pro-accent) 18%,transparent)!important;border-color:var(--pro-accent)!important}
 }
@@ -4466,8 +4469,8 @@ html[data-layout="pro"] .pro-week-comparison{display:block}
 
 /* Pro desktop Today: text that was white uses the same title colour as Standard (titles included). */
 @media(min-width:880px){
- html[data-layout="pro"] body #app #scroll .today.sf-today-v27:not(.history-day-editor) :is(.today-routines-label,.today-routines-label>span:not(.sf-core-total),.today-sections-toggle,.t-lvl>.sec,.t-lvl>.sec strong,.lvl-toggle,.sf-combo-heading>strong,.wg-daily strong,.wg-weekly strong,.cr-routine-name,.r-sub,.row,.row>*,.row>*>span:not([class]),.sf-category-toggle,.pro-today-edit,.pro-today-grid h3,.pro-today-grid section>button){color:rgba(var(--skin-rgb-a0a0b6,160,160,182),1)!important}
- html[data-layout="pro"] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] :is(.r-sub,.cr-routine-name){color:rgba(var(--skin-rgb-a0a0b6,160,160,182),1)!important}
+ html[data-layout="pro"] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) :is(.today-routines-label,.today-routines-label>span:not(.sf-core-total),.today-sections-toggle,.t-lvl>.sec,.t-lvl>.sec strong,.lvl-toggle,.sf-combo-heading>strong,.wg-daily strong,.wg-weekly strong,.cr-routine-name,.r-sub,.row,.row>*,.row>*>span:not([class]),.sf-category-toggle,.pro-today-edit,.pro-today-grid h3,.pro-today-grid section>button){color:rgba(var(--skin-rgb-a0a0b6,160,160,182),1)!important}
+ html[data-layout="pro"] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] :is(.r-sub,.cr-routine-name){color:rgba(var(--skin-rgb-a0a0b6,160,160,182),1)!important}
 }
 
 /* ===== display-adaptation (antes assets/display-adaptation.css) ===== */
@@ -4604,7 +4607,7 @@ html[data-skin="minimal"] {
 @media(max-width:600px){.skin-options{grid-template-columns:1fr}}
 
 /* Include new shared components which previously kept hard-coded violet. */
-html:is([data-skin="matrix"],[data-skin="minimal"],[data-skin="apple"]) .today.sf-today-v27 {
+html:is([data-skin="matrix"],[data-skin="minimal"],[data-skin="apple"]) .today.sf-today-v27 , html:is([data-skin="matrix"],[data-skin="minimal"],[data-skin="apple"]) .today.sf-today-routines>.t-rout{
   --today-card-bg:var(--skin-panel);--today-card-border:var(--skin-edge);
   --today-title:var(--skin-muted);--today-copy:var(--skin-copy);
   --today-muted:var(--skin-muted);--today-accent:var(--identity-accent);
@@ -4766,7 +4769,7 @@ html[data-skin="apple"] :is(.today-disclosure-box,.t-lvl,.t-note) {border-color:
 html[data-skin="apple"] :is(.t-ring,.t-ring *,.t-score-hero svg *) {filter:none!important}
 html[data-skin="apple"] .nav-label {display:inline-block;text-transform:lowercase;letter-spacing:.01em}
 html[data-skin="apple"] .nav-label::first-letter {text-transform:uppercase}
-html[data-skin="apple"] .today.sf-today-v27 {--today-card-border:transparent;--today-card-bg:#1c1c1e}
+html[data-skin="apple"] .today.sf-today-v27 , html[data-skin="apple"] .today.sf-today-routines>.t-rout{--today-card-border:transparent;--today-card-bg:#1c1c1e}
 html[data-skin="apple"] #scroll :is(.stats-metric-card,.stats-details,.stats-weekday,.stats-card) {border-color:transparent!important;background:#1c1c1e!important;border-radius:14px!important}
 
 /* Apple: done = purple check, and the row recedes (struck through, translucent)
@@ -4799,7 +4802,7 @@ html[data-skin="apple"] .nav-btn.active {color:#8b6cff}
 html[data-skin="apple"][data-layout="pro"] {--pro-panel:#1c1c1e;--pro-edge:#1c1c1e;--pro-accent:#8b6cff;--pro-copy:#ffffff;--pro-muted:#aeaeb2}
 html[data-skin="apple"][data-layout="pro"] body {background:#000000}
 html[data-skin="apple"][data-layout="pro"] #nav {background:#1c1c1e;border-inline-end-color:#2c2c2e}
-html[data-skin="apple"][data-layout="pro"] #app #scroll .today.sf-today-v27:not(.history-day-editor) {--today-card-bg:#1c1c1e;--today-card-border:transparent}
+html[data-skin="apple"][data-layout="pro"] #app #scroll .today.sf-today-v27:not(.history-day-editor) , html[data-skin="apple"][data-layout="pro"] #app #scroll .today.sf-today-routines:not(.history-day-editor)>.t-rout{--today-card-bg:#1c1c1e;--today-card-border:transparent}
 html[data-skin="apple"][data-layout="pro"] #app #scroll .today.sf-today-v27>.t-note {border-color:transparent!important}
 html[data-skin="apple"][data-layout="pro"] #nav .nav-btn.active {background:rgba(255,255,255,.08);border-color:transparent!important;border-inline-start:2px solid #8b6cff!important;color:#ffffff}
 html[data-skin="apple"][data-layout="pro"] #app #scroll .today.sf-today-v27 .row.on {background:transparent}
@@ -4855,7 +4858,7 @@ html[data-appearance-preview] #scroll{padding-bottom:180px}
   html[data-layout="standard"] #app #scroll:has(>.today.sf-today-v27:not(.history-day-editor)) #desktop-status-controls>:is(#desktop-work-status,#layout-quick-toggle){height:32px}
   html[data-layout="standard"] #app #scroll:has(>.today.sf-today-v27:not(.history-day-editor)) #layout-quick-toggle{border-inline-start-color:rgba(var(--skin-rgb-1e1e2e,30,30,46),1)}
   html[data-layout="standard"]:root body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-score-hero{--log-d:151px}
-  html[data-layout="standard"]:root body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-score-hero :is(.today-log-start,.cr-log-orb){margin:0 36px!important;align-self:center!important}
+  html[data-layout="standard"]:root body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-score-hero :is(.today-log-start,.cr-log-orb){margin:0 36px!important;align-self:center!important}
   /* Score ring mirrors the Log circle: its centre sits as far from the Next Level card as the Log's centre does
      (margin to where the Log's centre would be, then shift by half its own width — the ring is larger than the Log). */
   html[data-layout="standard"]:root body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-score-hero{--log-gap:36px}
@@ -4863,19 +4866,19 @@ html[data-appearance-preview] #scroll{padding-bottom:180px}
   html[data-layout="standard"]:root body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-score-hero .today-log-start{width:var(--log-d)!important;min-width:var(--log-d)!important;height:var(--log-d)!important;min-height:var(--log-d)!important}
   html[data-layout="standard"]:root body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-score-hero .today-log-start>span{font-size:calc(var(--log-d)*.3)!important}
   /* Active routine: same rules as the Pro Day Log box — no label, X top-start, + in the opposite corner. */
-  html[data-layout="standard"]:root body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-score-hero .cr-log-orb{--orb:var(--log-d)!important;width:var(--log-d)!important;height:var(--log-d)!important}
-  html[data-layout="standard"]:root body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-score-hero .cr-log-orb .cr-orb-button{width:var(--log-d)!important;height:var(--log-d)!important;gap:3px}
-  html[data-layout="standard"]:root body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-score-hero .cr-log-orb .cr-orb-icon{font-size:calc(var(--log-d)*.15)!important}
-  html[data-layout="standard"]:root body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-score-hero .cr-log-orb .cr-orb-button b{font-size:calc(var(--log-d)*.2)!important;letter-spacing:-.6px}
-  html[data-layout="standard"]:root body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-score-hero .cr-log-orb .cr-orb-step{font-size:calc(var(--log-d)*.075)!important}
-  html[data-layout="standard"] #app #scroll .today.sf-today-v27:not(.history-day-editor) .cr-log-orb .cr-orb-label{display:none}
-  html[data-layout="standard"] #app #scroll .today.sf-today-v27:not(.history-day-editor) .cr-log-orb :is(.product-orb-close,.product-end-menu){top:-6px;left:auto;inset-inline-start:-6px}
-  html[data-layout="standard"] #app #scroll .today.sf-today-v27:not(.history-day-editor) .cr-log-orb .cr-orb-add{top:auto;right:auto;bottom:-6px;inset-inline-end:-6px}
+  html[data-layout="standard"]:root body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-score-hero .cr-log-orb{--orb:var(--log-d)!important;width:var(--log-d)!important;height:var(--log-d)!important}
+  html[data-layout="standard"]:root body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-score-hero .cr-log-orb .cr-orb-button{width:var(--log-d)!important;height:var(--log-d)!important;gap:3px}
+  html[data-layout="standard"]:root body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-score-hero .cr-log-orb .cr-orb-icon{font-size:calc(var(--log-d)*.15)!important}
+  html[data-layout="standard"]:root body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-score-hero .cr-log-orb .cr-orb-button b{font-size:calc(var(--log-d)*.2)!important;letter-spacing:-.6px}
+  html[data-layout="standard"]:root body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-score-hero .cr-log-orb .cr-orb-step{font-size:calc(var(--log-d)*.075)!important}
+  html[data-layout="standard"] #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .cr-log-orb .cr-orb-label{display:none}
+  html[data-layout="standard"] #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .cr-log-orb :is(.product-orb-close,.product-end-menu){top:-6px;left:auto;inset-inline-start:-6px}
+  html[data-layout="standard"] #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .cr-log-orb .cr-orb-add{top:auto;right:auto;bottom:-6px;inset-inline-end:-6px}
 }
 /* Narrow desktop (app.css: ring 160px, Next Level 500px) — smaller Log and tighter margins so it fits. */
 @media(min-width:880px) and (max-width:1250px){
   html[data-layout="standard"]:root body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-score-hero{--log-d:131px}
-  html[data-layout="standard"]:root body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-score-hero :is(.today-log-start,.cr-log-orb){margin:0 16px!important}
+  html[data-layout="standard"]:root body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-score-hero :is(.today-log-start,.cr-log-orb){margin:0 16px!important}
   html[data-layout="standard"]:root body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-score-hero{--log-gap:16px}
 }
 /* today-fit tiers (html[data-today-fit], set from the effective viewport) shrink the ring to 116px / 92px; the Log follows at the same ratio. */
@@ -4926,13 +4929,13 @@ shaah-section[name="today-fit"]{}
  /* ---------- Hero: ring · next level · log ---------- */
  html[data-today-fit~="compact"][data-layout="pro"] body #app #scroll .today.sf-today-v27:not(.history-day-editor){grid-template-rows:auto auto auto!important}
  html[data-today-hero~="compact"][data-layout="pro"] body #app #scroll .today.sf-today-v27:not(.history-day-editor)>.t-score-hero{grid-template-rows:136px!important;min-height:136px!important;gap:12px!important}
- html[data-today-hero~="compact"][data-layout="pro"] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-score-hero :is(.t-ring,.t-grade,.today-log-start,.cr-log-orb){height:136px!important;min-height:0!important}
- html[data-today-hero~="compact"][data-layout="pro"] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-score-hero :is(.today-log-start,.cr-log-orb){height:96px!important;padding:8px!important;gap:6px!important}
- html[data-today-hero~="compact"][data-layout="pro"] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-score-hero .cr-log-orb{--orb:76px!important}
- html[data-today-hero~="compact"][data-layout="pro"] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-score-hero .cr-log-orb .cr-orb-button{width:76px!important;height:76px!important;flex:none!important;gap:1px!important;padding:6px!important}
- html[data-today-hero~="compact"][data-layout="pro"] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-score-hero .cr-log-orb .cr-orb-icon{font-size:15px!important}
- html[data-today-hero~="compact"][data-layout="pro"] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-score-hero .cr-log-orb .cr-orb-button b{font-size:17px!important;letter-spacing:-.5px!important}
- html[data-today-hero~="compact"][data-layout="pro"] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-score-hero .cr-log-orb .cr-orb-step{font-size:8px!important}
+ html[data-today-hero~="compact"][data-layout="pro"] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-score-hero :is(.t-ring,.t-grade,.today-log-start,.cr-log-orb){height:136px!important;min-height:0!important}
+ html[data-today-hero~="compact"][data-layout="pro"] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-score-hero :is(.today-log-start,.cr-log-orb){height:96px!important;padding:8px!important;gap:6px!important}
+ html[data-today-hero~="compact"][data-layout="pro"] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-score-hero .cr-log-orb{--orb:76px!important}
+ html[data-today-hero~="compact"][data-layout="pro"] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-score-hero .cr-log-orb .cr-orb-button{width:76px!important;height:76px!important;flex:none!important;gap:1px!important;padding:6px!important}
+ html[data-today-hero~="compact"][data-layout="pro"] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-score-hero .cr-log-orb .cr-orb-icon{font-size:15px!important}
+ html[data-today-hero~="compact"][data-layout="pro"] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-score-hero .cr-log-orb .cr-orb-button b{font-size:17px!important;letter-spacing:-.5px!important}
+ html[data-today-hero~="compact"][data-layout="pro"] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-score-hero .cr-log-orb .cr-orb-step{font-size:8px!important}
  html[data-today-hero~="compact"][data-layout="pro"] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-score-hero .today-log-start>span{width:76px!important;height:76px!important}
  html[data-today-hero~="compact"][data-layout="pro"] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-ring>svg{width:120px!important;height:120px!important}
  html[data-today-hero~="compact"][data-layout="pro"] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-ring::before{width:120px!important;height:120px!important}
@@ -4956,10 +4959,10 @@ shaah-section[name="today-fit"]{}
 
  /* ---------- Core routines ---------- */
  html[data-today-fit~="compact"][data-layout] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-rout{row-gap:6px!important;gap:6px!important}
- html[data-today-fit~="compact"][data-layout] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-rout-toggle{margin-bottom:8px!important;min-height:0!important;height:34px!important}
- html[data-today-fit~="compact"][data-layout] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-rout-body>.sf-core-routine{padding:12px 16px!important;min-height:0!important;height:auto!important;gap:8px!important}
- html[data-today-fit~="compact"][data-layout] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card]{min-height:0!important;grid-template-rows:auto 44px!important;row-gap:10px!important}
- html[data-today-fit~="compact"][data-layout] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-rout-body .wg-row{min-height:0!important;height:auto!important}
+ html[data-today-fit~="compact"][data-layout] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-rout-toggle{margin-bottom:8px!important;min-height:0!important;height:34px!important}
+ html[data-today-fit~="compact"][data-layout] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-rout-body>.sf-core-routine{padding:12px 16px!important;min-height:0!important;height:auto!important;gap:8px!important}
+ html[data-today-fit~="compact"][data-layout] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card]{min-height:0!important;grid-template-rows:auto 44px!important;row-gap:10px!important}
+ html[data-today-fit~="compact"][data-layout] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-rout-body .wg-row{min-height:0!important;height:auto!important}
 
  /* ---------- LVL 2 / LVL 3 / Social combo ---------- */
  html[data-today-fit~="compact"][data-layout] body #app #scroll .today.sf-today-v27:not(.history-day-editor)>.t-lvl{padding:10px 14px!important}
@@ -4982,15 +4985,15 @@ shaah-section[name="today-fit"]{}
  html[data-today-fit~="tight"][data-layout] body #app #scroll .today.sf-today-v27:not(.history-day-editor){row-gap:6px!important}
  html[data-today-fit~="tight"][data-layout="pro"] body #app #scroll .today.sf-today-v27:not(.history-day-editor){grid-template-rows:auto auto auto!important;padding-top:6px!important}
  html[data-today-hero~="tight"][data-layout="pro"] body #app #scroll .today.sf-today-v27:not(.history-day-editor)>.t-score-hero{grid-template-rows:104px!important;min-height:104px!important}
- html[data-today-hero~="tight"][data-layout="pro"] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-score-hero :is(.t-ring,.t-grade,.today-log-start,.cr-log-orb){height:104px!important}
- html[data-today-hero~="tight"][data-layout="pro"] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-score-hero :is(.today-log-start,.cr-log-orb){height:64px!important;padding:4px!important}
+ html[data-today-hero~="tight"][data-layout="pro"] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-score-hero :is(.t-ring,.t-grade,.today-log-start,.cr-log-orb){height:104px!important}
+ html[data-today-hero~="tight"][data-layout="pro"] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-score-hero :is(.today-log-start,.cr-log-orb){height:64px!important;padding:4px!important}
  html[data-today-hero~="tight"][data-layout="pro"] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-score-hero .today-log-start>span{width:54px!important;height:54px!important;padding-bottom:12px!important}
  html[data-today-hero~="tight"][data-layout="pro"] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-score-hero .today-log-start::after{top:calc(50% + 8px)!important;font-size:9px!important}
- html[data-today-hero~="tight"][data-layout="pro"] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-score-hero .cr-log-orb{--orb:56px!important}
- html[data-today-hero~="tight"][data-layout="pro"] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-score-hero .cr-log-orb .cr-orb-button{width:56px!important;height:56px!important;padding:3px!important}
- html[data-today-hero~="tight"][data-layout="pro"] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-score-hero .cr-log-orb :is(.cr-orb-icon,.cr-orb-step){display:none!important}
- html[data-today-hero~="tight"][data-layout="pro"] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-score-hero .cr-log-orb .cr-orb-button b{font-size:14px!important}
- html[data-today-hero~="tight"][data-layout="pro"] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-score-hero .cr-log-orb :is(.cr-orb-add,.product-orb-close){width:22px!important;height:22px!important;min-height:22px!important;font-size:15px!important}
+ html[data-today-hero~="tight"][data-layout="pro"] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-score-hero .cr-log-orb{--orb:56px!important}
+ html[data-today-hero~="tight"][data-layout="pro"] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-score-hero .cr-log-orb .cr-orb-button{width:56px!important;height:56px!important;padding:3px!important}
+ html[data-today-hero~="tight"][data-layout="pro"] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-score-hero .cr-log-orb :is(.cr-orb-icon,.cr-orb-step){display:none!important}
+ html[data-today-hero~="tight"][data-layout="pro"] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-score-hero .cr-log-orb .cr-orb-button b{font-size:14px!important}
+ html[data-today-hero~="tight"][data-layout="pro"] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-score-hero .cr-log-orb :is(.cr-orb-add,.product-orb-close){width:22px!important;height:22px!important;min-height:22px!important;font-size:15px!important}
  html[data-today-hero~="tight"][data-layout="pro"] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-ring>svg,
  html[data-today-hero~="tight"][data-layout="pro"] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-ring::before{width:92px!important;height:92px!important}
  html[data-today-hero~="tight"][data-layout] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-ring>div>div:first-child{font-size:30px!important}
@@ -5006,10 +5009,10 @@ shaah-section[name="today-fit"]{}
  html[data-today-hero~="tight"][data-layout="standard"] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-score-hero .t-grade.t-levelstatus{min-height:0!important;height:92px!important;justify-content:space-between!important}
 
  html[data-today-fit~="tight"][data-layout] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-rout{row-gap:4px!important;gap:4px!important}
- html[data-today-fit~="tight"][data-layout] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-rout-toggle{margin-bottom:6px!important;height:28px!important}
+ html[data-today-fit~="tight"][data-layout] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-rout-toggle{margin-bottom:6px!important;height:28px!important}
  html[data-today-fit~="tight"][data-layout] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .today-sections-toggle{min-height:26px!important}
- html[data-today-fit~="tight"][data-layout] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-rout-body>.sf-core-routine{padding:6px 14px!important}
- html[data-today-fit~="tight"][data-layout] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card]{row-gap:6px!important}
+ html[data-today-fit~="tight"][data-layout] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-rout-body>.sf-core-routine{padding:6px 14px!important}
+ html[data-today-fit~="tight"][data-layout] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card]{row-gap:6px!important}
  html[data-today-fit~="tight"][data-layout] body #app #scroll .today.sf-today-v27:not(.history-day-editor)>.t-lvl{padding:6px 12px!important}
  html[data-today-fit~="tight"][data-layout] body #app #scroll .today.sf-today-v27:not(.history-day-editor)>.t-lvl .lvl-h{padding-bottom:2px!important}
  html[data-today-fit~="tight"][data-layout] body #app #scroll .today.sf-today-v27:not(.history-day-editor)>.t-lvl .lvl-b>.row,
@@ -5032,10 +5035,10 @@ html[data-today-fit][data-layout="pro"] body #app #scroll .today.sf-today-v27:no
  html[data-today-fit~="mild"][data-layout] body #app #scroll .today.sf-today-v27:not(.history-day-editor){row-gap:12px!important;column-gap:14px!important}
  html[data-today-fit~="mild"][data-layout="pro"] body #app #scroll .today.sf-today-v27:not(.history-day-editor){grid-template-rows:auto auto auto!important}
  html[data-today-hero~="mild"][data-layout="pro"] body #app #scroll .today.sf-today-v27:not(.history-day-editor)>.t-score-hero{grid-template-rows:176px!important;min-height:176px!important;gap:14px!important}
- html[data-today-hero~="mild"][data-layout="pro"] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-score-hero :is(.t-ring,.t-grade,.today-log-start,.cr-log-orb){height:176px!important;min-height:0!important}
- html[data-today-hero~="mild"][data-layout="pro"] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-score-hero :is(.today-log-start,.cr-log-orb){height:132px!important}
- html[data-today-hero~="mild"][data-layout="pro"] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-score-hero .cr-log-orb{--orb:96px!important}
- html[data-today-hero~="mild"][data-layout="pro"] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-score-hero .cr-log-orb .cr-orb-button{width:96px!important;height:96px!important;flex:none!important}
+ html[data-today-hero~="mild"][data-layout="pro"] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-score-hero :is(.t-ring,.t-grade,.today-log-start,.cr-log-orb){height:176px!important;min-height:0!important}
+ html[data-today-hero~="mild"][data-layout="pro"] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-score-hero :is(.today-log-start,.cr-log-orb){height:132px!important}
+ html[data-today-hero~="mild"][data-layout="pro"] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-score-hero .cr-log-orb{--orb:96px!important}
+ html[data-today-hero~="mild"][data-layout="pro"] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-score-hero .cr-log-orb .cr-orb-button{width:96px!important;height:96px!important;flex:none!important}
  html[data-today-hero~="mild"][data-layout="pro"] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-score-hero .today-log-start>span{width:96px!important;height:96px!important}
  html[data-today-hero~="mild"][data-layout="pro"] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-ring>svg,
  html[data-today-hero~="mild"][data-layout="pro"] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-ring::before{width:156px!important;height:156px!important}
@@ -5050,9 +5053,9 @@ html[data-today-fit][data-layout="pro"] body #app #scroll .today.sf-today-v27:no
  html[data-today-hero~="mild"][data-layout="standard"] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-score-hero .t-grade.t-levelstatus{padding:14px 20px!important;height:auto!important;min-height:0!important}
 
  html[data-today-fit~="mild"][data-layout] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-rout{row-gap:8px!important;gap:8px!important}
- html[data-today-fit~="mild"][data-layout] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-rout-toggle{margin-bottom:6px!important}
- html[data-today-fit~="mild"][data-layout] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-rout-body>.sf-core-routine{padding:14px 18px!important;min-height:0!important;height:auto!important}
- html[data-today-fit~="mild"][data-layout] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card]{min-height:0!important;row-gap:12px!important}
+ html[data-today-fit~="mild"][data-layout] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-rout-toggle{margin-bottom:6px!important}
+ html[data-today-fit~="mild"][data-layout] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-rout-body>.sf-core-routine{padding:14px 18px!important;min-height:0!important;height:auto!important}
+ html[data-today-fit~="mild"][data-layout] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card]{min-height:0!important;row-gap:12px!important}
  html[data-today-fit~="mild"][data-layout] body #app #scroll .today.sf-today-v27:not(.history-day-editor)>.t-lvl{padding:12px 16px!important}
  html[data-today-fit~="mild"][data-layout] body #app #scroll .today.sf-today-v27:not(.history-day-editor)>.t-lvl .lvl-b>.row,
  html[data-today-fit~="mild"][data-layout] body #app #scroll .today.sf-today-v27:not(.history-day-editor)>.t-lvl .combo-category-row{min-height:40px!important;height:40px!important;margin-top:0!important;margin-bottom:0!important}
@@ -5064,9 +5067,9 @@ html[data-today-fit~="mild"]{--today-gap-base:12px}
 html[data-today-fit~="compact"]{--today-gap-base:10px}
 html[data-today-fit~="tight"]{--today-gap-base:6px}
  html[data-today-fit][data-layout] body #app #scroll .today.sf-today-v27:not(.history-day-editor){row-gap:calc(var(--today-gap-base,16px) + var(--today-fit-gap,0px))!important}
- html[data-today-fit][data-layout] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-rout-body{margin-top:var(--today-fit-gap,0px)!important}
+ html[data-today-fit][data-layout] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-rout-body{margin-top:var(--today-fit-gap,0px)!important}
  html[data-today-fit][data-layout="standard"] body #app #scroll .today.sf-today-v27:not(.history-day-editor)>.t-score-hero{margin-top:var(--today-fit-gap,0px)!important}
- html[data-today-fit][data-layout="standard"] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-rout-body{column-gap:calc(var(--today-std-gap,16px) + var(--today-fit-gap,0px))!important}
+ html[data-today-fit][data-layout="standard"] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-rout-body{column-gap:calc(var(--today-std-gap,16px) + var(--today-fit-gap,0px))!important}
 
 /* Social Combo / Day Note: arrow before the title (like LVL 2/3) and the whole heading row toggles (2026-11-12). */
 #app #scroll .today.sf-today-v27:not(.history-day-editor)>[data-today-box]:is([data-today-box="social"],[data-today-box="note"]):not(.today-box-collapsed)>.today-box-disclosure{position:absolute!important;width:1px!important;height:1px!important;min-width:0!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}
@@ -5095,22 +5098,22 @@ html[data-today-fit~="tight"]{--today-std-gap:6px}
 /* ---------- Routine card buttons: shorter, bigger icon, anchored to the bottom (2026-11-12) ----------
    The actions row keeps the card's previous height; the buttons shrink and sit at the bottom,
    so the freed space goes between the title and the buttons. */
-html[data-layout] body #app #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card]>.cr-compact-actions{
+html[data-layout] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card]>.cr-compact-actions{
  align-self:stretch!important;align-items:end!important;align-content:end!important;min-height:44px}
-html[data-layout="pro"] body #app #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card]>.cr-compact-actions{min-height:48px}
-html[data-layout] body #app #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .cr-compact-actions .r-btn{
+html[data-layout="pro"] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card]>.cr-compact-actions{min-height:48px}
+html[data-layout] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .cr-compact-actions .r-btn{
  min-height:0!important;height:42px!important;padding:0 4px!important;display:flex!important;align-items:center!important;justify-content:center!important}
-html[data-layout] body #app #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .cr-compact-actions .cr-action-icon{
+html[data-layout] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .cr-compact-actions .cr-action-icon{
  width:28px!important;height:28px!important}
 
 /* Routine card: "N steps · M min" always sits under the title, never beside it (2026-11-12). */
 @media (min-width:880px){
- html[data-layout] body #app #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card]>.cr-compact-copy{grid-template-columns:minmax(0,1fr) auto!important;row-gap:4px!important;align-self:start!important}
- html[data-layout] body #app #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .sf-routine-total{grid-column:2!important;grid-row:1!important}
- html[data-layout] body #app #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .r-sub{grid-column:1/-1!important;grid-row:2!important}
+ html[data-layout] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card]>.cr-compact-copy{grid-template-columns:minmax(0,1fr) auto!important;row-gap:4px!important;align-self:start!important}
+ html[data-layout] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .sf-routine-total{grid-column:2!important;grid-row:1!important}
+ html[data-layout] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .r-sub{grid-column:1/-1!important;grid-row:2!important}
 }
 /* Routine card: steps · minutes a bit more legible (2026-11-12). */
-html[data-layout] body #app #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .r-sub{font-size:16px!important;font-weight:500!important;line-height:1.4!important;opacity:1!important;color:var(--today-copy)!important}
+html[data-layout] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .r-sub{font-size:16px!important;font-weight:500!important;line-height:1.4!important;opacity:1!important;color:var(--today-copy)!important}
  /* Tight Standard: Next Level card keeps its bar and REMAINING line inside 100px. */
  html[data-today-hero~="tight"][data-layout="standard"] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-score-hero .ls-top{margin:0!important;line-height:1.1!important}
  html[data-today-hero~="tight"][data-layout="standard"] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-score-hero .ls-path{font-size:22px!important;line-height:1!important;margin:0!important;flex:none!important}
@@ -5139,12 +5142,12 @@ html[data-layout] body #app #scroll .today .sf-compact-combo .sf-reveal .sf-butt
 
 /* Work card: title + icon at the same size as Production/WOD titles; TODAY column nudged right. */
 @media(min-width:880px){
- html:not([data-layout="pro"]) body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-rout-body>.wg-card .wg-head>span:first-child{font-size:22px!important;font-weight:500!important;line-height:1.35!important;letter-spacing:.02em!important;color:rgba(var(--skin-rgb-a0a0b6,160,160,182),1)!important}
- html[data-layout] body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-rout-body>.wg-card .wg-daily{padding-inline-start:14px}
- html:not([data-layout="pro"]) body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-rout-body>.wg-card .wg-points{font-size:15px!important;font-weight:400!important;color:rgba(var(--skin-rgb-a0a0b6,160,160,182),1)!important}
+ html:not([data-layout="pro"]) body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-rout-body>.wg-card .wg-head>span:first-child{font-size:22px!important;font-weight:500!important;line-height:1.35!important;letter-spacing:.02em!important;color:rgba(var(--skin-rgb-a0a0b6,160,160,182),1)!important}
+ html[data-layout] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-rout-body>.wg-card .wg-daily{padding-inline-start:14px}
+ html:not([data-layout="pro"]) body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-rout-body>.wg-card .wg-points{font-size:15px!important;font-weight:400!important;color:rgba(var(--skin-rgb-a0a0b6,160,160,182),1)!important}
 }
 @media(min-width:880px) and (max-width:1199px){
- html:not([data-layout="pro"]) body #app #scroll .today.sf-today-v27:not(.history-day-editor) .t-rout-body>.wg-card .wg-head>span:first-child{font-size:clamp(17px,calc(1.8 * var(--app-vw, 1vw)),20px)!important}
+ html:not([data-layout="pro"]) body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-rout-body>.wg-card .wg-head>span:first-child{font-size:clamp(17px,calc(1.8 * var(--app-vw, 1vw)),20px)!important}
 }
 
 /* Open LVL 2/3 headings sit on the Social Combo title line: header row as tall as the combo heading. */
@@ -5184,18 +5187,18 @@ shaah-section[name="end"]{}
 /* ---------- Routine versions (Production: Sketch / Mínimo / Finish) (2026-11-17) ----------
    Play on a habit with versions (`of`) reveals one chip per version ON TOP of the
    ◐ ▶ ✓ row (same place, same height), plus × to go back. Nothing below grows. */
-html[data-layout] body #app #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card]>.cr-compact-actions{position:relative}
-html[data-layout] body #app #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card]>.cr-compact-actions>.cr-variants{position:absolute;inset:0;z-index:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 36px;gap:6px;align-items:stretch;background:var(--today-card-bg);animation:cr-variants-in .16s ease-out}
-html[data-layout] body #app #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card]>.cr-compact-actions>.cr-variants>.cr-variant,html[data-layout] body #app #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card]>.cr-compact-actions>.cr-variants>.cr-variant-close{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:6px!important;
+html[data-layout] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card]>.cr-compact-actions{position:relative}
+html[data-layout] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card]>.cr-compact-actions>.cr-variants{position:absolute;inset:0;z-index:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 36px;gap:6px;align-items:stretch;background:var(--today-card-bg);animation:cr-variants-in .16s ease-out}
+html[data-layout] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card]>.cr-compact-actions>.cr-variants>.cr-variant,html[data-layout] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card]>.cr-compact-actions>.cr-variants>.cr-variant-close{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:6px!important;
  min-width:0!important;height:auto!important;min-height:0!important;padding:0 6px!important;margin:0!important;border-width:1px!important;border-style:solid!important;border-radius:9px!important;
  background:transparent!important;box-shadow:none!important;color:var(--today-copy,#e2e2e2)!important;font-family:inherit!important;cursor:pointer;text-transform:none!important;letter-spacing:0!important}
-html[data-layout] body #app #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card]>.cr-compact-actions>.cr-variants>.cr-variant-close{border-color:var(--today-card-border,#2a2a3d)!important;color:var(--today-muted,#8e8ea6)!important;font-size:18px!important}
-html[data-layout] body #app #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card]>.cr-compact-actions>.cr-variants>.cr-variant>span{font-size:15px!important;line-height:1!important;flex:none}
-html[data-layout] body #app #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card]>.cr-compact-actions>.cr-variants>.cr-variant>b{font-size:14px!important;font-weight:600!important;line-height:1!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-html[data-layout] body #app #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card]>.cr-compact-actions>.cr-variants>button:hover{background:rgba(255,255,255,.05)!important}
-html[data-layout] body #app #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card]>.cr-compact-actions>.cr-variants>button:focus-visible{outline:2px solid currentColor!important;outline-offset:2px}
+html[data-layout] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card]>.cr-compact-actions>.cr-variants>.cr-variant-close{border-color:var(--today-card-border,#2a2a3d)!important;color:var(--today-muted,#8e8ea6)!important;font-size:18px!important}
+html[data-layout] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card]>.cr-compact-actions>.cr-variants>.cr-variant>span{font-size:15px!important;line-height:1!important;flex:none}
+html[data-layout] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card]>.cr-compact-actions>.cr-variants>.cr-variant>b{font-size:14px!important;font-weight:600!important;line-height:1!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+html[data-layout] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card]>.cr-compact-actions>.cr-variants>button:hover{background:rgba(255,255,255,.05)!important}
+html[data-layout] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card]>.cr-compact-actions>.cr-variants>button:focus-visible{outline:2px solid currentColor!important;outline-offset:2px}
 @keyframes cr-variants-in{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){html[data-layout] body #app #scroll .today.sf-today-v27 .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card]>.cr-compact-actions>.cr-variants{animation:none}}
+@media (prefers-reduced-motion:reduce){html[data-layout] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card]>.cr-compact-actions>.cr-variants{animation:none}}
 
 /* ---------- Core routine cards, tighter (2026-11-17) ----------
    ~10-15% shorter by trimming empty space only: the title's and subtitle's extra line
@@ -5203,15 +5206,15 @@ html[data-layout] body #app #scroll .today.sf-today-v27 .t-rout-body>div.sf-core
    and, when the screen is not already in compact/tight fit, the vertical padding and gap.
    Text, icon and button sizes stay the same. `.sf-today-v27` is doubled on purpose to
    win over the data-today-fit rules above. */
-html[data-layout] body #app #scroll .today.sf-today-v27.sf-today-v27:not(.history-day-editor) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .cr-routine-name,html[data-layout] body #app #scroll .today.sf-today-v27.sf-today-v27:not(.history-day-editor) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .r-lab{line-height:1.1!important}
-html[data-layout] body #app #scroll .today.sf-today-v27.sf-today-v27:not(.history-day-editor) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .r-sub{margin-top:1px!important;line-height:1.3!important}
-html[data-layout] body #app #scroll .today.sf-today-v27.sf-today-v27:not(.history-day-editor) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card]>.cr-compact-copy{row-gap:0!important}
-html[data-layout] body #app #scroll .today.sf-today-v27.sf-today-v27:not(.history-day-editor) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card]{grid-template-rows:auto 42px!important;min-height:0!important}
-html[data-layout] body #app #scroll .today.sf-today-v27.sf-today-v27:not(.history-day-editor) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card]>.cr-compact-actions{min-height:0!important;padding-top:0!important;padding-bottom:0!important}
-html[data-layout] body #app #scroll .today.sf-today-v27.sf-today-v27:not(.history-day-editor) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card]>.cr-compact-actions .r-btn{margin-top:0!important;margin-bottom:0!important}
-html:not([data-today-fit~="compact"])[data-layout] body #app #scroll .today.sf-today-v27.sf-today-v27:not(.history-day-editor) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card]{padding-top:13px!important;padding-bottom:13px!important;row-gap:10px!important}
-@media (min-width:880px){html:not([data-today-fit~="compact"])[data-layout] body #app #scroll .today.sf-today-v27.sf-today-v27:not(.history-day-editor) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card]{padding-top:15px!important;padding-bottom:15px!important}}
-html[data-layout] body #app #scroll .today.sf-today-v27.sf-today-v27:not(.history-day-editor) .t-rout-body>.wg-card{min-height:0!important}
+html[data-layout] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .cr-routine-name,html[data-layout] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .r-lab{line-height:1.1!important}
+html[data-layout] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .r-sub{margin-top:1px!important;line-height:1.3!important}
+html[data-layout] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card]>.cr-compact-copy{row-gap:0!important}
+html[data-layout] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card]{grid-template-rows:auto 42px!important;min-height:0!important}
+html[data-layout] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card]>.cr-compact-actions{min-height:0!important;padding-top:0!important;padding-bottom:0!important}
+html[data-layout] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card]>.cr-compact-actions .r-btn{margin-top:0!important;margin-bottom:0!important}
+html:not([data-today-fit~="compact"])[data-layout] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card]{padding-top:13px!important;padding-bottom:13px!important;row-gap:10px!important}
+@media (min-width:880px){html:not([data-today-fit~="compact"])[data-layout] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card]{padding-top:15px!important;padding-bottom:15px!important}}
+html[data-layout] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines):is(.sf-today-v27,.sf-today-routines):not(.history-day-editor) .t-rout-body>.wg-card{min-height:0!important}
 
 /* A closed Today card owns its height even when a sibling fills the grid row. */
 @media(min-width:880px){
@@ -5250,9 +5253,9 @@ shaah-section[name="tip-card"]{}
  #scroll .today:not(.starter-today):not(.sf-today-v27):not(.history-day-editor)>.tip-card .tip-later{margin-left:0}
  #scroll .today:not(.starter-today):not(.sf-today-v27):not(.history-day-editor):has(>.tip-card)>:is(.t-lvl1,.t-lvl2,.t-lvl3,.t-flat){grid-row:3!important}
  #scroll .today:not(.starter-today):not(.sf-today-v27):not(.history-day-editor):has(>.tip-card)>.t-flat-social{grid-row:3/span 2!important}
- #scroll .today:not(.starter-today):not(.sf-today-v27):not(.history-day-editor):has(>.tip-card)>:is(.t-rout,.t-note){grid-row:4!important}
+ #scroll .today:not(.starter-today):not(:is(.sf-today-v27,.sf-today-routines)):not(.history-day-editor):has(>.tip-card)>:is(.t-rout,.t-note){grid-row:4!important}
  #scroll .today:not(.starter-today):not(.sf-today-v27):not(.history-day-editor):has(>.tip-card)>.t-reset{grid-row:5!important}
- #scroll .today:not(.starter-today):not(.sf-today-v27):not(.history-day-editor):has(>.tip-card):not(:has(>.t-lvl1)):not(:has(>.t-rout))>.t-lvl3{grid-row:3/span 2!important}
+ #scroll .today:not(.starter-today):not(:is(.sf-today-v27,.sf-today-routines)):not(.history-day-editor):has(>.tip-card):not(:has(>.t-lvl1)):not(:has(>.t-rout))>.t-lvl3{grid-row:3/span 2!important}
 }
 /* La barra inferior se superpone a #scroll: sin este margen, lo último de Today
    (RESET DAY) quedaba debajo de la barra y no había scroll para verlo. */
@@ -5264,12 +5267,12 @@ shaah-section[name="tip-card"]{}
 /* Con rutinas, LVL 3 (el más alto por el Social Combo) ocupa también la fila de las
    rutinas, que suben justo debajo de LVL 1 y 2; DAY NOTE pasa a la fila siguiente. */
 @media(min-width:880px){
- #scroll .today:not(.sf-today-v27):not(.history-day-editor):not(.starter-today):not(:has(>.t-flat-social)):has(>.t-rout):has(>.t-lvl3)>.t-lvl3{grid-row:2/span 2!important}
- #scroll .today:not(.sf-today-v27):not(.history-day-editor):not(.starter-today):not(:has(>.t-flat-social)):has(>.t-rout):has(>.t-lvl3)>.t-note{grid-row:4!important;grid-column:9/span 4!important}
- #scroll .today:not(.sf-today-v27):not(.history-day-editor):not(.starter-today):not(:has(>.t-flat-social)):has(>.t-rout):has(>.t-lvl3)>.t-reset{grid-row:5!important}
- #scroll .today:not(.sf-today-v27):not(.history-day-editor):not(.starter-today):not(:has(>.t-flat-social)):has(>.t-rout):has(>.t-lvl3):has(>.tip-card)>.t-lvl3{grid-row:3/span 2!important}
- #scroll .today:not(.sf-today-v27):not(.history-day-editor):not(.starter-today):not(:has(>.t-flat-social)):has(>.t-rout):has(>.t-lvl3):has(>.tip-card)>.t-note{grid-row:5!important}
- #scroll .today:not(.sf-today-v27):not(.history-day-editor):not(.starter-today):not(:has(>.t-flat-social)):has(>.t-rout):has(>.t-lvl3):has(>.tip-card)>.t-reset{grid-row:6!important}
+ #scroll .today:not(:is(.sf-today-v27,.sf-today-routines)):not(.history-day-editor):not(.starter-today):not(:has(>.t-flat-social)):has(>.t-rout):has(>.t-lvl3)>.t-lvl3{grid-row:2/span 2!important}
+ #scroll .today:not(:is(.sf-today-v27,.sf-today-routines)):not(.history-day-editor):not(.starter-today):not(:has(>.t-flat-social)):has(>.t-rout):has(>.t-lvl3)>.t-note{grid-row:4!important;grid-column:9/span 4!important}
+ #scroll .today:not(:is(.sf-today-v27,.sf-today-routines)):not(.history-day-editor):not(.starter-today):not(:has(>.t-flat-social)):has(>.t-rout):has(>.t-lvl3)>.t-reset{grid-row:5!important}
+ #scroll .today:not(:is(.sf-today-v27,.sf-today-routines)):not(.history-day-editor):not(.starter-today):not(:has(>.t-flat-social)):has(>.t-rout):has(>.t-lvl3):has(>.tip-card)>.t-lvl3{grid-row:3/span 2!important}
+ #scroll .today:not(:is(.sf-today-v27,.sf-today-routines)):not(.history-day-editor):not(.starter-today):not(:has(>.t-flat-social)):has(>.t-rout):has(>.t-lvl3):has(>.tip-card)>.t-note{grid-row:5!important}
+ #scroll .today:not(:is(.sf-today-v27,.sf-today-routines)):not(.history-day-editor):not(.starter-today):not(:has(>.t-flat-social)):has(>.t-rout):has(>.t-lvl3):has(>.tip-card)>.t-reset{grid-row:6!important}
 }
 /* Cuentas nuevas con niveles: el Social Combo va en su propia tarjeta bajo LVL 3,
    no dentro. Columna derecha: LVL 3 y debajo el combo; izquierda: niveles, rutinas, nota. */
@@ -5279,14 +5282,14 @@ shaah-section[name="tip-card"]{}
  #scroll .today:not(.sf-today-v27):not(.history-day-editor):not(.starter-today):has(>.t-flat-social):not(:has(>.t-flat)):not(:has(>.t-lvl3))>.t-flat-social{grid-row:2/span 3!important}
  #scroll .today:not(.sf-today-v27):not(.history-day-editor):not(.starter-today):has(>.t-flat-social):not(:has(>.t-flat))>.t-rout{grid-row:3!important}
  #scroll .today:not(.sf-today-v27):not(.history-day-editor):not(.starter-today):has(>.t-flat-social):not(:has(>.t-flat))>.t-note{grid-row:4!important;grid-column:1/span 8!important}
- #scroll .today:not(.sf-today-v27):not(.history-day-editor):not(.starter-today):has(>.t-flat-social):not(:has(>.t-flat)):not(:has(>.t-rout))>.t-note{grid-row:3!important}
+ #scroll .today:not(:is(.sf-today-v27,.sf-today-routines)):not(.history-day-editor):not(.starter-today):has(>.t-flat-social):not(:has(>.t-flat)):not(:has(>.t-rout))>.t-note{grid-row:3!important}
  #scroll .today:not(.sf-today-v27):not(.history-day-editor):not(.starter-today):has(>.t-flat-social):not(:has(>.t-flat))>.t-reset{grid-row:5!important}
  #scroll .today:not(.sf-today-v27):not(.history-day-editor):not(.starter-today):has(>.t-flat-social):not(:has(>.t-flat)):has(>.tip-card)>.t-lvl3{grid-row:3!important}
  #scroll .today:not(.sf-today-v27):not(.history-day-editor):not(.starter-today):has(>.t-flat-social):not(:has(>.t-flat)):has(>.tip-card)>.t-flat-social{grid-row:4/span 2!important;grid-column:9/span 4!important;align-self:start!important;min-width:0!important}
  #scroll .today:not(.sf-today-v27):not(.history-day-editor):not(.starter-today):has(>.t-flat-social):not(:has(>.t-flat)):has(>.tip-card):not(:has(>.t-lvl3))>.t-flat-social{grid-row:3/span 3!important}
  #scroll .today:not(.sf-today-v27):not(.history-day-editor):not(.starter-today):has(>.t-flat-social):not(:has(>.t-flat)):has(>.tip-card)>.t-rout{grid-row:4!important}
  #scroll .today:not(.sf-today-v27):not(.history-day-editor):not(.starter-today):has(>.t-flat-social):not(:has(>.t-flat)):has(>.tip-card)>.t-note{grid-row:5!important;grid-column:1/span 8!important}
- #scroll .today:not(.sf-today-v27):not(.history-day-editor):not(.starter-today):has(>.t-flat-social):not(:has(>.t-flat)):has(>.tip-card):not(:has(>.t-rout))>.t-note{grid-row:4!important}
+ #scroll .today:not(:is(.sf-today-v27,.sf-today-routines)):not(.history-day-editor):not(.starter-today):has(>.t-flat-social):not(:has(>.t-flat)):has(>.tip-card):not(:has(>.t-rout))>.t-note{grid-row:4!important}
  #scroll .today:not(.sf-today-v27):not(.history-day-editor):not(.starter-today):has(>.t-flat-social):not(:has(>.t-flat)):has(>.tip-card)>.t-reset{grid-row:6!important}
 }
 /* Aviso en la Today de la cuenta con rutinas (sf-today-v27): también franja a todo el

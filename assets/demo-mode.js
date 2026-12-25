@@ -16,7 +16,9 @@
   if(!wanted)return;
 
   const realSession=window.sessionStorage;
-  const exitDemo=()=>{try{realSession.removeItem(FLAG);}catch(e){}location.replace(location.pathname);};
+  // Dentro de otra página (la landing la incrusta), «Start for real» abre SHAAH en una pestaña: el login de Google no funciona en un marco.
+  const framed=window.top!==window;
+  const exitDemo=()=>{if(framed){window.open(location.pathname,'_blank','noopener');return;}try{realSession.removeItem(FLAG);}catch(e){}location.replace(location.pathname);};
 
   // ── Storage kept in memory only ─────────────────────────────
   class MemoryStorage{

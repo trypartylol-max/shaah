@@ -181,7 +181,7 @@
     const label=document.createElement('span');
     label.textContent='Demo · sample data, nothing is saved';
     const exit=document.createElement('button');
-    exit.type='button';exit.textContent='Exit';exit.setAttribute('aria-label','Exit the demo');
+    exit.type='button';exit.textContent='Start for real';exit.setAttribute('aria-label','Start for real: leave the demo and sign in');
     exit.addEventListener('click',exitDemo);
     bar.append(label,exit);document.body.append(bar);
   }

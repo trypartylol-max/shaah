@@ -5,6 +5,8 @@
   'use strict';
   var host = location.hostname;
   if (host !== 'shaah.dafhq.com' && host !== 'trypartylol-max.github.io') return;
+  // Incrustada en otra página no mide: quien visita esa página no aceptó las cookies de SHAAH.
+  if (window.top !== window) return;
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;

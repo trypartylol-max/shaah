@@ -2379,7 +2379,6 @@ function scoreStripHTML(key){
   const sc=calcScore(key),score=sc.score,dMax=sc.max,gr=GRADE(score,dMax),nm=nextMove(key);
   const pct=dMax>0?Math.min(100,(score/dMax)*100):0;
   return`<div id="tb-score">
-    <span class="ts-l" ${uiStyle(`color:${gr.c};text-shadow:0 0 18px ${gr.g}`)}>${esc(gr.l)}</span>
     <span class="ts-p">${score}%</span>
     <span class="ts-bar"><i ${uiStyle(`width:${pct}%;background:${gr.c};box-shadow:0 0 10px ${gr.g}`)}></i></span>
     ${nm?`<span class="ts-nx" ${uiStyle(`color:${nm.next.c}`)}>+${nm.need}% → ${esc(nm.next.l)}</span>`
@@ -6304,8 +6303,10 @@ function renderToday(key,nested=false){
         <div class="t-ring" ${uiStyle(`position:relative;width:${RSZ}px;height:${RSZ}px;color:${gr.c}`)}>
       ${ring(score,dMax,RSZ,RSZ>140?12:9,gr.c,gr.g)}
       <div ${uiStyle(`position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px`)}>
-        <div ${uiStyle(`font-family:'Bebas Neue';font-size:${RSZ>140?54:38}px;line-height:1;color:${gr.c};text-shadow:0 0 40px ${gr.g}`)} data-count="${score}" data-count-suf="%">${score}%</div>
-        <div data-grade="${esc(gr.n)}" role="img" aria-label="${esc(interfaceCopy(gr.n==='SIN PLAN'?'No plan':gr.n))}" ${uiStyle(`font-family:'Bebas Neue';font-size:${RSZ>140?14:11.5}px;line-height:1;color:${gr.c};opacity:0.8`)}><span class="t-ring-letter">${esc(gr.l)}</span></div>
+${nested||!isToday?`<div ${uiStyle(`font-family:'Bebas Neue';font-size:${RSZ>140?54:38}px;line-height:1;color:${gr.c};text-shadow:0 0 40px ${gr.g}`)} data-count="${score}" data-count-suf="%">${score}%</div>
+        <div data-grade="${esc(gr.n)}" role="img" aria-label="${esc(interfaceCopy(gr.n==='SIN PLAN'?'No plan':gr.n))}" ${uiStyle(`font-family:'Bebas Neue';font-size:${RSZ>140?14:11.5}px;line-height:1;color:${gr.c};opacity:0.8`)}><span class="t-ring-letter">${esc(gr.l)}</span></div>`
+        // En Hoy el anillo lleva solo la letra; el porcentaje está en la barra de arriba. El span final evita las reglas :last-child de la nota chica.
+        :`<div data-grade="${esc(gr.n)}" role="img" aria-label="${esc(gr.l)} · ${score}%" ${uiStyle(`font-family:'Bebas Neue';font-size:${RSZ>140?54:38}px;line-height:1;color:${gr.c};text-shadow:0 0 40px ${gr.g}`)}><span class="t-ring-letter t-ring-solo">${esc(gr.l)}</span></div><span hidden></span>`}
       </div>
         </div>
         ${isToday?`<button data-log-label="${esc(interfaceCopy('LOG'))}" class="today-log-start ${dayLogActiveId()?"live":""} ${routineOrbId()?'cr-log-has-orb':''}" type="button" ${ui('click','openDayLogStart')} aria-label="${interfaceCopy(dayLogActiveId()?"View active Day Log":"Log an activity")}">
@@ -6329,7 +6330,7 @@ function renderToday(key,nested=false){
         <div class="ls-bar"><i ${uiStyle(`width:${progress}%;background:linear-gradient(90deg,${gr.c},${nm.next.c});box-shadow:0 0 12px ${nm.next.g||gr.g}`)}></i></div>
         <div class="ls-footer">
           <span ${uiStyle(`color:${nm.next.c}`)}>${interfaceLanguage==='he'?'נותרו '+nm.need+'%':nm.need+'% '+interfaceText('remaining')}</span>
-          <span>${interfaceCopy('{points} pts').replace('{points}','\u2066'+score+' / '+targetScore+'\u2069')}</span>
+          <span class="ls-now">${nested||!isToday?interfaceCopy('{points} pts').replace('{points}','\u2066'+score+' / '+targetScore+'\u2069'):`<b ${uiStyle(`color:${gr.c}`)}>${score}%</b>`}</span>
         </div>`;
       })()}
     </div>
@@ -6354,8 +6355,8 @@ ${(flat||nested||!isToday||!L1vis.some(i=>core||(i.routine&&ROUTINES[i.id])))?""
             <div class="r-sub">${interfaceCopy('{steps} steps · {minutes} min').replace('{steps}',rt.steps.length).replace('{minutes}',totalMin)}</div>
           </div>
           <div class="cr-compact-actions">
-            <button type="button" class="r-btn" aria-label="${interfaceLanguage==='he'?interfaceCopy(light?'Clear light credit':'Light version — half credit'):interfaceCopy("LIGHT")}" aria-pressed="${light}" title="${interfaceCopy(light?'Clear light credit':'Light version — half credit')}" ${ui('click','setHabitState',item.id,key,light?false:0.5)}><svg class="cr-action-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16Z" fill="currentColor" stroke="none"/></svg></button>
-            <button type="button" class="r-btn sf-routine-primary" aria-label="${interfaceLanguage==='he'?interfaceCopy(session?(session.running?'Open running routine':session.paused?'Resume routine':'Play prepared step'):'Play routine'):item.id==='production'?interfaceCopy('PLAY'):interfaceText('start')}" title="${interfaceCopy(session?(session.running?'Open running routine':session.paused?'Resume routine':'Play prepared step'):'Play routine')}" ${session&&!session.running?ui('click','routineResume',activeId):(family.length>1&&!session)?ui('click','routinePick',item.id):ui('click','startRoutine',activeId)} ${family.length>1&&!session?`aria-expanded="${picking}"`:''} ${uiStyle(`background:${rt.col};color:#080810`)}><svg class="cr-action-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 4 20 12 8 20Z" fill="currentColor" stroke="none"/></svg></button>
+            <button type="button" class="r-btn" aria-label="${interfaceLanguage==='he'?interfaceCopy(light?'Clear light credit':'Light version — half credit'):interfaceCopy("LIGHT")}" aria-pressed="${light}" title="${interfaceCopy(light?'Clear light credit':'Light version — half credit')}" ${ui('click','setHabitState',item.id,key,light?false:0.5)}><svg class="cr-action-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><text x="12" y="18" text-anchor="middle" font-size="19" font-weight="700" fill="currentColor" stroke="none">½</text></svg></button>
+            <button type="button" class="r-btn sf-routine-primary${session?' is-live':''}" aria-label="${interfaceLanguage==='he'?interfaceCopy(session?(session.running?'Open running routine':session.paused?'Resume routine':'Play prepared step'):'Play routine'):item.id==='production'?interfaceCopy('PLAY'):interfaceText('start')}" title="${interfaceCopy(session?(session.running?'Open running routine':session.paused?'Resume routine':'Play prepared step'):'Play routine')}" ${session&&!session.running?ui('click','routineResume',activeId):(family.length>1&&!session)?ui('click','routinePick',item.id):ui('click','startRoutine',activeId)} ${family.length>1&&!session?`aria-expanded="${picking}"`:''}><svg class="cr-action-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 4 20 12 8 20Z" fill="currentColor" stroke="none"/></svg></button>
             <button type="button" class="r-btn" aria-label="${interfaceLanguage==='he'?interfaceCopy(full?'Clear completed routine':'Mark done without the timer'):interfaceCopy("DONE")}" aria-pressed="${full}" title="${interfaceCopy(full?'Clear completed routine':'Mark done without the timer')}" ${ui('click','setHabitState',item.id,key,full?false:true)}><svg class="cr-action-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5L20 6"/></svg></button>
           ${picker}</div>
         </div>`;

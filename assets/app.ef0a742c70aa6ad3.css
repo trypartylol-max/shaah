@@ -352,7 +352,7 @@ html[data-skin="minimal"] .settings-list{background:var(--skin-panel);border-col
   backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
   border-bottom:1px solid rgba(var(--skin-rgb-14142a,20,20,42),1);}
 .ts-l{font-family:'Bebas Neue';font-size:26px;line-height:1;flex-shrink:0;}
-.ts-p{font-size:14.5px;color:rgba(var(--skin-rgb-d0d0da,208,208,218),1);flex-shrink:0;min-width:36px;}
+.ts-p{font-size:17px;font-weight:700;color:rgba(var(--skin-rgb-d0d0da,208,208,218),1);flex-shrink:0;min-width:36px;}
 .ts-bar{flex:1;min-width:24px;height:5px;border-radius:99px;background:rgba(var(--skin-rgb-14142a,20,20,42),1);overflow:hidden;}
 .ts-bar>i{display:block;height:100%;border-radius:99px;transition:width .3s cubic-bezier(.4,0,.2,1);}
 .ts-nx{font-size:13.5px;letter-spacing:.04em;white-space:nowrap;flex-shrink:0;}
@@ -5387,6 +5387,7 @@ html .wg-cash-dialog .wg-cash-nav-btn:focus-visible{outline:none;border-color:va
 @keyframes chk-draw{from{stroke-dashoffset:20}to{stroke-dashoffset:0}}
 /* Letra de la nota en el anillo: en em, para seguir los tamaños de cada layout. */
 .t-ring-letter{display:block;font-family:'Bebas Neue';font-size:1.9em;line-height:1;letter-spacing:0}
+.t-ring-solo{font-size:1.5em}
 [data-grade].grade-flash{animation:grade-flash .7s ease-out}
 @keyframes grade-flash{0%{opacity:.65}25%{opacity:1;text-shadow:0 0 14px currentColor}100%{opacity:.65}}
 html[data-skin] .wg-segment.latest,.wg-segment.latest{stroke-dasharray:1;animation:wg-draw .55s cubic-bezier(.2,.8,.2,1) both}
@@ -5445,3 +5446,9 @@ html[data-demo] #app{padding-top:28px}
 @media(min-width:880px){.shaah-demo-banner{left:58px;transform:none;top:calc(env(safe-area-inset-top) + 12px)}}
 .login-demo-link{color:#adadbf;font-size:15px;text-decoration:underline;text-underline-offset:3px}
 .login-demo-link:hover,.login-demo-link:focus-visible{color:#e2e2e2}
+
+/* Botones de rutina (2026-12-25): los tres oscuros; en color solo lo que ya cuenta (½ o ✓). Con el temporizador abierto, ▶ lleva borde e icono en el acento. */
+html[data-layout] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .cr-compact-actions .r-btn.r-btn{background:transparent!important;border:1px solid var(--today-card-border)!important;color:var(--today-copy)!important;box-shadow:none!important}
+html[data-layout] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .cr-compact-actions .r-btn.r-btn.is-live{border-color:var(--today-accent)!important;color:var(--today-accent)!important}
+html[data-layout] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .cr-compact-actions .r-btn.r-btn[aria-pressed=true]{background:var(--today-accent)!important;border-color:var(--today-accent)!important;color:rgba(var(--skin-rgb-080810,8,8,16),1)!important}
+html[data-layout][data-skin="apple"] body #app #scroll .today:is(.sf-today-v27,.sf-today-routines) .t-rout-body>div.sf-core-routine.cr-compact-card[data-routine-card] .cr-compact-actions .r-btn.r-btn:not([aria-pressed=true]){background:#2c2c2e!important}

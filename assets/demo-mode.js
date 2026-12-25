@@ -82,10 +82,12 @@
       if(!subs.some(x=>social[x]))social[subs.includes('friends')?'friends':subs[0]]=true;
       for(const p of PEOPLE)if(social[p.sub]&&r()<.45)people.push(p.id);
     }
+    // El Day Log guarda instantes ISO, no horas sueltas: "07:30" salía vacío.
+    const clock=(k,t)=>{const[h,m]=t.split(':').map(Number);return typeof dayLogDateTime==='function'?dayLogDateTime(k,h*60+m).toISOString():k+'T'+t+':00.000Z';};
     const data={_checks:checks,_social:social,_people:people,_note:!isToday&&r()<.12?NOTES[Math.floor(r()*NOTES.length)]:'',_daylog:[]};
     if(age<=12){
       const plan=DAYLOG[Math.floor(r()*DAYLOG.length)];
-      data._daylog=plan.filter((_,i)=>!isToday||i<2).map(([start,end,title],i)=>({id:'demo-'+key+'-'+i,title,type:'manual',start,end}));
+      data._daylog=plan.filter((_,i)=>!isToday||i<2).map(([start,end,title],i)=>({id:'demo-'+key+'-'+i,title,type:'manual',start:clock(key,start),end:clock(key,end)}));
     }
     return {user_id:USER_ID,date:key,data,settings_revision:0};
   }
@@ -179,7 +181,7 @@
     const bar=document.createElement('div');
     bar.id='shaah-demo-banner';bar.className='shaah-demo-banner';bar.setAttribute('role','note');
     const label=document.createElement('span');
-    label.textContent='Demo · sample data, nothing is saved';
+    label.textContent='Demo · nothing is saved';
     const exit=document.createElement('button');
     exit.type='button';exit.textContent='Start for real';exit.setAttribute('aria-label','Start for real: leave the demo and sign in');
     exit.addEventListener('click',exitDemo);

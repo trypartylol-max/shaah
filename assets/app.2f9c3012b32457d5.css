@@ -1002,7 +1002,8 @@ html[data-skin="minimal"] .settings-list{background:var(--skin-panel);border-col
 .logdesk-editor-body{padding:18px 18px 20px;display:flex;flex-direction:column;min-height:430px;flex:1}
 .logdesk-editor-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:18px}
 .logdesk-editor-title{font-size:18px;font-weight:700;color:rgba(var(--skin-rgb-e2e2ea,226,226,234),1)}.logdesk-editor-kicker{font-size:9px;letter-spacing:.13em;color:rgba(var(--skin-rgb-8888a4,136,136,164),1);margin-bottom:4px}
-.logdesk-editor-close{border:0;background:none;color:rgba(var(--skin-rgb-8888a4,136,136,164),1);font-size:24px;cursor:pointer;padding:0 2px;line-height:1}
+.logdesk-editor-close{border:0;background:none;color:rgba(var(--skin-rgb-8888a4,136,136,164),1);font-size:24px;cursor:pointer;padding:0;width:44px;height:44px;margin:-8px -10px -8px 0;line-height:1}
+@media(min-width:880px){.logdesk-editor-close{display:none}}
 .logdesk-identity{display:flex;align-items:center;gap:11px;margin-bottom:18px}.logdesk-icon{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(var(--skin-rgb-073b34,7,59,52),0.266666666667);border:1px solid rgba(var(--skin-rgb-15d6ad,21,214,173),0.533333333333);font-size:20px}.logdesk-identity-name{font-size:15px;color:rgba(var(--skin-rgb-e1e1e8,225,225,232),1);font-weight:650}.logdesk-badge{margin-top:5px;display:inline-block;font-size:9px;color:rgba(var(--skin-rgb-38d6ad,56,214,173),1);border:1px solid rgba(var(--skin-rgb-16a98a,22,169,138),0.4);border-radius:6px;padding:3px 6px}
 .logdesk-field{margin-bottom:15px}.logdesk-field>label{display:block;font-size:9px;letter-spacing:.1em;color:rgba(var(--skin-rgb-8888a4,136,136,164),1);margin-bottom:6px}.logdesk-input,.logdesk-select{width:100%;box-sizing:border-box;border:1px solid rgba(var(--skin-rgb-202039,32,32,57),1);border-radius:9px;background:rgba(var(--skin-rgb-10101d,16,16,29),1);color:rgba(var(--skin-rgb-e4e4eb,228,228,235),1);padding:11px 12px;font:inherit;font-size:12px;outline:none}.logdesk-input:focus,.logdesk-select:focus{border-color:rgba(var(--skin-rgb-4b5a86,75,90,134),1)}
 .logdesk-times{display:grid;grid-template-columns:1fr 1fr;gap:10px}.logdesk-duration-line{display:flex;justify-content:space-between;align-items:center;padding:3px 0 17px;color:rgba(var(--skin-rgb-8888a4,136,136,164),1);font-size:10px}.logdesk-duration-line b{color:rgba(var(--skin-rgb-d0d0db,208,208,219),1);font-size:12px}
@@ -1012,11 +1013,16 @@ html[data-skin="minimal"] .settings-list{background:var(--skin-panel);border-col
 @media(max-width:879px){
   .logdesk-shell{padding:4px 13px calc(88px + env(safe-area-inset-bottom))}
   .logdesk-grid{grid-template-columns:1fr;gap:10px}
-  .logdesk-editor{order:-1}
+  .logdesk-editor{order:-1;min-height:0}
+  .logdesk-shell:not(.logdesk-open) .logdesk-editor-body{display:none}
+  .logdesk-shell:not(.logdesk-open) .logdesk-editor-top{border-bottom:0}
+  .logdesk-shell:not(.logdesk-open) .logdesk-row.selected{background:transparent;border-left-color:transparent}
+  .logdesk-left{display:flex;flex-direction:column}
+  .logdesk-left>.logdesk-list-card:not(.logdesk-summary){order:-1;margin:0 0 14px}
   .logdesk-editor-body{min-height:0}
   .logdesk-table-head{display:none}
   .logdesk-row{grid-template-columns:86px minmax(0,1fr) 28px;min-height:52px}
-  .logdesk-row .logdesk-type,.logdesk-row .logdesk-duration{display:none}
+  .logdesk-row>div:has(>.logdesk-type),.logdesk-row .logdesk-duration{display:none}
   .logdesk-timeline-card{padding:14px}.logdesk-list-card{padding:14px}
 }
 
@@ -5379,6 +5385,8 @@ html .wg-cash-dialog .wg-cash-nav-btn:focus-visible{outline:none;border-color:va
 .chk.chk-pop svg polyline{stroke-dasharray:20;animation:chk-draw .32s ease-out both}
 @keyframes chk-pop{0%{transform:scale(.7)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
 @keyframes chk-draw{from{stroke-dashoffset:20}to{stroke-dashoffset:0}}
+/* Letra de la nota en el anillo: en em, para seguir los tamaños de cada layout. */
+.t-ring-letter{display:block;font-family:'Bebas Neue';font-size:1.9em;line-height:1;letter-spacing:0}
 [data-grade].grade-flash{animation:grade-flash .7s ease-out}
 @keyframes grade-flash{0%{opacity:.65}25%{opacity:1;text-shadow:0 0 14px currentColor}100%{opacity:.65}}
 html[data-skin] .wg-segment.latest,.wg-segment.latest{stroke-dasharray:1;animation:wg-draw .55s cubic-bezier(.2,.8,.2,1) both}
@@ -5396,11 +5404,13 @@ html[data-layout="pro"] body #app #scroll .today.sf-today-v27:not(.history-day-e
 @media(max-width:879px){
   #gear,.today-sections-toggle,.today-routines-label,[data-ui-click="toggleLevelAll"],.combo-category-credit,.sd-nav,.sf-people-toggle,.sf-heading>.sf-button,.htab{position:relative}
   :is(#gear,.today-sections-toggle,.today-routines-label,[data-ui-click="toggleLevelAll"],.combo-category-credit,.sd-nav,.product-orb-close,.sf-people-toggle,.sf-heading>.sf-button,.htab)::after{content:"";position:absolute;background:transparent}
-  #gear::after{inset:-5px}
-  .today-sections-toggle::after{inset:-8px -8px -6px}
+  #gear::after{inset:-7px}
+  .today-sections-toggle::after{inset:-11px -8px}
   .today-routines-label::after{inset:-10px 0 -6px}
-  [data-ui-click="toggleLevelAll"]::after{inset:-5px -3px}
-  .combo-category-credit::after{inset:-6px -6px -6px -10px}
+  [data-ui-click="toggleLevelAll"]::after{inset:-9px -6px}
+  .combo-category-credit::after{inset:-12px -9px -12px -12px}
+  .t-rout-body .r-btn{position:relative}
+  .t-rout-body .r-btn::after{content:"";position:absolute;inset:-2px}
   .sd-nav::after{inset:-7px -10px}
   .product-orb-close::after{inset:-4px}
   .sf-people-toggle::after{inset:0 0 -8px}
@@ -5423,6 +5433,15 @@ shaah-section[name="demo"]{}
 .shaah-demo-banner button{font:inherit;font-weight:600;color:#1a1500;background:#facc15;border:0;border-radius:999px;padding:4px 10px;cursor:pointer}
 .shaah-demo-banner button:focus-visible{outline:2px solid #fde68a;outline-offset:2px}
 html[data-demo] #app{padding-top:28px}
+/* Móvil: franja de lado a lado que reserva su propio alto, para no tapar la cabecera. */
+@media(max-width:879px){
+  .shaah-demo-banner{top:0;left:0;right:0;transform:none;z-index:1000;box-sizing:border-box;justify-content:space-between;
+    height:calc(env(safe-area-inset-top) + 48px);padding:env(safe-area-inset-top) 12px 0 16px;border-width:0 0 1px;border-radius:0;
+    background:#1f1a0c;font-size:14px;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .shaah-demo-banner button{position:relative;padding:8px 14px}
+  .shaah-demo-banner button::after{content:"";position:absolute;inset:-6px 0}
+  html[data-demo] #app{padding-top:48px}
+}
 @media(min-width:880px){.shaah-demo-banner{left:58px;transform:none;top:calc(env(safe-area-inset-top) + 12px)}}
 .login-demo-link{color:#adadbf;font-size:15px;text-decoration:underline;text-underline-offset:3px}
 .login-demo-link:hover,.login-demo-link:focus-visible{color:#e2e2e2}

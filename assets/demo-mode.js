@@ -102,6 +102,8 @@
     // that would add a second "No Junk Food".
     const today=todayKey();
     const cfg=Object.assign(cfgCopy(DEFAULT_CFG),{people:PEOPLE.map(p=>({...p})),socialTab:true,junkV:1,
+      // Round sample amounts, so the demo never reads as anyone's real income.
+      workMilestones:[{from:'2000-01-01',steps:[{amount:100,points:10},{amount:200,points:10},{amount:300,points:5}]}],
       tips:{remind:{done:true},routine:{done:true},full:{done:true}}});
     const habits=(cfg.order||[]).filter(id=>cfg.h?.[id]&&cfg.h[id].on!==false);
     const subs=(cfg.subs||[]).map(x=>x.id);

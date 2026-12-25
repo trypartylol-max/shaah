@@ -5,6 +5,9 @@ const path = require('node:path');
 const { chromium, webkit } = require('playwright');
 const { html, htmlPath, source, cssSource, fixture, serverRows } = require('./helpers.cjs');
 
+// Carpetas de capturas e informes locales: están fuera del repositorio (.gitignore).
+for (const d of ['core-header','mobile-density','mobile-network','performance','phase1','phase2','phase3','phase4','real-user-metrics','work-size']) fs.mkdirSync(path.join(__dirname,'..','docs',d),{recursive:true});
+
 let browser;
 before(async () => {
   if(process.env.SHAAH_BROWSER_ENGINE==='webkit'){

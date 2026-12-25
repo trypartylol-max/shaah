@@ -2,7 +2,6 @@
 
 URL: https://shaah-test-location-groups.arviler.chatgpt.site
 
-Estado y resultados: [candidato final del 18 de octubre](../../docs/SHAAH_PRODUCTION_CANDIDATE_2026-10-18.md).
 Solo el Site nuevo tiene autorización de publicación. No publicar ni hacer push
 al repositorio GitHub original, ni conectar la preview al proyecto productivo.
 

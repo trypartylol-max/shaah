@@ -1,7 +1,6 @@
 # SHAAH — migración y recuperación aisladas
 
 Resultado y procedimiento de producción:
-[SHAAH_PRODUCTION_CANDIDATE_2026-10-18.md](../../docs/SHAAH_PRODUCTION_CANDIDATE_2026-10-18.md).
 
 Este código se ejecutó exclusivamente contra **SHAAH-TEST**
 (`kpnwiwaiwnndpvtxkvva`). Las credenciales llegan como siete secretos por stdin

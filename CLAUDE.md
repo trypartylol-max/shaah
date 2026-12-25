@@ -109,7 +109,7 @@ Para enseñar SHAAH sin cuenta (por ejemplo en un CV): `https://trypartylol-max.
 - En demo sustituye `window.supabase.createClient` por un cliente local en memoria (mismo contrato que el doble de `tests/browser-helpers.cjs`) y cambia `localStorage`/`sessionStorage` por almacenes en memoria: no lee ni escribe Supabase, tokens ni la caché real. Recargar empieza una demo nueva.
 - Los datos se generan al primer acceso a partir de `DEFAULT_CFG` por el camino normal de una cuenta (corren sus migraciones, así que Hoy sale con el diseño actual "Core"); `junkV: 1` evita que `addJunkFoodOnce` duplique "No Junk Food". 5 meses de historial con tendencia al alza, contactos ficticios y Day Log en los últimos días. Usa `cfgCopy`, `todayKey` y `dayShift` de `app.js`.
 - Ojo (no es de la demo): con un plan de cuenta nueva (`starterBuild('full')`) la tarjeta de rutinas de Hoy sale sin estilo, porque sus reglas solo existen bajo `.sf-today-v27` (diseño Core).
-- La marca de pestaña existe porque `boot()` borra la query (`history.replaceState`) en cuanto hay sesión. El botón "Exit" del aviso y "Sign out" la quitan y vuelven a `./`.
+- La marca de pestaña existe porque `boot()` borra la query (`history.replaceState`) en cuanto hay sesión. El botón "Start for real" del aviso (antes "Exit") y "Sign out" la quitan y vuelven a `./`.
 - Tests: `tests/demo-mode-regression.test.cjs`.
 
 ## Recordatorio diario (Web Push, desde 2026-11-17)

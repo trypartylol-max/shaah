@@ -105,10 +105,16 @@ export function findHabit(items: Item[], name: string): Item | null {
     // Spanish or English spelling of the same word ("meditacion" / "meditation"): same first 6 letters.
     || (q.length >= 6 ? items.find((i) => norm(i.label).split(' ').some((w) => w.length >= 6 && w.slice(0, 6) === q.slice(0, 6))) : null) || null;
 }
+// Spanish and Hebrew words for the default Social parts (people say them out loud).
+const SUB_ALIASES: Record<string, string> = {
+  amigos: 'friends', amigo: 'friends', amiga: 'friends', amigas: 'friends', chaverim: 'friends',
+  familia: 'family', mishpacha: 'family', desconocidos: 'strangers', extranos: 'strangers', gente: 'strangers',
+  pareja: 'flirt', partner: 'flirt', novia: 'flirt', novio: 'flirt', she: 'flirt', ella: 'flirt', cita: 'flirt',
+};
 export function findSub(subs: Json[], name: string): Json | null {
   const q = norm(name);
   return subs.find((x) => x.id === name) || subs.find((x) => norm(x.id) === q || norm(x.label) === q)
-    || subs.find((x) => norm(x.label).includes(q)) || (q === 'partner' || q === 'pareja' ? subs.find((x) => x.id === 'flirt') : null) || null;
+    || subs.find((x) => norm(x.label).includes(q)) || (SUB_ALIASES[q] ? subs.find((x) => x.id === SUB_ALIASES[q]) : null) || null;
 }
 export function parseState(v: Json, item: Item): State | null {
   const s = norm(String(v));

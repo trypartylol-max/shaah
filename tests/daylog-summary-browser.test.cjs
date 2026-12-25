@@ -15,6 +15,7 @@ for(const width of [320,390,1440])test(`day summary counts concurrent/open activ
  assert.equal(await p.locator('[data-daylog-duration="open"]').textContent(),'30m');
  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
  const state=await p.evaluate(()=>JSON.stringify(_state));const writes=await p.evaluate(()=>__mockWrites.length);
+ if(!await p.locator('#logPanelName').isVisible())await p.locator('.logdesk-row').first().click(); // en móvil el formulario se abre al tocar una actividad
  await p.locator('#logPanelName').fill('Unsaved draft — preserve');
  await p.clock.setFixedTime(new Date('2026-10-16T12:30:00Z'));await p.clock.runFor(30001);
  assert.equal(await summary.locator('[data-summary-time]').textContent(),'3h');

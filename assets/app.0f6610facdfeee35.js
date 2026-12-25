@@ -6305,7 +6305,7 @@ function renderToday(key,nested=false){
       ${ring(score,dMax,RSZ,RSZ>140?12:9,gr.c,gr.g)}
       <div ${uiStyle(`position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px`)}>
         <div ${uiStyle(`font-family:'Bebas Neue';font-size:${RSZ>140?54:38}px;line-height:1;color:${gr.c};text-shadow:0 0 40px ${gr.g}`)} data-count="${score}" data-count-suf="%">${score}%</div>
-        <div data-grade="${esc(gr.n)}" ${uiStyle(`font-size:${RSZ>140?14:11.5}px;color:${gr.c};letter-spacing:0.12em;opacity:0.65`)}>${interfaceCopy(gr.n)}</div>
+        <div data-grade="${esc(gr.n)}" role="img" aria-label="${esc(interfaceCopy(gr.n==='SIN PLAN'?'No plan':gr.n))}" ${uiStyle(`font-family:'Bebas Neue';font-size:${RSZ>140?14:11.5}px;line-height:1;color:${gr.c};opacity:0.8`)}><span class="t-ring-letter">${esc(gr.l)}</span></div>
       </div>
         </div>
         ${isToday?`<button data-log-label="${esc(interfaceCopy('LOG'))}" class="today-log-start ${dayLogActiveId()?"live":""} ${routineOrbId()?'cr-log-has-orb':''}" type="button" ${ui('click','openDayLogStart')} aria-label="${interfaceCopy(dayLogActiveId()?"View active Day Log":"Log an activity")}">
@@ -6437,6 +6437,7 @@ function openDayLogStart(){
   const activeId=dayLogActiveId();
   window.__dayLogSelectedId=activeId;
   window.__dayLogPanelMode=activeId?'edit':'new';
+  window.__dayLogPanelOpen=true;
   setTab('log');
   setTimeout(()=>{
     const input=document.querySelector('#logPanelName')||document.querySelector('#logPanelStart');
@@ -6449,9 +6450,12 @@ function openDayLogStart(){
 
 window.__dayLogPanelMode=window.__dayLogPanelMode||'edit';
 window.__dayLogSelectedId=window.__dayLogSelectedId||null;
-function dayLogPanelSelect(id){window.__dayLogSelectedId=id;window.__dayLogPanelMode='edit';render();}
-function dayLogPanelNew(){window.__dayLogPanelMode='new';window.__dayLogSelectedId=null;render();setTimeout(()=>document.getElementById('logPanelName')?.focus(),40);}
-function dayLogPanelCancel(){window.__dayLogPanelMode='edit';render();}
+// En móvil el formulario del Log solo se despliega al tocar una actividad o "Log activity"; en escritorio siempre se ve.
+window.__dayLogPanelOpen=window.__dayLogPanelOpen||false;
+function dayLogPanelReveal(){const s=document.getElementById('scroll');if(s&&window.matchMedia?.('(max-width:879px)').matches)s.scrollTop=0;}
+function dayLogPanelSelect(id){window.__dayLogSelectedId=id;window.__dayLogPanelMode='edit';window.__dayLogPanelOpen=true;render();dayLogPanelReveal();}
+function dayLogPanelNew(){window.__dayLogPanelMode='new';window.__dayLogSelectedId=null;window.__dayLogPanelOpen=true;render();dayLogPanelReveal();setTimeout(()=>document.getElementById('logPanelName')?.focus(),40);}
+function dayLogPanelCancel(){window.__dayLogPanelMode='edit';window.__dayLogPanelOpen=false;render();}
 function dayLogPanelTime(iso){const m=dayLogMinutes(iso);return m==null?'':`${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`;}
 function dayLogPanelParseTime(v){if(!/^\d{2}:\d{2}$/.test(v||''))return null;const [h,m]=v.split(':').map(Number);return h*60+m;}
 function dayLogPanelSave(key){
@@ -6473,12 +6477,12 @@ function dayLogPanelSave(key){
     if(sleepWake){const role=dayLogSleepRole(ev);ev.meta={...(ev.meta||{}),sleepWake:true,...(role?{sleepRole:role,completed:role==='sleep'}:{})};}
     dayLogPersist(key);
   }
-  window.__dayLogPanelMode='edit';window.__dayLogSelectedId=null;haptic(8);render();
+  window.__dayLogPanelMode='edit';window.__dayLogSelectedId=null;window.__dayLogPanelOpen=false;haptic(8);render();
 }
 function dayLogPanelDelete(key){
   const ev=dayLogEvents(key).find(e=>e.id===window.__dayLogSelectedId);if(!ev)return;
   if(!confirm(interfaceCopy("Delete “{name}” from the Day Log?").replace('{name}', () => ev.title)))return;
-  dayLogDelete(ev.id,key);window.__dayLogSelectedId=null;window.__dayLogPanelMode='edit';haptic(8);render();
+  dayLogDelete(ev.id,key);window.__dayLogSelectedId=null;window.__dayLogPanelMode='edit';window.__dayLogPanelOpen=false;haptic(8);render();
 }
 
 function renderDayLogTab(){
@@ -6500,7 +6504,7 @@ function renderDayLogTab(){
   const icon=panelEv?.type==='habit'?'◐':panelEv?.type==='routine'?'◆':'✣';
   const byHour=Array.from({length:24},()=>0);
   evs.forEach(e=>{const a=dayLogMinutes(e.start),d=dayLogDuration(e);if(a!=null&&d>0)byHour[Math.min(23,Math.floor(a/60))]+=d;});
-  return `<div class="fade-up logdesk-shell">
+  return `<div class="fade-up logdesk-shell${window.__dayLogPanelOpen?' logdesk-open':''}">
     <div class="logdesk-grid">
       <div class="logdesk-left">
         <section class="logdesk-list-card logdesk-summary" aria-label="${interfaceCopy("Day summary")}"><div class="logdesk-card-title">${interfaceText('daySummary')}</div><div id="dayLogRecap" data-daylog-key="${esc(key)}" data-daylog-owner="${esc(USER?.id||'')}">${dayLogRecapHTML(key)}</div></section>
@@ -6537,7 +6541,7 @@ function renderDayLogTab(){
       <aside class="logdesk-editor" aria-label="${interfaceText('activityEditor')}">
         <div class="logdesk-editor-top"><button type="button" class="logdesk-new" ${ui('click','dayLogPanelNew')}>＋ &nbsp;${interfaceText('logActivity')}</button></div>
         <div class="logdesk-editor-body">
-          <div class="logdesk-editor-head"><div><div class="logdesk-editor-kicker">${mode==='new'?interfaceText('newActivity'):interfaceText('editActivity')}</div><div class="logdesk-editor-title">${mode==='new'?interfaceText('logNewActivity'):dayLogEsc(panelTitle)}</div></div></div>
+          <div class="logdesk-editor-head"><div><div class="logdesk-editor-kicker">${mode==='new'?interfaceText('newActivity'):interfaceText('editActivity')}</div><div class="logdesk-editor-title">${mode==='new'?interfaceText('logNewActivity'):dayLogEsc(panelTitle)}</div></div><button type="button" class="logdesk-editor-close" aria-label="${interfaceText('close')}" ${ui('click','dayLogPanelCancel')}>×</button></div>
           ${mode==='edit'&&panelEv&&panelEv.type==='manual'?`<div class="logdesk-identity"><div class="logdesk-icon">${icon}</div><div><span class="logdesk-badge">${dayLogTypeLabel(panelEv.type)}</span></div></div>`:''}
           ${mode==='new'||(mode==='edit'&&panelEv&&panelEv.type==='manual')?`<div class="logdesk-field"><label for="logPanelName">${interfaceText('activity')}</label><input id="logPanelName" dir="auto" class="logdesk-input" type="text" maxlength="120" value="${dayLogEsc(panelTitle)}" placeholder="${interfaceText('activityExample')}" autocomplete="off"></div>`:''}
           ${mode==='edit'&&panelEv&&dayLogIsSleepWake(panelEv)?`<div class="logdesk-note">${interfaceCopy("Wake & Sleep Early uses two timestamps: the first tap logs when you woke up, the second logs when you went to sleep. The overnight span is not drawn on the timeline.")}</div>`:mode==='edit'&&panelEv&&panelEv.type!=='manual'?`<div class="logdesk-note">${interfaceCopy('This activity is linked to completion of a {kind}. Its name and type are managed automatically; you can edit the time.').replace('{kind}',dayLogTypeLabel(panelEv.type).toLowerCase())}</div>`:''}
@@ -7124,7 +7128,7 @@ function renderRoutine(){
     <section class="cr-sequence" aria-label="${interfaceCopy("Session steps")}"><ol>${s.q.map((idx,i)=>`<li ${i===0?'aria-current="step"':''}><span>${esc(rt.steps[idx].icon)} ${esc(rt.steps[idx].label)}</span><span>${rt.steps[idx].dur}m</span></li>`).join('')}${Object.keys(s.done).map(idx=>`<li class="cr-step-done"><span>✓ ${esc(rt.steps[idx]?.label)}</span></li>`).join('')}</ol></section></div>`;
 }
 
-function setTab(t){const measurement=window.SHAAHPerformance?.start('tab_'+t);const changed=currentTab!==t;editDayKey=null;resetDayRequest=null;currentTab=t;_lastY=0;tuckNav(false);render();if(changed)tabFade();window.SHAAHPerformance?.finish(measurement,'ok',true);}
+function setTab(t){const measurement=window.SHAAHPerformance?.start('tab_'+t);const changed=currentTab!==t;editDayKey=null;resetDayRequest=null;currentTab=t;if(t!=='log')window.__dayLogPanelOpen=false;_lastY=0;tuckNav(false);render();if(changed)tabFade();window.SHAAHPerformance?.finish(measurement,'ok',true);}
 function setHistTab(t){histTab=t;if(t==="month"&&!histMonth)histMonth=todayKey().slice(0,7);render();}
 function monthShift(ym,d){let[y,m]=ym.split('-').map(Number);m+=d;while(m<1){m+=12;y--;}while(m>12){m-=12;y++;}return`${y}-${String(m).padStart(2,'0')}`;}
 function histMonthShift(d){

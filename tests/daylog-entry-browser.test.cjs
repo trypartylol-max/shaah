@@ -11,21 +11,34 @@ for (const width of [390, 1440]) {
       window.__dayLogSelectedId = null;
       setTab('log');
     });
+    // En móvil el formulario está plegado hasta que se pide; en escritorio siempre se ve.
+    const mobile = width < 880;
+    assert.equal(await page.locator('#logPanelName').isVisible(), !mobile);
+    await page.locator('.logdesk-new').click();
     await page.locator('#logPanelName').fill('Synthetic first activity');
     await page.locator('#logPanelStart').fill('10:00');
     await page.locator('#logPanelEnd').fill('11:00');
     await page.getByRole('button', { name: 'ADD ACTIVITY', exact: true }).click();
     assert.equal(await page.evaluate(() => dayLogEvents(todayKey()).length), 1);
+    if (mobile) { assert.equal(await page.locator('#logPanelName').isVisible(), false); await page.locator('.logdesk-row').click(); }
     await page.locator('#logPanelName').fill('Synthetic edited activity');
     await page.getByRole('button', { name: 'SAVE', exact: true }).click();
     await page.waitForFunction(() => __mockWrites.some(r => r.date === todayKey() && r.data._daylog?.[0]?.title === 'Synthetic edited activity'));
     await page.reload();
     await page.waitForFunction(() => _cfgReady && _live);
     await page.evaluate(() => setTab('log'));
+    if (mobile) {
+      assert.equal(await page.locator('#logPanelName').isVisible(), false);
+      await page.locator('.logdesk-row').click();
+      await page.locator('.logdesk-editor-close').click();
+      assert.equal(await page.locator('#logPanelName').isVisible(), false);
+      await page.locator('.logdesk-row').click();
+    }
     assert.equal(await page.locator('#logPanelName').inputValue(), 'Synthetic edited activity');
     page.once('dialog', dialog => dialog.accept());
     await page.getByRole('button', { name: 'DELETE', exact: true }).click();
     assert.equal(await page.evaluate(() => dayLogEvents(todayKey()).length), 0);
+    if (mobile) await page.locator('.logdesk-new').click();
     await page.locator('#logPanelName').fill('Synthetic second activity');
     await page.locator('#logPanelStart').fill('12:00');
     await page.locator('#logPanelEnd').fill('13:00');

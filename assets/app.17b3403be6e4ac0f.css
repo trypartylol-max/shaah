@@ -197,7 +197,7 @@ html[data-skin="minimal"] .settings-list{background:var(--skin-panel);border-col
   #scroll .today .t-grade {grid-row:2;grid-column:3 / -1;align-self:center;}
 
   /* the three levels side by side, en orden 1·2·3, ahora ANTES de rutinas —
-     pedido de David el 15/09. Columnas explicitas para que el orden no
+     pedido del propietario el 15/09. Columnas explicitas para que el orden no
      dependa del DOM. */
   #scroll .today .t-lvl1  {grid-row:3;grid-column:1 / span 4;}
   #scroll .today .t-lvl2  {grid-row:3;grid-column:5 / span 4;}

@@ -1,11 +1,11 @@
 # CLAUDE.md — SHAAH
 
-Guía para sesiones futuras. Está escrita a partir del código en `68032b3` (2026-11-09), no de los documentos históricos de `docs/`. Si algo de aquí contradice el código, manda el código: verifícalo con `grep` y corrige este archivo.
+Guía para sesiones futuras. Está escrita a partir del código en `68032b3` (2026-11-09). Si algo de aquí contradice el código, manda el código: verifícalo con `grep` y corrige este archivo.
 
 ## Qué es
 PWA de seguimiento de hábitos, en JavaScript puro y sin framework. Cada día puntúa contra el plan vigente ese día y recibe una nota de F a S+. Incluye rutinas con temporizador, Day Log (actividades con hora), Social (personas y combo), Stats e Historial. Datos y login en Supabase (Google, PKCE). Se publica en GitHub Pages: https://trypartylol-max.github.io/shaah/
 
-**El repositorio es público.** No escribas en el código ni en `docs/` emails, nombres de personas, tokens ni datos personales. (El email fijo de `source/app.js` ya se retiró y los builds antiguos de `assets/` se borraron; solo sigue en el historial de git, y el UUID del propietario sigue en `control/index.html`. Ver `docs/ESTADO_ACTUAL_2026-11-09.md`.)
+**El repositorio es público.** No escribas en el código, `docs/`, tests ni mensajes de commit emails, nombres de personas, tokens, rutas de equipos personales ni datos personales. Los detalles internos (entornos, panel del propietario, operación) viven en una guía privada; si te hacen falta, pídeselos al propietario.
 
 ## Qué NO es SHAAH (proyectos aparte)
 SHAAH es solo SHAAH. Desde el 2026-11-25 estos proyectos viven en sus propios repos (mismo origen `trypartylol-max.github.io`, así que comparten la sesión de Google de Supabase):
@@ -37,15 +37,10 @@ SHAAH_SOURCE=source/app.js npm test      # probar el fuente sin reconstruir
 - Despliegue: GitHub Pages sirve la raíz de `main` (workflow automático "pages build and deployment", ~2 min tras el merge; `gh api repos/trypartylol-max/shaah/actions/runs`). `gh` solo funciona por REST (`gh api`), no GraphQL (`gh pr view` falla). Verificar = comparar `index.html`, `sw.js` y cada archivo de `assets/` referenciado contra lo publicado. Desde el shell `github.io` está bloqueado; se hace con `fetch` + `crypto.subtle` desde el navegador integrado (pedir acceso al sitio). El 2026-11-09 coincidían los 31 archivos.
 - `git clone` de GitHub por HTTPS funciona desde el shell. Supabase y `github.io` no.
 
-## Flujo local → test → producción (desde 2026-11-10)
-El propietario revisa los cambios **antes** de publicarlos. No hagas merge a `main` de un cambio visible o de comportamiento sin su OK explícito ("publica").
-- **Local (datos reales):** clon en `~/Sites/shaah` del Mac del propietario (carpeta `~/Sites`, accesible con `device_bash` en `$HOME/mnt/Sites`). Él abre `~/Sites/SHAAH local.command` → `http://localhost:8080/`, sin caché y sin service worker (el servidor devuelve 404 a `sw.js`). Comparte cuenta y datos con producción: lo que marque ahí se guarda de verdad.
-- **Test (datos ficticios):** `~/Sites/SHAAH local TEST.command` → `http://localhost:8081/test-login.html`. Mismo código, pero el servidor reescribe al vuelo la URL y la clave `anon` de Supabase hacia SHAAH-TEST y quita el `integrity` del script de la app; no toca el repo. Login con email y contraseña (Google está desactivado en SHAAH-TEST). Úsalo para cambios de puntuación, persistencia, sincronización o migraciones.
-- Los `.command` viven fuera del repo (en `~/Sites`), a propósito.
-- **Cómo entregar un cambio:** rama → tests → build → `git fetch` + `git checkout <rama>` en `~/Sites/shaah` (por `device_bash`) → avisar al propietario para que lo mire en local → con su OK: PR, merge, verificar hashes publicados y registrar en la Bitácora. Cambios sin efecto visible (docs, tests, limpieza) pueden publicarse directamente.
-- Al terminar, deja `~/Sites/shaah` de nuevo en `main` actualizado.
-- Redirect URLs: producción tiene `http://localhost:8080/**`; SHAAH-TEST, `http://localhost:8081/**`.
-- Auth: en producción solo está activo Google; el proveedor Email se desactivó el 2026-11-10 (todos los usuarios son de Google y evita altas con contraseña por la API). En SHAAH-TEST Email sigue activo porque el modo TEST local entra con email y contraseña. El aviso "Leaked Password Protection Disabled" del linter persiste porque esa opción es del plan Pro; con Email apagado no aplica.
+## Cómo se publica
+El propietario revisa los cambios **antes** de publicarlos. No hagas merge a `main` de un cambio visible o de comportamiento sin su OK explícito ("publica"). Los cambios sin efecto visible (docs, tests, limpieza) pueden publicarse directamente.
+- Rama → tests → build → revisión del propietario → PR → merge → verificar lo publicado → registrar en la Bitácora.
+- Prueba los cambios de puntuación, persistencia, sincronización o migraciones con datos ficticios, nunca con cuentas reales.
 
 ## Mapa de `source/app.js` (las líneas se mueven; usa grep)
 | Zona | Dónde buscar |
@@ -83,7 +78,7 @@ RLS: solo el propietario (`auth.uid() = user_id`). La clave `anon` embebida es p
 - Combo social: si el hábito `social` está marcado, vale la suma de `p` de las partes marcadas; si no hay ninguna parte marcada, vale el total.
 - Notas por porcentaje: S+ ≥95, S ≥85, A ≥72, B ≥45, C ≥30, D ≥15, F debajo. `GRADE(score, max)`.
 - Racha: días consecutivos con ≥30 % (`STREAK_MIN`). Hoy sin marcar no la rompe.
-- Configuración por defecto: máximo 112 (con `nofap` apagado). La cuenta real de David usa otra configuración y otros máximos; no asumas un número fijo.
+- Configuración por defecto: máximo 112 (con `nofap` apagado). Cada cuenta puede usar otra configuración y otros máximos; no asumas un número fijo.
 
 ## Línea de tiempo de configuración (lo más delicado)
 - Cada día se puntúa con la **época** (`CFG.log[]`, ordenada por `from`) vigente ese día. Cambiar el plan crea una época nueva desde hoy y nunca reescribe el pasado.
@@ -115,25 +110,14 @@ Para enseñar SHAAH sin cuenta (por ejemplo en un CV): `https://trypartylol-max.
 ## Recordatorio diario (Web Push, desde 2026-11-17)
 Opcional y por dispositivo: apagado hasta que la persona lo activa en Settings → Account & data (junto al globo del icono). En iPhone solo aparece dentro de la app instalada.
 - **Cliente** (`push*` en `source/app.js`): pide permiso, suscribe el dispositivo con la clave pública VAPID (`PUSH_PUBLIC_KEY`) y llama a la RPC `shaah_push_subscribe` con hora, zona (`dayLogTz()`) e idioma. La preferencia local `shaah_push_<uid>` solo recuerda si está activo y la hora. `pushResync()` refresca la suscripción una vez por sesión. El service worker (`source/sw-template.js`) muestra la notificación y al tocarla abre o enfoca la app.
-- **Servidor** (`supabase/migrations/20261117120000_push_reminders.sql`, ya aplicada en producción): tabla `public.push_subscriptions` (RLS: cada uno lee las suyas; escritura solo por `shaah_push_subscribe` / `shaah_push_unsubscribe`), `shaah_push_run(token)` (solo `service_role`) que reclama las suscripciones vencidas —hora local dentro de [hora, hora + 2 h), no enviado hoy, y sin puntos ese día en `day_logs`— y las marca como enviadas, y un trabajo `pg_cron` cada 5 minutos que llama a la Edge Function `push-reminders` (`supabase/functions/push-reminders/`, `verify_jwt` desactivado, comprueba el token).
-- **Secretos en Vault**, nunca en el repo: `shaah_push_vapid_public`, `shaah_push_vapid_private`, `shaah_push_cron_token`. Si se rotan las claves VAPID hay que actualizar `PUSH_PUBLIC_KEY` y todas las suscripciones dejan de valer.
-- Diagnóstico: `select * from net._http_response order by id desc limit 5;` y `select * from cron.job_run_details order by start_time desc limit 5;`.
+- **Servidor**: `supabase/migrations/20261117120000_push_reminders.sql` y la función `push-reminders`. Cada persona solo lee sus propias suscripciones.
+- Los secretos nunca van en el repo. Si se rotan las claves VAPID hay que actualizar `PUSH_PUBLIC_KEY` y todas las suscripciones dejan de valer.
 
-## Torre de Control (`control/`)
-Panel privado del propietario, página independiente (`control/index.html`, 75 KB, un solo archivo con script inline). Se publica en `/shaah/control/` y también existe una variante `/api/control` fuera del repo. Login con Google (PKCE, clave de sesión `shaah-control-auth-v1`) y comprobación en cliente `user.id === OWNER` (UUID fijo en el archivo; en el cliente es solo de interfaz, la seguridad real está en el servidor). Pestañas: Vista general, Bitácora, PRODUCT ↔ TEST, Publicaciones, Usuarios, Roadmap/incidencias/notas.
-- Usa el **proyecto de producción** (`llpyxktcfubhmthqujpa`): tablas `shaah_control_journal`, `shaah_control_releases`, `shaah_control_environments`, `shaah_control_items`, RPC `shaah_control_metrics` y la Edge Function `control-pages` (en Pages) para publicaciones y usuarios.
-- Ese backend (tablas, RLS, RPC, función) no está versionado en este repo. Revisado el 2026-11-10 con el conector de Supabase: RLS limita las tablas `shaah_control_*` al propietario y la Edge Function `control-pages` valida el JWT contra `/auth/v1/user`, exige el UUID del propietario, solo acepta el origen de GitHub Pages y usa la clave `anon` con el JWT del usuario (sin `service_role`); las acciones de publicación las reenvía a una función de Netlify. No supongas que el `OWNER` del cliente protege nada por sí solo.
-- Carga `supabase-js@2.118.0` desde `../assets/supabase-2.118.0.js` (el mismo archivo que la app) con SRI sha384; su CSP ya no permite ningún origen externo de scripts, solo `'self'` más un script inline por hash. Si cambias el script inline hay que recalcular el hash de la CSP; si actualizas el SDK, el `integrity` de la página de control.
-- Bitácora: tras una entrega significativa y autorizada, `AGENTS.md` y `docs/bitacora.md` piden registrar una entrada en `public.shaah_control_journal` con el conector Supabase (`source_key = github:<owner/repo>:<SHA completo>`, `state='published'` solo tras verificar el despliegue). Si no hay conector, se informa que el registro quedó pendiente; nunca afirmar que se guardó.
+## Panel del propietario (`control/`)
+Página independiente y privada. No la cambies sin que el propietario lo pida. La seguridad está en el servidor, no en el cliente. Si cambias su script inline, recalcula el hash de la CSP; si actualizas el SDK, el `integrity`.
 
-## Entornos de prueba
-- **SHAAH-TEST** (`kpnwiwaiwnndpvtxkvva`): **pausado desde el 2026-11-25** (libera el hueco del plan gratis; el modo `localhost:8081` no funciona mientras esté pausado; se reactiva desde el panel de Supabase o con `restore_project`). Proyecto Supabase aparte, con usuarios sintéticos A/B. Lo usan los scripts de `qa/supabase` y la preview privada de `qa/preview`. No ejecutes `reset-synthetic.cjs` ni `seed-demo.cjs` contra A/B publicados, ni el bootstrap SQL.
-- Desde el shell de Claude Code esos hosts están bloqueados y las credenciales no están en el repo.
-- Flujo recomendado para un cambio: rama + PR, tests unitarios, build, merge, verificar hashes publicados y registrar en Bitácora. `main` se publica tal cual.
-
-## Cosas conocidas (detalle en `docs/ESTADO_ACTUAL_2026-11-09.md`)
+## Cosas conocidas
 - No queda ningún test de navegador omitido. (El dock se oculta a propósito durante el arranque, `#nav.boot-nav`; su test lo comprueba.) Se eliminaron la suite de Glow y la de paridad CSP (comparaban contra builds congelados) y se reactivaron el resto con los valores actuales. Ojo: el panel "Pro shortcuts" va oculto en el DOM de todos los skins y duplica la nota y la tarjeta Work, así que en los tests usa selectores con `:visible`.
 - El botón Collapse All / Expand All de Hoy cubre Core, niveles 1-3, Social combo y la nota; el anillo y el Day Log quedan fuera (`TODAY_ALL_EXCLUDED`).
-- El email personal ya no está en `source/app.js` ni en `assets/`; solo sigue en el historial de git. En `docs/` se sustituyó por `<owner-email>` el 2026-11-15 (23 archivos); no lo vuelvas a escribir en logs ni informes.
 - `assets/` conserva solo el build actual y los `app.*` antiguos que usan los tests (fixtures `production-*`; limpiados el 2026-11-10). El build no limpia los antiguos: al publicar uno nuevo, borra el anterior salvo que algún test lo use (`grep -r app.<hash> tests`).
 - La carga de cuenta (`readAccountRows`) y `reconcileDeletedDays` leen `day_logs` por páginas de 500 filas (`readAllDayLogs`), así que el tope de 1000 filas de PostgREST ya no rompe la carga. Los simuladores de `tests/` deben soportar `order` y `range`.

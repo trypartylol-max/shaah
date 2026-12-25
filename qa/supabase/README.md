@@ -16,7 +16,6 @@ y recuperación y retención verificada. Las 17 comprobaciones SQL anteriores se
 conservan como evidencia histórica, separadas del ensayo Auth actual.
 La [preview privada](https://shaah-test-location-groups.arviler.chatgpt.site)
 también pasó sus siete comprobaciones. Ver el
-[informe actual](../../docs/SHAAH_PRODUCTION_CANDIDATE_2026-10-18.md).
 **No volver a crear la tabla ni ejecutar el bootstrap.**
 
 Se crearon dos usuarios sintéticos nuevos mediante Auth Admin API y se guardaron

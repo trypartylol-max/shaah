@@ -6,7 +6,7 @@ async function open(t,opts={}){
  const p=await openApp(t,undefined,{width:390,height:844},{stayOnToday:true});
  await p.evaluate(o=>{window.__ai=[];window.__copied=[];const rpc=sb.rpc.bind(sb);
   sb.rpc=async(name,args)=>{if(!name.startsWith('shaah_mcp_'))return rpc(name,args);window.__ai.push(name);return{data:1,error:null}};
-  sb.auth.oauth={getUserGrants:async()=>o.grantsError?{data:null,error:{status:500}}:{data:[{client:{id:'c1',name:'Claude'}},{client:{id:'c2',name:'X'}}],error:null},revokeGrant:async a=>{window.__ai.push(a.clientId);return{data:{},error:null}}};
+  sb.auth.oauth={listGrants:async()=>o.grantsError?{data:null,error:{status:500}}:{data:[{client:{id:'c1',name:'Claude'}},{client:{id:'c2',name:'X'}}],error:null},revokeGrant:async a=>{window.__ai.push(a.clientId);return{data:{},error:null}}};
   Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async v=>{if(window.__noClipboard)throw Error('no');window.__copied.push(v)}}});
   openSettings();secOpen={ai:true};render()},opts);
  return p;
@@ -28,6 +28,12 @@ test('disconnecting asks first, then removes old links and every allowed AI',asy
 test('never claims success when an AI could not be disconnected',async t=>{
  const p=await open(t,{grantsError:true});await p.evaluate(()=>{window.confirm=()=>true});await p.locator('.ai-revoke').click();
  await p.locator('.ai-status.is-error').waitFor();assert.doesNotMatch(await p.locator('.ai-status').innerText(),/No AI has access/);
+});
+test('every OAuth method the app calls exists in the real Supabase SDK',()=>{
+ const sdk=fs.readFileSync(path.join(root,'assets/supabase-2.118.0.js'),'utf8'),api=sdk.match(/this\.oauth=\{(getAuthorizationDetails:[^}]*)\}/)[1];
+ const code=['source/app.js','assets/connect-ai.js'].map(f=>fs.readFileSync(path.join(root,f),'utf8')).join('\n');
+ const used=new Set([...code.matchAll(/auth\.oauth\.(\w+)/g)].map(m=>m[1]));assert.ok(used.has('listGrants')&&used.has('revokeGrant'));
+ for(const name of used)assert.match(api,new RegExp('\\b'+name+':'),name);
 });
 test('is not offered in the demo',async t=>{
  const p=await open(t);assert.equal(await p.evaluate(()=>{const u=USER;USER={...u,id:AI_DEMO_USER};const v=aiAvailable();USER=u;return v}),false);

@@ -1,31 +1,42 @@
 // SHAAH MCP server: lets an AI assistant (Claude, ChatGPT…) read and log a SHAAH day.
-// Streamable HTTP transport, stateless, JSON responses. JWT verification is off: every
-// request carries a personal connector link token (in the URL path or as a Bearer token);
-// public.shaah_mcp_owner turns it into one account (see migrations/20261225120000_mcp_links.sql).
+// Streamable HTTP transport, stateless, JSON responses. JWT verification is off at the gateway
+// because this function does its own (see auth.ts): a personal connector link token, which
+// public.shaah_mcp_owner turns into one account, or an OAuth access token from Supabase Auth.
 // The server only ever reads or writes that account's rows, and never the `settings` row.
 import { createClient } from 'npm:@supabase/supabase-js@2.118.0';
 import {
   DATE_RE, dayPlan, summary, findHabit, findSub, parseState, stateName, incomeOf, incomeToState,
   resolveDate, localToISO, shiftDay, syncDayLog, sleepTimes, evtId, doneFrac, LV_NAME, type Json, type Item,
 } from './logic.ts';
+import { challenge, credentialOf, METADATA_PATH, oauthClientOf, resourceMetadata, subPath } from './auth.ts';
 
 const VERSIONS = ['2025-06-18', '2025-03-26', '2024-11-05'];
-const SERVER = { name: 'shaah', version: '1.0.0' };
+const SERVER = { name: 'shaah', version: '1.1.0' };
 const CORS = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'authorization, content-type, mcp-protocol-version, mcp-session-id',
   'Access-Control-Allow-Methods': 'POST, GET, OPTIONS',
+  'Access-Control-Expose-Headers': 'WWW-Authenticate',
 };
 const db = () => createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } });
-const TOKEN = /^shm_[0-9a-f]{48}$/;
+// Public address of the project. Only the local tests set SHAAH_MCP_PUBLIC_URL.
+const BASE = (Deno.env.get('SHAAH_MCP_PUBLIC_URL') || Deno.env.get('SUPABASE_URL')!).replace(/\/+$/, '');
 async function ownerOf(req: Request): Promise<string | null> {
-  const fromPath = new URL(req.url).pathname.split('/').filter(Boolean).pop() ?? '';
-  const bearer = (req.headers.get('authorization') ?? '').replace(/^Bearer\s+/i, '');
-  const token = [bearer, fromPath].find((t) => TOKEN.test(t));
-  if (!token) return null;
-  const { data, error } = await db().rpc('shaah_mcp_owner', { p_token: token });
-  if (error) throw new Error('lookup failed');
-  return typeof data === 'string' ? data : null;
+  const c = credentialOf(req.url, req.headers.get('authorization'));
+  if (c.kind === 'none') return null;
+  if (c.kind === 'link') {
+    const { data, error } = await db().rpc('shaah_mcp_owner', { p_token: c.token });
+    if (error) throw new Error('lookup failed');
+    return typeof data === 'string' ? data : null;
+  }
+  // Auth checks signature, expiry and that the session still exists, so a disconnected AI stops at once.
+  const { data, error } = await db().auth.getUser(c.token);
+  if (error) {
+    if (error.status && error.status >= 400 && error.status < 500 && error.status !== 429) return null;
+    throw new Error('lookup failed');
+  }
+  // Only tokens approved for an AI. A SHAAH session token is not a connector credential.
+  return oauthClientOf(c.token) ? data.user?.id ?? null : null;
 }
 type Ctx = { uid: string; sb: ReturnType<typeof db>; cfg: Json; tz: string; today: string };
 
@@ -261,9 +272,13 @@ async function handle(uid: string, msg: Json) {
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS });
+  const path = subPath(req.url);
+  if (path === METADATA_PATH && req.method === 'GET') return Response.json(resourceMetadata(BASE), { headers: { ...CORS, 'Cache-Control': 'public, max-age=300' } });
   let uid: string | null = null;
   try { uid = await ownerOf(req); } catch { return Response.json(fail(null, -32000, 'Try again in a moment'), { status: 503, headers: CORS }); }
-  if (!uid) return Response.json(fail(null, -32001, 'Unknown connector link'), { status: 401, headers: CORS });
+  if (!uid && path) return Response.json(fail(null, -32001, 'Unknown connector link'), { status: 401, headers: CORS });
+  // Shared address: the 401 tells the AI where to send the person to sign in.
+  if (!uid) return Response.json(fail(null, -32001, 'Sign in to SHAAH'), { status: 401, headers: { ...CORS, 'WWW-Authenticate': challenge(BASE, req.headers.has('authorization')) } });
   if (req.method !== 'POST') return new Response('Method not allowed', { status: 405, headers: { ...CORS, Allow: 'POST' } });
   let body: Json;
   try { body = await req.json(); } catch { return Response.json(fail(null, -32700, 'Parse error'), { status: 400, headers: CORS }); }

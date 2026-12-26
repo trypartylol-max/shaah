@@ -113,8 +113,12 @@ Opcional y por dispositivo: apagado hasta que la persona lo activa en Settings �
 - **Servidor**: `supabase/migrations/20261117120000_push_reminders.sql` y la función `push-reminders`. Cada persona solo lee sus propias suscripciones.
 - Los secretos nunca van en el repo. Si se rotan las claves VAPID hay que actualizar `PUSH_PUBLIC_KEY` y todas las suscripciones dejan de valer.
 
-## Conectar mi IA (link personal del conector MCP)
-Settings → Connect my AI (`ai*` en `source/app.js`). Crea un link con la RPC `shaah_mcp_create_link` y los anula todos con `shaah_mcp_revoke_links`. El token se muestra una sola vez y vive solo en memoria (`_ai`): no lo guardes en `localStorage` ni lo registres. Se descarta al cerrar Settings o cambiar de cuenta. No se ofrece en la demo. Tests: `tests/connect-ai-browser.test.cjs`.
+## Conectar mi IA (conector MCP con la cuenta de SHAAH)
+Settings → Connect my AI (`ai*` en `source/app.js`) muestra una dirección única y pública, `…/functions/v1/shaah-mcp`. La IA recibe un 401, descubre Supabase Auth (servidor OAuth 2.1) y manda a la persona a `connect-ai.html`, que pide permiso.
+- **`connect-ai.html` + `assets/connect-ai.js`** (editados a mano, fuera del build): usan la misma sesión que la app. Sin sesión, guardan la solicitud en `sessionStorage` (`shaah_connect_ai`, 10 min) y mandan a `./`; `connectAiResume()` vuelve tras el login. El nombre de la IA lo pone ella misma: siempre como texto y siempre con el dominio de destino a la vista.
+- **`supabase/functions/shaah-mcp/auth.ts`**: acepta el token OAuth (validado con `auth.getUser`, y solo si lleva `client_id`) o un link personal antiguo (`shm_…`), que sigue funcionando hasta que se anula.
+- **Candado**: un token OAuth de Supabase tiene los mismos permisos que la sesión de la persona. La migración `20261226160000_oauth_clients_only_through_mcp.sql` lo bloquea en la Data API (`pgrst.db_pre_request`) y en RLS. Aplícala **antes** de encender el servidor OAuth. Toda función Edge nueva que acepte el JWT del usuario debe rechazar los que lleven `client_id` (como `delete-account`).
+- Pasos para encenderlo: `supabase/functions/shaah-mcp/README.md`. Tests: `tests/connect-ai-browser.test.cjs`, `tests/shaah-mcp-auth-regression.test.cjs`, `supabase/tests/oauth_clients_test.sql`.
 
 ## Panel del propietario (`control/`)
 Página independiente y privada. No la cambies sin que el propietario lo pida. La seguridad está en el servidor, no en el cliente. Si cambias su script inline, recalcula el hash de la CSP; si actualizas el SDK, el `integrity`.

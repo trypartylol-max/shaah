@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src https://llpyxktcfubhmthqujpa.supabase.co; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#07070f">
+<title>SHAAH · Connect my AI</title>
+<style>
+  :root{color-scheme:dark}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:#07070f;color:#d6d6e2;font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{width:100%;max-width:440px;padding:32px 20px calc(32px + env(safe-area-inset-bottom))}
+  .brand{font-weight:700;letter-spacing:.12em;color:#fbbf24;margin:0 0 20px}
+  h1{font-size:25px;line-height:1.25;margin:0 0 14px;color:#fff;overflow-wrap:anywhere}
+  p{margin:0 0 14px}ul{margin:0 0 18px;padding-inline-start:20px}li{margin-bottom:6px}
+  .facts{border:1px solid #22223a;border-radius:12px;padding:12px 14px;margin:0 0 18px;font-size:14.5px;overflow-wrap:anywhere}
+  .facts span{display:block;color:#9a9ab2;font-size:13px}.facts b{display:block;color:#fff;font-weight:600}.facts b+span{margin-top:9px}
+  .warn{border:1px solid #f59e0b;border-radius:12px;padding:12px 14px;color:#fcd34d}
+  .muted{color:#9a9ab2;font-size:14px}a{color:#fbbf24}
+  button,.button{display:block;width:100%;min-height:50px;margin:0 0 10px;padding:13px;border-radius:12px;border:1px solid #33334d;background:none;color:#d6d6e2;font:inherit;font-weight:600;text-align:center;text-decoration:none;cursor:pointer}
+  .primary{background:#fbbf24;border-color:#fbbf24;color:#17120a}button:disabled{opacity:.55;cursor:default}
+  :focus-visible{outline:3px solid #fff;outline-offset:3px}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <p class="brand">SHAAH</p>
+  <div id="view" aria-live="polite"><p>…</p></div>
+</main>
+<noscript><p>SHAAH needs JavaScript to connect your AI.</p></noscript>
+<script src="./assets/supabase-2.118.0.js" integrity="sha384-TcHRA3zBbn+Lexh5n+Oil4guNPOS3rjNDpGRAN46u/s/mB2IZ50ceC6TYDU2yvgK" crossorigin="anonymous"></script>
+<script src="./assets/connect-ai.js"></script>
+</body>
+</html>

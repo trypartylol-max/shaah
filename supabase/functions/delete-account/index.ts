@@ -21,6 +21,10 @@ Deno.serve(async (req) => {
   const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } });
   const { data: who, error: authError } = await admin.auth.getUser(jwt);
   if (authError || !who?.user?.id) return Response.json({ error: 'Sign in required' }, { status: 401, headers });
+  // An access token issued to a connected AI (it carries client_id) can never delete the account.
+  let client: unknown = 'unreadable';
+  try { const p = jwt.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'); client = JSON.parse(atob(p.padEnd(Math.ceil(p.length / 4) * 4, '='))).client_id; } catch { /* stays rejected */ }
+  if (client) return Response.json({ error: 'Not allowed' }, { status: 403, headers });
   let body: { confirm?: string } = {};
   try { body = await req.json(); } catch { body = {}; }
   // The client must send the confirmation explicitly, so a stray request cannot delete an account.

@@ -1497,7 +1497,6 @@ const UI_ACTIONS=Object.freeze({
   pushTime:uiRule('change',[],n=>pushSetTime(n.value)),
   exportData:uiRule('click',[],()=>exportData()),
   deleteAccount:uiRule('click',[],()=>deleteAccount()),
-  aiCreate:uiRule('click',[],()=>aiCreate()),
   aiCopy:uiRule('click',[],()=>aiCopy()),
   aiRevoke:uiRule('click',[],()=>aiRevoke()),
   importPick:uiRule('click',[],()=>importPick()),
@@ -3658,22 +3657,18 @@ const interfaceMessages = {
   aiIntro: ["Tell your AI what you did and it logs it in SHAAH. For now it works with Claude.", "Cuéntale a tu IA lo que hiciste y ella lo anota en SHAAH. Por ahora funciona con Claude.", "ספרו ל-AI מה עשיתם והוא ירשום את זה ב-SHAAH. כרגע זה עובד עם Claude."],
   aiExample: ["“I woke up at 7 and meditated”", "“Me desperté a las 7 y medité”", "”התעוררתי ב-7 ועשיתי מדיטציה”"],
   aiAccess: ["Your AI will be able to read and change your days: habits, income, sleep times, Social and notes.", "Tu IA podrá leer y cambiar tus días: hábitos, ingresos, horas de sueño, Social y notas.", "ה-AI יוכל לקרוא ולשנות את הימים שלך: הרגלים, הכנסות, שעות שינה, חברתי והערות."],
-  aiCreate: ["Create my link", "Crear mi link", "יצירת הקישור שלי"],
-  aiCreating: ["Creating…", "Creando…", "יוצר…"],
-  aiCopy: ["Copy my link", "Copiar mi link", "העתקת הקישור"],
+  aiCopy: ["Copy the address", "Copiar la dirección", "העתקת הכתובת"],
   aiCopied: ["Copied", "Copiado", "הועתק"],
-  aiSecret: ["This link works like a password. Don't share it. It is shown only now: if you lose it, create another one.", "Este link funciona como una contraseña. No lo compartas. Solo se muestra ahora: si lo pierdes, crea otro.", "הקישור הזה פועל כמו סיסמה. אין לשתף אותו. הוא מוצג רק עכשיו: אם הוא אבד, צרו קישור חדש."],
-  aiStepCopy: ["Copy your link.", "Copia tu link.", "העתיקו את הקישור."],
+  aiStepCopy: ["Copy this address. It is the same for everyone.", "Copia esta dirección. Es la misma para todos.", "העתיקו את הכתובת. היא זהה לכולם."],
   aiStepOpen: ["Open Claude's connectors", "Abre los conectores de Claude", "פתחו את המחברים של Claude"],
   aiStepAdd: ["Tap + and choose “Add custom connector”.", "Toca + y elige “Añadir conector personalizado”.", "הקישו על + ובחרו “Add custom connector”."],
-  aiStepPaste: ["Paste your link and continue.", "Pega tu link y continúa.", "הדביקו את הקישור והמשיכו."],
-  aiStepTry: ["In a new chat, ask: “How is my day going in SHAAH?”", "En un chat nuevo, pregunta: “¿Cómo va mi día en SHAAH?”", "בצ'אט חדש, שאלו: ”איך הולך היום שלי ב-SHAAH?”"],
+  aiStepPaste: ["Name it SHAAH, paste the address and tap “Add”.", "Ponle de nombre SHAAH, pega la dirección y toca “Añadir”.", "תנו לו את השם SHAAH, הדביקו את הכתובת והקישו “Add”."],
+  aiStepTry: ["Tap “Connect”, sign in with your SHAAH account and allow it. Then ask in a new chat: “How is my day going in SHAAH?”", "Toca “Conectar”, entra con tu cuenta de SHAAH y dale permiso. Después pregunta en un chat nuevo: “¿Cómo va mi día en SHAAH?”", "הקישו “Connect”, היכנסו עם חשבון SHAAH שלכם ואשרו. אחר כך שאלו בצ'אט חדש: ”איך הולך היום שלי ב-SHAAH?”"],
   aiRevoke: ["Disconnect all my AIs", "Desconectar todas mis IA", "ניתוק כל ה-AI שלי"],
-  aiRevokeConfirm: ["Disconnect every AI? The links you created stop working. Your days are not deleted.", "¿Desconectar todas las IA? Los links que creaste dejan de funcionar. Tus días no se borran.", "לנתק את כל ה-AI? הקישורים שיצרתם יפסיקו לעבוד. הימים שלכם לא יימחקו."],
+  aiRevokeConfirm: ["Disconnect every AI? They lose access now, including any older personal links. Your days are not deleted.", "¿Desconectar todas las IA? Pierden el acceso ahora, también los links personales antiguos. Tus días no se borran.", "לנתק את כל ה-AI? הם יאבדו גישה עכשיו, כולל קישורים אישיים ישנים. הימים שלכם לא יימחקו."],
   aiRevoked: ["Done. No AI has access now.", "Listo. Ninguna IA tiene acceso ahora.", "בוצע. לאף AI אין גישה כעת."],
-  aiLimit: ["You already have 5 links. Disconnect all your AIs and create a new one.", "Ya tienes 5 links. Desconecta todas tus IA y crea uno nuevo.", "כבר יש לך 5 קישורים. נתקו את כל ה-AI וצרו קישור חדש."],
   aiFailed: ["It didn't work. Check your connection and try again.", "No se pudo. Revisa tu conexión y vuelve a intentarlo.", "זה לא הצליח. בדקו את החיבור ונסו שוב."],
-  aiCopyFailed: ["Could not copy it. Select the link and copy it by hand.", "No se pudo copiar. Selecciona el link y cópialo a mano.", "לא ניתן להעתיק. בחרו את הקישור והעתיקו ידנית."],
+  aiCopyFailed: ["Could not copy it. Select the address and copy it by hand.", "No se pudo copiar. Selecciona la dirección y cópiala a mano.", "לא ניתן להעתיק. בחרו את הכתובת והעתיקו ידנית."],
   pushTitle: ["Daily reminder", "Recordatorio diario", "תזכורת יומית"],
   pushBody: ["One notification at this time, only on days you haven't marked anything yet. On this device only.", "Una notificación a esta hora, solo los días en que aún no marcaste nada. Solo en este dispositivo.", "התראה אחת בשעה הזו, רק בימים שעוד לא סימנת בהם כלום. במכשיר הזה בלבד."],
   pushTime: ["Time", "Hora", "שעה"],
@@ -5040,6 +5035,7 @@ async function boot(){
     AUTH_ERR=e.message;
   }
 
+  if(connectAiResume(session?.user))return;
   if(authRevision===_arrivalAuthRevision)activateAccountSession(session);
   if(USER&&(location.search||location.hash))history.replaceState({},'',location.pathname);
 }
@@ -5642,51 +5638,54 @@ function tipDismiss(id){
   t[id]={...cur,n:(cur.n||0)+1,until:dayShift(tk,id==='remind'?1:7)};t._lastDay=tk;
   saveCfgPref();render();
 }
-// ── Connect my AI: a personal connector link for the shaah-mcp function (supabase/functions/shaah-mcp).
-// The server returns the token once and keeps only its hash. Here it lives in memory only: never in
-// localStorage, never logged, and dropped when Settings closes or the account changes.
-const AI_TOKEN_RE=/^shm_[0-9a-f]{48}$/;
+// ── Connect my AI: one public address for everyone (supabase/functions/shaah-mcp). The AI sends the
+// person to connect-ai.html, which asks for permission with their SHAAH account. There is no secret here.
+// Older personal links (shm_…) keep working until the person disconnects all their AIs.
 const AI_DEMO_USER='demo-user'; // assets/demo-mode.js: the demo has no account to connect
 const AI_CONNECTORS_URL='https://claude.ai/customize/connectors';
-let _ai={busy:'',link:'',status:'',error:false,reveal:false};
-function aiReset(){_ai={busy:'',link:'',status:'',error:false,reveal:false};}
+const AI_ADDRESS=`${SUPABASE_URL}/functions/v1/shaah-mcp`;
+const AI_PENDING_KEY='shaah_connect_ai',AI_PENDING_TTL=10*60*1000; // written by assets/connect-ai.js before signing in
+let _ai={busy:'',status:'',error:false};
+function aiReset(){_ai={busy:'',status:'',error:false};}
 function aiAvailable(){return !!USER&&USER.id!==AI_DEMO_USER;}
-function aiSay(status,error=false,more={}){_ai={..._ai,busy:'',status,error,...more};render();}
-async function aiCall(kind,name,args,done){
-  if(!aiAvailable()||_ai.busy)return;
-  const owner=USER.id,epoch=_syncEpoch,here=()=>USER?.id===owner&&_syncEpoch===epoch&&settingsOpen;
-  _ai={..._ai,busy:kind,status:'',error:false};render();
-  try{
-    const {data,error}=await sb.rpc(name,args);
-    if(!here())return;
-    if(error)aiSay(error.code==='54000'?'aiLimit':'aiFailed',true);else done(data);
-  }catch(e){if(here())aiSay('aiFailed',true);}
-}
-function aiCreate(){
-  return aiCall('create','shaah_mcp_create_link',{p_label:'Claude'},token=>{
-    if(!AI_TOKEN_RE.test(token||''))return aiSay('aiFailed',true);
-    aiSay('',false,{link:`${SUPABASE_URL}/functions/v1/shaah-mcp/${token}`,reveal:false});
-  });
-}
-function aiRevoke(){
+function aiSay(status,error=false){_ai={busy:'',status,error};render();}
+async function aiRevoke(){
   if(!aiAvailable()||_ai.busy||!confirm(interfaceText('aiRevokeConfirm')))return;
-  return aiCall('revoke','shaah_mcp_revoke_links',{},()=>aiSay('aiRevoked',false,{link:'',reveal:false}));
+  const owner=USER.id,epoch=_syncEpoch,here=()=>USER?.id===owner&&_syncEpoch===epoch;
+  _ai={busy:'revoke',status:'',error:false};render();
+  let ok=false;
+  try{
+    const links=await sb.rpc('shaah_mcp_revoke_links',{});
+    if(!here())return;
+    const grants=await sb.auth.oauth.getUserGrants();
+    ok=!links.error&&!grants.error;
+    for(const g of grants.data||[]){
+      if(!here())return;
+      const {error}=await sb.auth.oauth.revokeGrant({clientId:g.client.id});if(error)ok=false;
+    }
+  }catch(e){ok=false;}
+  if(here()&&settingsOpen)aiSay(ok?'aiRevoked':'aiFailed',!ok);
 }
 async function aiCopy(){
-  const link=_ai.link;if(!link)return;
-  try{await navigator.clipboard.writeText(link);if(_ai.link===link)aiSay('aiCopied');}
-  catch(e){if(_ai.link===link)aiSay('aiCopyFailed',true,{reveal:true});}
+  try{await navigator.clipboard.writeText(AI_ADDRESS);aiSay('aiCopied');}
+  catch(e){aiSay('aiCopyFailed',true);}
+}
+// Back from signing in: continue the connection that was waiting for it.
+function connectAiResume(user){
+  if(!user||user.id===AI_DEMO_USER)return false;
+  let p=null;
+  try{p=JSON.parse(sessionStorage.getItem(AI_PENDING_KEY));sessionStorage.removeItem(AI_PENDING_KEY);}catch(e){}
+  if(!p||!/^[\w-]{8,128}$/.test(p.id||'')||!(Date.now()-p.at<AI_PENDING_TTL))return false;
+  location.replace('./connect-ai.html?authorization_id='+p.id);return true;
 }
 function aiSettingsHTML(){
-  const {busy,link,status,error,reveal}=_ai,shown=reveal?link:link.replace(/shm_([0-9a-f]{4})[0-9a-f]+$/,'shm_$1••••••••');
+  const {busy,status,error}=_ai;
   return `<div class="ai-setting" data-ai-setting aria-busy="${!!busy}">
     <p>${interfaceText('aiIntro')}</p><p class="ai-example">${interfaceText('aiExample')}</p>
-    ${link?`<code class="ai-link" dir="ltr" data-ai-link>${esc(shown)}</code>
+    <code class="ai-link" dir="ltr" data-ai-link>${esc(AI_ADDRESS)}</code>
     <button type="button" class="ai-main" ${ui('click','aiCopy')}>${interfaceText('aiCopy')}</button>
-    <p class="ai-warning">${interfaceText('aiSecret')}</p>
-    <ol class="ai-steps"><li>${interfaceText('aiStepCopy')}</li><li><a href="${AI_CONNECTORS_URL}" target="_blank" rel="noopener noreferrer">${interfaceText('aiStepOpen')}</a></li><li>${interfaceText('aiStepAdd')}</li><li>${interfaceText('aiStepPaste')}</li><li>${interfaceText('aiStepTry')}</li></ol>`
-    :`<p class="ai-warning">${interfaceText('aiAccess')}</p>
-    <button type="button" class="ai-main" ${busy?'disabled':''} ${ui('click','aiCreate')}>${interfaceText(busy==='create'?'aiCreating':'aiCreate')}</button>`}
+    <ol class="ai-steps"><li>${interfaceText('aiStepCopy')}</li><li><a href="${AI_CONNECTORS_URL}" target="_blank" rel="noopener noreferrer">${interfaceText('aiStepOpen')}</a></li><li>${interfaceText('aiStepAdd')}</li><li>${interfaceText('aiStepPaste')}</li><li>${interfaceText('aiStepTry')}</li></ol>
+    <p class="ai-warning">${interfaceText('aiAccess')}</p>
     <p class="ai-status${error?' is-error':''}" role="status" aria-live="polite">${status?interfaceText(status):''}</p>
     <button type="button" class="ai-revoke" ${busy?'disabled':''} ${ui('click','aiRevoke')}>${interfaceText('aiRevoke')}</button>
   </div>`;

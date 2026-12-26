@@ -5657,7 +5657,7 @@ async function aiRevoke(){
   try{
     const links=await sb.rpc('shaah_mcp_revoke_links',{});
     if(!here())return;
-    const grants=await sb.auth.oauth.getUserGrants();
+    const grants=await sb.auth.oauth.listGrants();
     ok=!links.error&&!grants.error;
     for(const g of grants.data||[]){
       if(!here())return;

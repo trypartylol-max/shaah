@@ -113,6 +113,9 @@ Opcional y por dispositivo: apagado hasta que la persona lo activa en Settings �
 - **Servidor**: `supabase/migrations/20261117120000_push_reminders.sql` y la función `push-reminders`. Cada persona solo lee sus propias suscripciones.
 - Los secretos nunca van en el repo. Si se rotan las claves VAPID hay que actualizar `PUSH_PUBLIC_KEY` y todas las suscripciones dejan de valer.
 
+## Conectar mi IA (link personal del conector MCP)
+Settings → Connect my AI (`ai*` en `source/app.js`). Crea un link con la RPC `shaah_mcp_create_link` y los anula todos con `shaah_mcp_revoke_links`. El token se muestra una sola vez y vive solo en memoria (`_ai`): no lo guardes en `localStorage` ni lo registres. Se descarta al cerrar Settings o cambiar de cuenta. No se ofrece en la demo. Tests: `tests/connect-ai-browser.test.cjs`.
+
 ## Panel del propietario (`control/`)
 Página independiente y privada. No la cambies sin que el propietario lo pida. La seguridad está en el servidor, no en el cliente. Si cambias su script inline, recalcula el hash de la CSP; si actualizas el SDK, el `integrity`.
 

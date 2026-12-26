@@ -1497,6 +1497,9 @@ const UI_ACTIONS=Object.freeze({
   pushTime:uiRule('change',[],n=>pushSetTime(n.value)),
   exportData:uiRule('click',[],()=>exportData()),
   deleteAccount:uiRule('click',[],()=>deleteAccount()),
+  aiCreate:uiRule('click',[],()=>aiCreate()),
+  aiCopy:uiRule('click',[],()=>aiCopy()),
+  aiRevoke:uiRule('click',[],()=>aiRevoke()),
   importPick:uiRule('click',[],()=>importPick()),
   restoreDefaults:uiRule('click',[],()=>{if(confirm(interfaceCopy("Restore all default settings?"))){CFG=JSON.parse(JSON.stringify(DEFAULT_CFG));saveCfg();render();}}),
   signOut:uiRule('click',['boolean'],(n,e,forget)=>signOut(forget)),
@@ -3002,7 +3005,7 @@ function resetAccountView(){
   bulkPeopleSelection=[];bulkPeopleQuery='';bulkPeopleScope='all';_historySafety=historySafetyState();
   window.__dayLogActive=null;window.__dayLogSelectedId=null;window.__dayLogPanelMode='edit';
   dayLogEditClose();_lastY=0;tuckNav(false);
-  _syncText='SYNC…';_syncColor='#f59e0b';_signOutStatus='';
+  _syncText='SYNC…';_syncColor='#f59e0b';_signOutStatus='';aiReset();
 }
 function restoreAccountLocal(){
   if(!USER)return;
@@ -3516,6 +3519,7 @@ async function deleteAccount(){
 function settingsRowInfo(key){
   const rows={
     data:{label:interfaceCopy("Account & data"),icon:'<circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/>'},
+    ai:{label:interfaceCopy("Connect my AI"),icon:'<path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0ZM12 17v4"/>'},
     trav:{label:interfaceCopy("Modes"),detail:interfaceCopy("Work / Vacation"),icon:'<path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/>'},
     hab:{label:interfaceCopy("Habits & weights"),icon:'<path d="m3 6 1.5 1.5L7 4.5M10 6h11M3 12h4M10 12h11M3 18h4M10 18h11"/>'},
     rout:{label:interfaceCopy("Routines"),icon:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6M19 5l1.5-1.5"/>'},
@@ -3651,6 +3655,25 @@ const interfaceMessages = {
   starterSeeTomorrow: ["See you tomorrow.", "Nos vemos mañana.", "נתראה מחר."],
   starterFirstDone: ["First day done. See you tomorrow.", "Primer día hecho. Nos vemos mañana.", "היום הראשון הושלם. נתראה מחר."],
   starterFreshStart: ["Welcome back. Today is a fresh start.", "Qué bueno verte de nuevo. Hoy empiezas de cero.", "טוב שחזרת. היום מתחילים מחדש."],
+  aiIntro: ["Tell your AI what you did and it logs it in SHAAH. For now it works with Claude.", "Cuéntale a tu IA lo que hiciste y ella lo anota en SHAAH. Por ahora funciona con Claude.", "ספרו ל-AI מה עשיתם והוא ירשום את זה ב-SHAAH. כרגע זה עובד עם Claude."],
+  aiExample: ["“I woke up at 7 and meditated”", "“Me desperté a las 7 y medité”", "”התעוררתי ב-7 ועשיתי מדיטציה”"],
+  aiAccess: ["Your AI will be able to read and change your days: habits, income, sleep times, Social and notes.", "Tu IA podrá leer y cambiar tus días: hábitos, ingresos, horas de sueño, Social y notas.", "ה-AI יוכל לקרוא ולשנות את הימים שלך: הרגלים, הכנסות, שעות שינה, חברתי והערות."],
+  aiCreate: ["Create my link", "Crear mi link", "יצירת הקישור שלי"],
+  aiCreating: ["Creating…", "Creando…", "יוצר…"],
+  aiCopy: ["Copy my link", "Copiar mi link", "העתקת הקישור"],
+  aiCopied: ["Copied", "Copiado", "הועתק"],
+  aiSecret: ["This link works like a password. Don't share it. It is shown only now: if you lose it, create another one.", "Este link funciona como una contraseña. No lo compartas. Solo se muestra ahora: si lo pierdes, crea otro.", "הקישור הזה פועל כמו סיסמה. אין לשתף אותו. הוא מוצג רק עכשיו: אם הוא אבד, צרו קישור חדש."],
+  aiStepCopy: ["Copy your link.", "Copia tu link.", "העתיקו את הקישור."],
+  aiStepOpen: ["Open Claude's connectors", "Abre los conectores de Claude", "פתחו את המחברים של Claude"],
+  aiStepAdd: ["Tap + and choose “Add custom connector”.", "Toca + y elige “Añadir conector personalizado”.", "הקישו על + ובחרו “Add custom connector”."],
+  aiStepPaste: ["Paste your link and continue.", "Pega tu link y continúa.", "הדביקו את הקישור והמשיכו."],
+  aiStepTry: ["In a new chat, ask: “How is my day going in SHAAH?”", "En un chat nuevo, pregunta: “¿Cómo va mi día en SHAAH?”", "בצ'אט חדש, שאלו: ”איך הולך היום שלי ב-SHAAH?”"],
+  aiRevoke: ["Disconnect all my AIs", "Desconectar todas mis IA", "ניתוק כל ה-AI שלי"],
+  aiRevokeConfirm: ["Disconnect every AI? The links you created stop working. Your days are not deleted.", "¿Desconectar todas las IA? Los links que creaste dejan de funcionar. Tus días no se borran.", "לנתק את כל ה-AI? הקישורים שיצרתם יפסיקו לעבוד. הימים שלכם לא יימחקו."],
+  aiRevoked: ["Done. No AI has access now.", "Listo. Ninguna IA tiene acceso ahora.", "בוצע. לאף AI אין גישה כעת."],
+  aiLimit: ["You already have 5 links. Disconnect all your AIs and create a new one.", "Ya tienes 5 links. Desconecta todas tus IA y crea uno nuevo.", "כבר יש לך 5 קישורים. נתקו את כל ה-AI וצרו קישור חדש."],
+  aiFailed: ["It didn't work. Check your connection and try again.", "No se pudo. Revisa tu conexión y vuelve a intentarlo.", "זה לא הצליח. בדקו את החיבור ונסו שוב."],
+  aiCopyFailed: ["Could not copy it. Select the link and copy it by hand.", "No se pudo copiar. Selecciona el link y cópialo a mano.", "לא ניתן להעתיק. בחרו את הקישור והעתיקו ידנית."],
   pushTitle: ["Daily reminder", "Recordatorio diario", "תזכורת יומית"],
   pushBody: ["One notification at this time, only on days you haven't marked anything yet. On this device only.", "Una notificación a esta hora, solo los días en que aún no marcaste nada. Solo en este dispositivo.", "התראה אחת בשעה הזו, רק בימים שעוד לא סימנת בהם כלום. במכשיר הזה בלבד."],
   pushTime: ["Time", "Hora", "שעה"],
@@ -3877,6 +3900,7 @@ function skinInterfaceLabel(skin) {
   return skin?.id==='minimal'?interfaceCopy('Low stimulation'):skin?.label||'Original';
 }
 const interfaceCopies = {
+  "Connect my AI": ["Connect my AI", "Conectar mi IA", "חיבור ה-AI שלי"],
   "LOG": ["LOG", "REGISTRAR", "רישום פעילות"],
   "pts": ["pts", "pts", "נק׳"],
   "Location group name (e.g. Israel)": ["Location group name (e.g. Israel)", "Nombre del grupo de ubicación (p. ej., Israel)", "שם קבוצת מיקום (למשל, ישראל)"],
@@ -4586,6 +4610,7 @@ function renderSettings(){
       <button data-delete-account ${ui('click','deleteAccount')} ${uiStyle(`width:100%;background:none;border:1px solid #3a1c1c;color:#f87171;font-family:inherit;font-size:14px;padding:12px;border-radius:10px;cursor:pointer;margin-top:18px`)}>${interfaceCopy("Delete account")}</button>
       <p ${uiStyle(`font-size:12px;color:#8888a4;line-height:1.6;margin-top:8px`)}>${interfaceCopy("Deletes your account and all its data on every device. It cannot be undone.")}</p>
       <p ${uiStyle(`font-size:13px;line-height:1.6;margin-top:16px;text-align:center`)}><a data-privacy-link href="privacy.html" target="_blank" rel="noopener" ${uiStyle(`color:#a4a4ba`)}>${interfaceCopy("Privacy policy")}</a></p>`,"st-full")}
+            ${aiAvailable()?stCard("ai",interfaceCopy("Connect my AI"),"#9090aa",aiSettingsHTML()):''}
             ${stCard("trav",interfaceText('mode'),"#9090aa",`
       <div ${uiStyle(`font-size:13.5px;color:#8888a4;line-height:1.5;margin-bottom:10px`)}>${interfaceCopy("Work and Vacation have independent point values for every habit. Switching mode changes which values are used; Vacation also pauses Work from today.")}</div>
       <div ${uiStyle(`display:flex;gap:7px;margin-bottom:16px`)}>
@@ -4754,7 +4779,7 @@ function closeReview(){ reviewOpen=false; render(); }
 function openSettings(){ settingsOpen=true; secOpen={}; haptic(10); render(); }
 const DELETE_NAV_KEY='shaah_delete_account_nav';
 function deleteNavPending(){try{if(sessionStorage.getItem(DELETE_NAV_KEY)!=='1')return false;sessionStorage.removeItem(DELETE_NAV_KEY);return true;}catch(e){return false;}}
-function closeSettings(){ settingsOpen=false; render(); }
+function closeSettings(){ settingsOpen=false; aiReset(); render(); }
 // Importa un export de SHAAH, o un archivo suelto de personas.
 // Nunca pisa días que ya existen, y deja instantánea antes de tocar la config.
 function importPick(){
@@ -5616,6 +5641,55 @@ function tipDismiss(id){
   const t=tipsState(),cur=t[id]||{},tk=todayKey();
   t[id]={...cur,n:(cur.n||0)+1,until:dayShift(tk,id==='remind'?1:7)};t._lastDay=tk;
   saveCfgPref();render();
+}
+// ── Connect my AI: a personal connector link for the shaah-mcp function (supabase/functions/shaah-mcp).
+// The server returns the token once and keeps only its hash. Here it lives in memory only: never in
+// localStorage, never logged, and dropped when Settings closes or the account changes.
+const AI_TOKEN_RE=/^shm_[0-9a-f]{48}$/;
+const AI_DEMO_USER='demo-user'; // assets/demo-mode.js: the demo has no account to connect
+const AI_CONNECTORS_URL='https://claude.ai/customize/connectors';
+let _ai={busy:'',link:'',status:'',error:false,reveal:false};
+function aiReset(){_ai={busy:'',link:'',status:'',error:false,reveal:false};}
+function aiAvailable(){return !!USER&&USER.id!==AI_DEMO_USER;}
+function aiSay(status,error=false,more={}){_ai={..._ai,busy:'',status,error,...more};render();}
+async function aiCall(kind,name,args,done){
+  if(!aiAvailable()||_ai.busy)return;
+  const owner=USER.id,epoch=_syncEpoch,here=()=>USER?.id===owner&&_syncEpoch===epoch&&settingsOpen;
+  _ai={..._ai,busy:kind,status:'',error:false};render();
+  try{
+    const {data,error}=await sb.rpc(name,args);
+    if(!here())return;
+    if(error)aiSay(error.code==='54000'?'aiLimit':'aiFailed',true);else done(data);
+  }catch(e){if(here())aiSay('aiFailed',true);}
+}
+function aiCreate(){
+  return aiCall('create','shaah_mcp_create_link',{p_label:'Claude'},token=>{
+    if(!AI_TOKEN_RE.test(token||''))return aiSay('aiFailed',true);
+    aiSay('',false,{link:`${SUPABASE_URL}/functions/v1/shaah-mcp/${token}`,reveal:false});
+  });
+}
+function aiRevoke(){
+  if(!aiAvailable()||_ai.busy||!confirm(interfaceText('aiRevokeConfirm')))return;
+  return aiCall('revoke','shaah_mcp_revoke_links',{},()=>aiSay('aiRevoked',false,{link:'',reveal:false}));
+}
+async function aiCopy(){
+  const link=_ai.link;if(!link)return;
+  try{await navigator.clipboard.writeText(link);if(_ai.link===link)aiSay('aiCopied');}
+  catch(e){if(_ai.link===link)aiSay('aiCopyFailed',true,{reveal:true});}
+}
+function aiSettingsHTML(){
+  const {busy,link,status,error,reveal}=_ai,shown=reveal?link:link.replace(/shm_([0-9a-f]{4})[0-9a-f]+$/,'shm_$1••••••••');
+  return `<div class="ai-setting" data-ai-setting aria-busy="${!!busy}">
+    <p>${interfaceText('aiIntro')}</p><p class="ai-example">${interfaceText('aiExample')}</p>
+    ${link?`<code class="ai-link" dir="ltr" data-ai-link>${esc(shown)}</code>
+    <button type="button" class="ai-main" ${ui('click','aiCopy')}>${interfaceText('aiCopy')}</button>
+    <p class="ai-warning">${interfaceText('aiSecret')}</p>
+    <ol class="ai-steps"><li>${interfaceText('aiStepCopy')}</li><li><a href="${AI_CONNECTORS_URL}" target="_blank" rel="noopener noreferrer">${interfaceText('aiStepOpen')}</a></li><li>${interfaceText('aiStepAdd')}</li><li>${interfaceText('aiStepPaste')}</li><li>${interfaceText('aiStepTry')}</li></ol>`
+    :`<p class="ai-warning">${interfaceText('aiAccess')}</p>
+    <button type="button" class="ai-main" ${busy?'disabled':''} ${ui('click','aiCreate')}>${interfaceText(busy==='create'?'aiCreating':'aiCreate')}</button>`}
+    <p class="ai-status${error?' is-error':''}" role="status" aria-live="polite">${status?interfaceText(status):''}</p>
+    <button type="button" class="ai-revoke" ${busy?'disabled':''} ${ui('click','aiRevoke')}>${interfaceText('aiRevoke')}</button>
+  </div>`;
 }
 // ── Daily reminder by Web Push. Off unless the person turns it on; one subscription per device, kept server-side
 // (public.push_subscriptions via shaah_push_subscribe). The server sends it only on days with nothing scored yet.

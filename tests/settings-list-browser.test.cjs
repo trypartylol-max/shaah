@@ -5,7 +5,7 @@ const path = require('node:path');
 const { openApp } = require('./browser-helpers.cjs');
 const { locationFixture } = require('./location-fixtures.cjs');
 
-const order = ['data', 'trav', 'hab', 'rout', 'ppl', 'bak', 'appearance', 'performance'];
+const order = ['data', 'ai', 'trav', 'hab', 'rout', 'ppl', 'bak', 'appearance', 'performance'];
 const snapshot = page => page.evaluate(() => JSON.stringify({ config: CFG, days: _state }));
 
 for (const [device, viewport] of [['mobile', { width: 390, height: 844 }], ['desktop', { width: 1440, height: 1000 }]]) {
@@ -17,7 +17,7 @@ for (const [device, viewport] of [['mobile', { width: 390, height: 844 }], ['des
     const writes = await page.evaluate(() => window.__mockWrites.filter(row=>row.date==='settings').length);
     assert.deepEqual(await page.locator('[data-settings-section]').evaluateAll(nodes => nodes.map(node => node.dataset.settingsSection)), order);
     while (await page.locator('.st-head[aria-expanded="true"]').count()) await page.locator('.st-head[aria-expanded="true"]').first().click();
-    assert.equal(await page.locator('.settings-list > .st-card').count(), 8);
+    assert.equal(await page.locator('.settings-list > .st-card').count(), 9);
     for (const id of order) {
       const button = page.locator('#settings-toggle-' + id);
       const box = await button.boundingBox();
@@ -26,10 +26,11 @@ for (const [device, viewport] of [['mobile', { width: 390, height: 844 }], ['des
       assert.equal(await page.locator('#settings-section-' + id).getAttribute('inert'), '');
     }
     const listBox = await page.locator('.settings-list').boundingBox();
-    assert.ok(listBox.height <= 580, 'All 8 collapsed rows (incl. Performance) fit as one compact list');
+    assert.ok(listBox.height <= 650, 'All 9 collapsed rows (incl. Performance) fit as one compact list');
     await page.locator('#settings-toggle-data').focus();
     await page.keyboard.press('Tab');
-    assert.equal(await page.evaluate(() => document.activeElement.id), 'settings-toggle-trav', 'Hidden account editors are skipped');
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'settings-toggle-ai', 'Hidden account editors are skipped');
+    await page.keyboard.press('Tab');
     await page.keyboard.press('Enter');
     assert.equal(await page.locator('#settings-toggle-trav').getAttribute('aria-expanded'), 'true');
     assert.equal(await page.evaluate(() => document.activeElement.id), 'settings-toggle-trav', 'Rerender retains keyboard focus');
@@ -45,7 +46,7 @@ for (const [device, viewport] of [['mobile', { width: 390, height: 844 }], ['des
     await page.reload();
     await page.waitForFunction(() => _cfgReady && _live);
     await page.getByRole('button', { name: 'Settings', exact: true }).click();
-    assert.equal(await page.locator('.st-head[aria-expanded="false"]').count(), 8, 'Every Settings section starts collapsed after reload');
+    assert.equal(await page.locator('.st-head[aria-expanded="false"]').count(), 9, 'Every Settings section starts collapsed after reload');
     await page.getByRole('button', { name: 'Social Settings', exact: true }).click();
     await page.getByText(/^(Organize multiple people by group|Organizar varias personas por grupo)$/).click();
     await page.getByRole('textbox', { name: 'Search contacts for bulk assignment' }).waitFor({ state: 'visible' });

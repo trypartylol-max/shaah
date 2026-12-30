@@ -872,7 +872,6 @@ html[data-skin="minimal"] .settings-list{background:var(--skin-panel);border-col
   .today .t-levelstatus .ls-bar{height:7px !important;}
   .today .t-levelstatus .ls-footer{font-size:10.5px !important;margin-top:7px !important;}
 }
-<style>
 /* HISTORY MONTH CALENDAR — approved rectangular day cells */
 .hist-month-grid{display:grid !important;grid-template-columns:repeat(7,minmax(0,1fr)) !important;gap:8px !important;}
 .hist-month-days{display:grid !important;grid-template-columns:repeat(7,minmax(0,1fr)) !important;gap:8px !important;}

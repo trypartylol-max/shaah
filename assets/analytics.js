@@ -12,8 +12,18 @@
   window.gtag = gtag;
   gtag('js', new Date());
   window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
-  var s = document.createElement('script');
-  s.async = true;
-  s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-WDX98KZT';
-  document.head.appendChild(s);
+  // Google Tag pesa ~180 KB: se pide cuando la app ya se pintó (tras "load" y un momento libre),
+  // para que no compita con app.js en la primera carga del móvil.
+  function loadTag() {
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-WDX98KZT';
+    document.head.appendChild(s);
+  }
+  function whenIdle() {
+    if (window.requestIdleCallback) window.requestIdleCallback(loadTag, {timeout: 3000});
+    else setTimeout(loadTag, 1500);
+  }
+  if (document.readyState === 'complete') whenIdle();
+  else window.addEventListener('load', whenIdle, {once: true});
 })();

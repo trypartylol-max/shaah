@@ -1112,7 +1112,7 @@ function flatHabitsHTML(key,isToday,nested){
         </div>
         <div ${uiStyle(`display:flex;align-items:center;gap:10px;flex-shrink:0`)}>
           ${item.routine&&ROUTINES[item.id]&&st!==true&&isToday&&!nested?`<button ${ui('click','startRoutineNested',item.id)} title="${interfaceCopy("Start routine")}" ${uiStyle(`background:${ROUTINES[item.id].col};color:#080810;border:none;font-family:inherit;font-size:15px;padding:7px 12px;border-radius:9px;cursor:pointer;font-weight:700;flex-shrink:0`)}>▶</button>`:''}
-          <span ${uiStyle(`font-size:15px;color:${st?(light?"#f59e0b":"#a78bfa99"):"#8a8aa0"};min-width:38px;text-align:right`)}><bdi dir="ltr">${pointsLabel(item,st)}</bdi></span>
+          <span ${uiStyle(`font-size:15px;color:${st?(light?"#f59e0b":"#a78bfadd"):"#8a8aa0"};min-width:38px;text-align:right`)}><bdi dir="ltr">${pointsLabel(item,st)}</bdi></span>
         </div>
       </div>`;}).join('')}</div>
   </div>${combo?`<div class="t-flat-social" ${uiStyle(`width:100%;max-width:390px`)}>${comboBlock(key)}</div>`:''}`;
@@ -6173,7 +6173,7 @@ function legacyComboBlock(key,alwaysOpen){
           </div>
           <div ${uiStyle(`display:flex;align-items:center;gap:10px;flex-shrink:0`)} ${ui('click','stop')}>
             ${alwaysOpen?"":`<button class="edit-btn" ${ui('click','toggleSocialExpand' ,key)}>${expanded?"✕":interfaceText('edit')}</button>`}
-            <span ${uiStyle(`font-size:15px;color:${ch.social?"#fbbf2499":"#8a8aa0"};min-width:38px;text-align:right`)}>${ch.social?socialPts:comboPts}%</span>
+            <span ${uiStyle(`font-size:15px;color:${ch.social?"#fbbf24dd":"#8a8aa0"};min-width:38px;text-align:right`)}>${ch.social?socialPts:comboPts}%</span>
           </div>
         </div>
         ${expanded?`<div ${uiStyle(`padding:0 12px 12px;display:flex;flex-direction:column;gap:2px`)}>
@@ -6484,7 +6484,7 @@ ${(flat||nested||!isToday||!L1vis.some(i=>core||(i.routine&&ROUTINES[i.id])))?""
         <div ${uiStyle(`display:flex;align-items:center;gap:10px;flex-shrink:0`)}>
           ${item.routine&&ROUTINES[item.id]&&st!==true&&isToday&&!nested?`
           <button ${ui('click','startRoutineNested' ,item.id)} title="${interfaceCopy("Start routine")}" ${uiStyle(`background:${ROUTINES[item.id].col};color:#080810;border:none;font-family:inherit;font-size:15px;padding:7px 12px;border-radius:9px;cursor:pointer;font-weight:700;box-shadow:0 0 10px ${ROUTINES[item.id].col}55;flex-shrink:0`)}>▶</button>`:""}
-          <span ${uiStyle(`font-size:15px;color:${st?(light?"#f59e0b":"#e2e2e299"):"#8a8aa0"};min-width:38px;text-align:right`)}><bdi dir="ltr">${pointsLabel(item,st)}</bdi></span>
+          <span ${uiStyle(`font-size:15px;color:${st?(light?"#f59e0b":"#e2e2e2dd"):"#8a8aa0"};min-width:38px;text-align:right`)}><bdi dir="ltr">${pointsLabel(item,st)}</bdi></span>
         </div>
       </div>`;}).join("")}
       </div>
@@ -6500,7 +6500,7 @@ ${(flat||nested||!isToday||!L1vis.some(i=>core||(i.routine&&ROUTINES[i.id])))?""
           ${half?chk3(st,item.col):chk(!!st,item.col)}
           <span ${uiStyle(`font-size:16.5px;font-weight:${st?600:450}`)}>${esc(item.icon)} ${esc(item.label)}</span>
         </div>
-        <span ${uiStyle(`font-size:15px;color:${st?(light?"#f59e0b":"#a78bfa99"):"#8a8aa0"}`)}><bdi dir="ltr">${pointsLabel(item,st)}</bdi></span>
+        <span ${uiStyle(`font-size:15px;color:${st?(light?"#f59e0b":"#a78bfadd"):"#8a8aa0"}`)}><bdi dir="ltr">${pointsLabel(item,st)}</bdi></span>
       </div>`;}).join("")}
       </div>
     </div>
@@ -6516,7 +6516,7 @@ ${(flat||nested||!isToday||!L1vis.some(i=>core||(i.routine&&ROUTINES[i.id])))?""
           ${chk(!!st,core?"#a78bfa":"#fbbf24")}
           <span ${uiStyle(`font-size:16.5px;font-weight:${st?600:450}`)}>${esc(item.icon)} ${esc(item.label)}</span>
         </div>
-        <span ${uiStyle(`font-size:15px;color:${st?"#fbbf2499":"#8a8aa0"}`)}><bdi dir="ltr">${pointsLabel(item,st)}</bdi></span>
+        <span ${uiStyle(`font-size:15px;color:${st?"#fbbf24dd":"#8a8aa0"}`)}><bdi dir="ltr">${pointsLabel(item,st)}</bdi></span>
       </div>`;
       }).join("")}
       </div>
@@ -7817,7 +7817,7 @@ function comboBlock(key,alwaysOpen){
  const total=C.subs.reduce((n,s)=>n+s.p,0),earned=checked?(C.subs.some(s=>soc[s.id])?C.subs.reduce((n,s)=>n+(soc[s.id]?s.p:0),0):total):0;
  return `<section class="card sf-compact-combo" aria-label="${interfaceCopy("Social Combo")}"><div class="sec lvl-h sf-heading sf-combo-heading"><strong>${interfaceCopy("👥 Social Combo")}</strong><span>${alwaysOpen?earned+' / '+total+' '+interfaceCopy('pts'):earned+'/'+total}</span></div>${C.subs.map(s=>{
  const open=comboDisclosureIsOpen(s.id,key);
- return `<div class="sf-combo-category" data-combo-id="${esc(s.id)}" data-combo-key="${esc(key)}"><div class="combo-category-row${asRow?' row combo-as-row'+(soc[s.id]?' on':''):''}"><button type="button" class="combo-category-credit" aria-label="${esc(interfaceCopy('Credit {category}').replace('{category}',()=>s.label))}" aria-pressed="${!!soc[s.id]}" ${ui('click','comboCategoryCredit',s.id,key)}>${asRow?chk(!!soc[s.id],'#a78bfa'):soc[s.id]?'✓':'○'}</button><button type="button" class="sf-category-toggle${soc[s.id]&&!asRow?' sf-selected':''}" aria-pressed="${!!soc[s.id]}" aria-expanded="${open}" ${ui('click','socialCategoryToggle',s.id,key)}>${asRow?`<span ${uiStyle(`font-size:16.5px;font-weight:${soc[s.id]?600:450}`)}>${esc(s.icon)} ${esc(s.label)}</span><span ${uiStyle(`font-size:15px;color:${soc[s.id]?"#a78bfa99":"#8a8aa0"}`)}><bdi dir="ltr">${soc[s.id]?s.p:0} / ${s.p}</bdi></span>`:`<span><span class="sf-category-mark">${soc[s.id]?'✓':'○'} </span>${esc(s.icon)} ${esc(s.label)}</span><span>${s.p} ${interfaceCopy('pts')}</span>`}<span class="combo-category-chevron" aria-hidden="true">›</span></button></div><div class="sf-reveal${open?' is-open':''}" aria-hidden="${!open}" ${open?'':'inert'}><div class="sf-reveal-inner"><div class="sf-buttons">${socialButton('+','socialNewCategory',[key,s.id])}${comboPeople(s.id,key,alwaysOpen).map(p=>socialPersonButton(p,key)).join('')}</div></div></div></div>`;
+ return `<div class="sf-combo-category" data-combo-id="${esc(s.id)}" data-combo-key="${esc(key)}"><div class="combo-category-row${asRow?' row combo-as-row'+(soc[s.id]?' on':''):''}"><button type="button" class="combo-category-credit" aria-label="${esc(interfaceCopy('Credit {category}').replace('{category}',()=>s.label))}" aria-pressed="${!!soc[s.id]}" ${ui('click','comboCategoryCredit',s.id,key)}>${asRow?chk(!!soc[s.id],'#a78bfa'):soc[s.id]?'✓':'○'}</button><button type="button" class="sf-category-toggle${soc[s.id]&&!asRow?' sf-selected':''}" aria-pressed="${!!soc[s.id]}" aria-expanded="${open}" ${ui('click','socialCategoryToggle',s.id,key)}>${asRow?`<span ${uiStyle(`font-size:16.5px;font-weight:${soc[s.id]?600:450}`)}>${esc(s.icon)} ${esc(s.label)}</span><span ${uiStyle(`font-size:15px;color:${soc[s.id]?"#a78bfadd":"#8a8aa0"}`)}><bdi dir="ltr">${soc[s.id]?s.p:0} / ${s.p}</bdi></span>`:`<span><span class="sf-category-mark">${soc[s.id]?'✓':'○'} </span>${esc(s.icon)} ${esc(s.label)}</span><span>${s.p} ${interfaceCopy('pts')}</span>`}<span class="combo-category-chevron" aria-hidden="true">›</span></button></div><div class="sf-reveal${open?' is-open':''}" aria-hidden="${!open}" ${open?'':'inert'}><div class="sf-reveal-inner"><div class="sf-buttons">${socialButton('+','socialNewCategory',[key,s.id])}${comboPeople(s.id,key,alwaysOpen).map(p=>socialPersonButton(p,key)).join('')}</div></div></div></div>`;
  }).join('')}</section>`;
 }
 function socialRomanticLimit(){const n=CFG.socialRules?.romanticLimit;return Number.isInteger(n)&&n>=1?n:1;}

@@ -5311,7 +5311,17 @@ function hydrateRoutineRows(rows){
   // First opening after upgrade publishes a browser-local session only when no
   // cloud record/tombstone exists. A remote end always wins over a stale cache.
   queueRoutineChanges();
-  if(!_routinePoll)_routinePoll=setInterval(()=>{if(!document.hidden)refreshRoutineCloud();},5000);
+  // Respaldo de Realtime: cada 5 s solo con una rutina abierta o cambios por subir; si no, cada 60 s
+  // (antes eran ~720 lecturas por hora con la app abierta aunque no hubiera rutina).
+  if(!_routinePoll){
+    let last=Date.now();
+    _routinePoll=setInterval(()=>{
+      if(document.hidden)return;
+      const busy=Object.keys(sessions).length>0||Object.keys(_routinePending).length>0;
+      if(!busy&&Date.now()-last<60000)return;
+      last=Date.now();refreshRoutineCloud();
+    },5000);
+  }
 }
 async function readRoutineRow(id,owner){
   const result=await sb.from('day_logs').select('date,data').eq('user_id',owner).eq('date',routineRowKey(id));

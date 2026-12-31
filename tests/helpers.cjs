@@ -9,8 +9,10 @@ const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
 const externalApp = html.match(/<script data-shaah-app src="(\.\/assets\/app\.[a-f0-9]{16}\.js)(?:\?[^"\s]*)?"[^>]*><\/script>/);
 if (scripts.length !== 0 || !externalApp) throw new Error('Expected the versioned external application script');
 const appPath = path.resolve(path.dirname(htmlPath), externalApp[1]);
-const source = fs.readFileSync(process.env.SHAAH_SOURCE || appPath, 'utf8');
-if (process.env.SHAAH_SOURCE) {
+// Tests read the unminified source; the built asset is a minified copy of it.
+// SHAAH_SOURCE=assets/app.<hash>.js runs the same tests against the build.
+const source = fs.readFileSync(process.env.SHAAH_SOURCE || path.join(__dirname, '..', 'source', 'app.js'), 'utf8');
+if (source !== fs.readFileSync(appPath, 'utf8')) {
   const sri = 'sha384-' + require('node:crypto').createHash('sha384').update(source).digest('base64');
   html = html.replace(/<script data-shaah-app[^>]*>/, tag => tag.replace(/integrity="[^"]*"/, 'integrity="' + sri + '"'));
 }

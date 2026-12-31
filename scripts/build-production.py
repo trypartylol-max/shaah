@@ -2,8 +2,38 @@
 import base64, hashlib, pathlib, re
 r=pathlib.Path(__file__).resolve().parent.parent
 html=(r/'source/index.html').read_text()
+import subprocess, tempfile
+def minify_css(css):
+    """Whitespace/comment-only CSS minification. Keeps every rule, in order,
+    including the empty `shaah-section[...]{}` markers the tests rely on."""
+    out=[];i=0;n=len(css)
+    while i<n:
+        c=css[i]
+        if c in '"\'':
+            j=i+1
+            while j<n and css[j]!=c:
+                j+=2 if css[j]=='\\' else 1
+            out.append(css[i:j+1]);i=j+1;continue
+        if css.startswith('/*',i):
+            j=css.find('*/',i+2);i=n if j<0 else j+2;continue
+        if c.isspace():
+            while i<n and css[i].isspace():i+=1
+            prev=out[-1][-1:] if out else ''
+            nxt=css[i:i+1]
+            if prev and prev not in '{};,' and nxt not in '{};,':out.append(' ')
+            continue
+        if c=='}' and out and out[-1]==';':out.pop()
+        out.append(c);i+=1
+    return ''.join(out)
+def production_bytes(ext):
+    src=r/f'source/app.{ext}'
+    if ext=='css':return minify_css(src.read_text()).encode()
+    with tempfile.TemporaryDirectory() as d:
+        dst=pathlib.Path(d)/'app.js'
+        subprocess.run(['node',str(r/'scripts/minify-js.cjs'),str(src),str(dst)],check=True)
+        return dst.read_bytes()
 for ext in ['js','css']:
-    data=(r/f'source/app.{ext}').read_bytes()
+    data=production_bytes(ext)
     name=f'app.{hashlib.sha256(data).hexdigest()[:16]}.{ext}'
     (r/'assets'/name).write_bytes(data)
     sri='sha384-'+base64.b64encode(hashlib.sha384(data).digest()).decode()

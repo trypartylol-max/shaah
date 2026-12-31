@@ -146,6 +146,7 @@
         limit(n){bounds=[0,n-1];return query;},
         eq(k,v){filters.push([k,v]);return query;},
         like(k,v){filters.push([k,v,'prefix']);return query;},
+        neq(k,v){filters.push([k,v,'neq']);return query;},
         upsert(row){action='upsert';payload=copy(row);return query;},
         insert(row){action='insert';payload=copy(row);return query;},
         update(row){action='update';payload=copy(row);return query;},
@@ -153,7 +154,7 @@
         then(resolve,reject){return Promise.resolve().then(()=>{
           if(table!=='day_logs')return {data:action==='select'?[]:null,count:0,error:null};
           let all=ensureRows();
-          const matches=r=>filters.every(([k,v,op])=>op==='prefix'?String(r[k]).startsWith(String(v).replace(/%$/,'')):k==='data'?equal(r.data,typeof v==='string'?JSON.parse(v):v):r[k]===v);
+          const matches=r=>filters.every(([k,v,op])=>op==='neq'?r[k]!==v:op==='prefix'?String(r[k]).startsWith(String(v).replace(/%$/,'')):k==='data'?equal(r.data,typeof v==='string'?JSON.parse(v):v):r[k]===v);
           if(action==='select'){
             const found=all.filter(matches);
             if(sortKey)found.sort((a,b)=>String(a[sortKey]).localeCompare(String(b[sortKey])));

@@ -3062,7 +3062,25 @@ const bakKey=()=>`shaah_bak_${USER?USER.id:'anon'}`;
 function bakLoad(rows){
   const l=get(bakKey()), local=Array.isArray(l)?l:[];
   const r=(rows||[]).find(x=>x.date==='cfgbak');
-  const remote=(r&&r.data&&Array.isArray(r.data._bak))?r.data._bak:[];
+  bakMerge(local,(r&&r.data&&Array.isArray(r.data._bak))?r.data._bak:[]);
+}
+// La fila cfgbak ya no viaja en la carga de la cuenta (pesa hasta cientos de KB):
+// se lee aparte, en segundo plano si este dispositivo no tiene copias y siempre
+// justo antes de subir, para no pisar las copias de otro dispositivo.
+async function bakReadRemote(owner){
+  const result=await sb.from('day_logs').select('date,data').eq('user_id',owner).eq('date','cfgbak');
+  if(result.error)throw result.error;
+  const r=(result.data||[])[0];
+  return (r&&r.data&&Array.isArray(r.data._bak))?r.data._bak:[];
+}
+function bakFetchIfEmpty(owner,epoch){
+  if(_bak.length)return;
+  bakReadRemote(owner).then(remote=>{
+    if(USER?.id!==owner||_syncEpoch!==epoch)return;
+    bakMerge(_bak,remote);
+  }).catch(()=>{});
+}
+function bakMerge(local,remote){
   // unión de ambas, más recientes primero — nunca se pierde una versión local
   const seen={}, all=[];
   for(const b of local.concat(remote)){
@@ -3091,7 +3109,11 @@ function bakBefore(prev){
   if(!bakPush(prev))return;
   clearTimeout(_bakT);
   const owner=USER&&USER.id,epoch=_syncEpoch;
-  _bakT=setTimeout(()=>{ try{ if(owner&&!_offlineBoot&&navigator.onLine&&USER?.id===owner&&_syncEpoch===epoch)Promise.resolve(sb.from('day_logs').upsert({user_id:owner,date:'cfgbak',data:{_bak}},{onConflict:'user_id,date'})).catch(()=>{}); }catch(e){} },2000);
+  _bakT=setTimeout(()=>{ try{ if(owner&&!_offlineBoot&&navigator.onLine&&USER?.id===owner&&_syncEpoch===epoch)(async()=>{
+    bakMerge(_bak,await bakReadRemote(owner));
+    if(USER?.id!==owner||_syncEpoch!==epoch)return;
+    await sb.from('day_logs').upsert({user_id:owner,date:'cfgbak',data:{_bak}},{onConflict:'user_id,date'});
+  })().catch(()=>{}); }catch(e){} },2000);
 }
 function bakSnapshot(){ bakBefore(CFG); }
 function bakList(){
@@ -3251,7 +3273,7 @@ async function loadAccountRows(owner,epoch){
     if(settings&&(!settings.data?._cfg||typeof settings.data._cfg!=='object'||Array.isArray(settings.data._cfg)||!settings.data._cfg.h||!Array.isArray(settings.data._cfg.order)))throw Error('SETTINGS_INVALID');
     const hadSettings=rows.some(r=>r.date==='settings');
     const dayRows=rows.filter(r=>DATE_RE.test(r.date)).length;
-    bakLoad(rows);
+    bakLoad(rows);bakFetchIfEmpty(owner,epoch);
     _state={};
     rows.filter(r=>!String(r.date).startsWith('routine:')).forEach(rowToState);
     restoreOfflineQueue();
@@ -3293,10 +3315,12 @@ async function loadAccountRows(owner,epoch){
 // writes retain their existing confirmation/recovery contract and are serialized.
 const ACCOUNT_PAGE_SIZE=500;
 // PostgREST caps one response (1000 rows by default), so read in stable pages.
-async function readAllDayLogs(owner,columns,signal){
+async function readAllDayLogs(owner,columns,signal,skipBackups){
   const rows=[];let count=null;
   for(let from=0;;from+=ACCOUNT_PAGE_SIZE){
-    let request=sb.from('day_logs').select(columns,{count:'exact'}).eq('user_id',owner).order('date',{ascending:true}).range(from,from+ACCOUNT_PAGE_SIZE-1);
+    let request=sb.from('day_logs').select(columns,{count:'exact'}).eq('user_id',owner);
+    if(skipBackups)request=request.neq('date','cfgbak');
+    request=request.order('date',{ascending:true}).range(from,from+ACCOUNT_PAGE_SIZE-1);
     if(signal&&typeof request.abortSignal==='function')request=request.abortSignal(signal);
     const page=await request;
     if(page.error||!Array.isArray(page.data))return page;
@@ -3309,7 +3333,7 @@ async function readAllDayLogs(owner,columns,signal){
 
 async function readAccountRows(owner){
   const controller=typeof AbortController==='function'?new AbortController():null;
-  const request=readAllDayLogs(owner,'date,data',controller?.signal);
+  const request=readAllDayLogs(owner,'date,data',controller?.signal,true);
   let timer;
   const deadline=new Promise((_,reject)=>{timer=setTimeout(()=>{
     reject(Error('LOAD_TIMEOUT'));controller?.abort();

@@ -26,6 +26,7 @@ function syncBackend(rows = []) {
       range(from,to) { bounds=[from,to];return query; },
       eq(k,v) { filters.push([k,v]); return query; },
       like(k,v) { filters.push([k,v,'prefix']);return query; },
+      neq(k,v) { filters.push([k,v,'neq']);return query; },
       update(data) { action='update';payload=clone(data);return query; },
       insert(data) { action='insert';payload=clone(data);return query; },
       upsert(data) { action='upsert';payload=clone(data);return query; },
@@ -34,7 +35,7 @@ function syncBackend(rows = []) {
     };
     async function execute() {
       if(action!=='select') await state.beforeMutation?.({action,payload,filters});
-      const matches = r => filters.every(([k,v,op]) => op==='prefix'?String(r[k]).startsWith(v.slice(0,-1)):k==='data' ? isDeepStrictEqual(r.data,JSON.parse(v)) : r[k]===v);
+      const matches = r => filters.every(([k,v,op]) => op==='neq'?r[k]!==v:op==='prefix'?String(r[k]).startsWith(v.slice(0,-1)):k==='data' ? isDeepStrictEqual(r.data,JSON.parse(v)) : r[k]===v);
       if(action==='select') {await state.beforeSelect?.({filters});const found=state.rows.filter(matches);if(sortKey)found.sort((a,b)=>String(a[sortKey]).localeCompare(String(b[sortKey])));const data=clone(bounds?found.slice(bounds[0],bounds[1]+1):found);return {data,count:countExact?found.length:null,error:null};}
       if(action==='insert' && state.rows.some(r=>r.user_id===payload.user_id&&r.date===payload.date)) return {data:null,error:{code:'23505'}};
       let changed=[];

@@ -11,7 +11,7 @@ function device(){
 test('concurrent boot/reconnect loads share one read and preserve dated scores',async()=>{
   const {app,server}=device(),before=app.read('Object.fromEntries(Object.keys(_state).map(k=>[k,calcScore(k)]))');
   let release,reads=0;const gate=new Promise(r=>release=r);
-  server.beforeSelect=async({filters})=>{if(!filters.some(([k])=>k==='date')){reads++;await gate;}};
+  server.beforeSelect=async({filters})=>{if(!filters.some(([k,,op])=>k==='date'&&op!=='neq')){reads++;await gate;}};
   const first=app.run('loadAll()'),second=app.run('loadAll()');
   assert.equal(first,second);await Promise.resolve();assert.equal(reads,1);
   release();await Promise.all([first,second]);
